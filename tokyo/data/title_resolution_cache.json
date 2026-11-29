@@ -343,7 +343,7 @@
     "director": "キム・ソンハン",
     "english_title": "Hijack 1971",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:31+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:13+00:00",
     "notes": "",
     "original_title": "Hijack 1971",
     "release_year": 2024
@@ -1388,12 +1388,12 @@
   },
   "HEEL ヒール": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
-    "country": "ポーランド・イギリス",
+    "confidence": 0.95,
+    "country": "ポーランド・イギリス合作",
     "director": "ヤン・コマサ",
     "english_title": "Good Boy",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:25+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:03+00:00",
     "notes": "",
     "original_title": "HEEL ヒール",
     "release_year": 2025
@@ -1495,7 +1495,7 @@
     "director": "川岸才門",
     "english_title": "Kizuna",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:05+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:45+00:00",
     "notes": "",
     "original_title": "KIZUNA",
     "release_year": null
@@ -1591,7 +1591,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -1883,7 +1883,7 @@
     "director": null,
     "english_title": "The Metropolitan Opera HD Live Season 20, Episode 1: Mozart - Cosi Fan Tutte",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:31+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:08+00:00",
     "notes": "",
     "original_title": "The Metropolitan Opera HD Live Season 20, Episode 1: Mozart - Cosi Fan Tutte",
     "release_year": 2026
@@ -1970,12 +1970,12 @@
   },
   "Man": {
     "ai_provider": "deepseek",
-    "confidence": 0.7,
+    "confidence": 1.0,
     "country": "日本",
     "director": "前田弘二",
     "english_title": "Man",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:41+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:22+00:00",
     "notes": "",
     "original_title": "Man",
     "release_year": 2026
@@ -2095,7 +2095,7 @@
     "director": null,
     "english_title": "All My Sons",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:14+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:00+00:00",
     "notes": "",
     "original_title": "All My Sons",
     "release_year": 2026
@@ -2213,7 +2213,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -2469,7 +2469,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -2639,9 +2639,9 @@
     "director": "デニス・サンダース",
     "english_title": "Soul To Soul",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:45+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:29+00:00",
     "notes": "",
-    "original_title": "SOUL TO SOUL 魂の詩",
+    "original_title": "Soul To Soul",
     "release_year": 1971
   },
   "SUPER JUNIOR 20th Anniversary TOUR SJ-CORE in SEOUL LIVE VIEWING": {
@@ -2710,15 +2710,12 @@
   },
   "Symphony No.0": {
     "ai_provider": "deepseek",
-    "confidence": 0.7,
-    "country": null,
-    "director": "菅野祐悟",
-    "english_title": "Symphony No.0",
+    "confidence": 0.0,
+    "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:31+00:00",
-    "notes": "",
-    "original_title": "Symphony No.0",
-    "release_year": 2026
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
   },
   "S　※インターナショナル版": {
     "confidence": 0.9,
@@ -3037,6 +3034,15 @@
     "original_title": "Tokyo melody: un film sur Ryuichi Sakamoto",
     "release_year": 1985
   },
+  "Trans-Antarctica Expedition＜THINK SOUTH FOR THE NEXT 2026＞": {
+    "ai_provider": "deepseek",
+    "confidence": 0.0,
+    "english_title": null,
+    "failed": true,
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
+  },
   "UFO少年アブドラジャン": {
     "confidence": 0.95,
     "country": "Uzbekistan",
@@ -3182,12 +3188,12 @@
   },
   "Z風暴": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
+    "confidence": 0.95,
     "country": "Hong Kong",
     "director": "David Lam",
     "english_title": "Z Storm",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:09+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:49+00:00",
     "notes": "",
     "original_title": "Z風暴",
     "release_year": 2014
@@ -7018,7 +7024,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -7565,12 +7571,12 @@
   },
   "あなたが母親の手料理を食べられる回数は、あとどれくらい残ってますか？": {
     "ai_provider": "deepseek",
-    "confidence": 0.8,
+    "confidence": 0.9,
     "country": "韓国",
     "director": "キム・テヨン",
     "english_title": "Number One",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:31+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:13+00:00",
     "notes": "",
     "original_title": "Number One",
     "release_year": 2026
@@ -7644,7 +7650,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -7808,7 +7814,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -7887,7 +7893,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -7917,7 +7923,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8073,7 +8079,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8184,6 +8190,15 @@
     "original_title": "こころの通訳者たち What a Wonderful World",
     "release_year": null
   },
+  "こちら55(ゴーゴー)号応答せよ！危機百発": {
+    "ai_provider": "deepseek",
+    "confidence": 0.0,
+    "english_title": null,
+    "failed": true,
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
+  },
   "こつまなんきん": {
     "confidence": 0.95,
     "country": "Japan",
@@ -8199,7 +8214,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8279,7 +8294,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8302,7 +8317,7 @@
     "director": "ジャンナ・アガラコワ",
     "english_title": "A Little Gray Wolf Will Come",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:16+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:13:58+00:00",
     "notes": "",
     "original_title": "A Little Gray Wolf Will Come",
     "release_year": 2025
@@ -8396,7 +8411,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8526,7 +8541,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8609,7 +8624,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -9338,7 +9353,7 @@
     "director": "セルゲイ・ロズニツァ",
     "english_title": "Austerlitz",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:50+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:29+00:00",
     "notes": "",
     "original_title": "Austerlitz",
     "release_year": 2016
@@ -9432,7 +9447,7 @@
     "director": "イバン・フンド",
     "english_title": "El mensaje",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:16+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:13:58+00:00",
     "notes": "",
     "original_title": "El mensaje",
     "release_year": 2025
@@ -9569,7 +9584,7 @@
     "director": "ミゲル・アラオス・カルタヘナ",
     "english_title": "Karuara, La gente del río",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:16+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:13:58+00:00",
     "notes": "",
     "original_title": "Karuara, La gente del río",
     "release_year": 2024
@@ -9849,14 +9864,14 @@
   },
   "イディオット・ガールズ・アンド・スクール・ゴースト　スクール・アニバーサリー": {
     "ai_provider": "deepseek",
-    "confidence": 0.95,
-    "country": "South Korea",
+    "confidence": 95,
+    "country": "韓国",
     "director": "キム・ミンハ",
     "english_title": "Idiot Girls and School Ghost: School Anniversary",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:55+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:39+00:00",
     "notes": "",
-    "original_title": null,
+    "original_title": "Idiot Girls and School Ghost: School Anniversary",
     "release_year": 2024
   },
   "イミディエイト ファミリー": {
@@ -9997,12 +10012,12 @@
   },
   "インフォーマー　情報提供者": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
+    "confidence": 0.95,
     "country": "韓国",
     "director": "キム・ソク",
     "english_title": "The Informant",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:21+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:03+00:00",
     "notes": "",
     "original_title": "インフォーマー　情報提供者",
     "release_year": 2023
@@ -10118,7 +10133,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -10217,12 +10232,15 @@
   },
   "エラ・フィッツジェラルド物語": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 0.9,
+    "country": null,
+    "director": "レスリー・ウッドヘッド",
+    "english_title": "Ella Fitzgerald: Just One of Those Things",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
-    "notes": "local_ai_no_result",
-    "release_year": null
+    "last_ai_attempt_at": "2026-11-29T03:14:29+00:00",
+    "notes": "",
+    "original_title": "Ella Fitzgerald: Just One of Those Things",
+    "release_year": 2019
   },
   "エリス&トム": {
     "ai_provider": "deepseek",
@@ -10425,7 +10443,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -10997,9 +11015,9 @@
     "director": "セルゲイ・ロズニツァ",
     "english_title": "The Kiev Trial",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:45+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:29+00:00",
     "notes": "",
-    "original_title": "キエフ裁判",
+    "original_title": "The Kiev Trial",
     "release_year": 2022
   },
   "キノ・ライカ 小さな町の映画館": {
@@ -11159,7 +11177,7 @@
     "director": "ヤノーシュ・ソンブリアイ",
     "english_title": "Queen Budapest",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:31+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:13+00:00",
     "notes": "",
     "original_title": "Queen Budapest",
     "release_year": 2026
@@ -11288,18 +11306,18 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
   "クローン人間ブルース・リー　怒りのスリードラゴン": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
+    "confidence": 0.95,
     "country": "香港",
     "director": "ジョセフ・コン",
     "english_title": "The Clones of Bruce Lee",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:31+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:08+00:00",
     "notes": "",
     "original_title": "神威三猛龍",
     "release_year": 1980
@@ -11615,11 +11633,11 @@
   "ゴッドファーザー　最終章　マイケル・コルレオーネの最期": {
     "ai_provider": "deepseek",
     "confidence": 1.0,
-    "country": null,
+    "country": "アメリカ",
     "director": "フランシス・フォード・コッポラ",
     "english_title": "The Godfather Coda: The Death of Michael Corleone",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:50+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:29+00:00",
     "notes": "",
     "original_title": "The Godfather Coda: The Death of Michael Corleone",
     "release_year": 2020
@@ -11864,7 +11882,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -12223,7 +12241,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -12262,7 +12280,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -12503,7 +12521,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -12591,12 +12609,12 @@
   },
   "ジャイアント": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
-    "country": "イギリス",
-    "director": "ニコラス・ハイトナー",
+    "confidence": 1.0,
+    "country": "UK",
+    "director": "Nicholas Hytner",
     "english_title": "Giant",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:41+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:18+00:00",
     "notes": "",
     "original_title": "Giant",
     "release_year": 2025
@@ -12632,12 +12650,12 @@
   },
   "ジャック・ロジエ監督生誕100周年記念 35mmで甦る『オルエットの方へ』": {
     "ai_provider": "deepseek",
-    "confidence": 90,
+    "confidence": 95,
     "country": "France",
     "director": "Jacques Rozier",
     "english_title": "Du côté d'Orouët",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:30+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:11+00:00",
     "notes": "",
     "original_title": "Du côté d'Orouët",
     "release_year": 1971
@@ -12653,12 +12671,12 @@
   },
   "ジュディ・シル　贖罪のシンガーソングライター": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
-    "country": "アメリカ",
-    "director": "ブライアン・リンドストローム",
+    "confidence": 1.0,
+    "country": "USA",
+    "director": "Brian Lindstrom",
     "english_title": "Lost Angel: The Genius of Judee Sill",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:35+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:18+00:00",
     "notes": "",
     "original_title": "Lost Angel: The Genius of Judee Sill",
     "release_year": 2022
@@ -12960,12 +12978,12 @@
   },
   "スリ 2Kレストア ＜ロベール・ブレッソン傑作選＞": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
-    "country": "France",
+    "confidence": 0.95,
+    "country": "フランス",
     "director": "Robert Bresson",
     "english_title": "Pickpocket",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:20+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:00+00:00",
     "notes": "",
     "original_title": "Pickpocket",
     "release_year": 1959
@@ -13054,12 +13072,12 @@
     "confidence": 0.9,
     "country": "UK",
     "director": "Julien Temple",
-    "english_title": "The Great Rock 'n' Roll Swindle",
+    "english_title": "The Filth and the Fury",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "",
-    "original_title": "The Great Rock 'n' Roll Swindle",
-    "release_year": 1980
+    "original_title": "The Filth and the Fury",
+    "release_year": 2000
   },
   "セックス・ピストルズ　破壊の設計図": {
     "ai_provider": "deepseek",
@@ -13213,11 +13231,14 @@
   },
   "タコピーの原罪": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 0.6,
+    "country": "日本",
+    "director": null,
+    "english_title": "Takopi's Original Sin",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
-    "notes": "local_ai_no_result",
+    "last_ai_attempt_at": "2026-11-29T03:14:45+00:00",
+    "notes": "",
+    "original_title": "タコピーの原罪",
     "release_year": null
   },
   "タシケントはパンの町": {
@@ -13452,7 +13473,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -13461,7 +13482,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -13511,7 +13532,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -13673,12 +13694,12 @@
   },
   "テキサス・テナー:イリノイ・ジャケー・ストーリー": {
     "ai_provider": "deepseek",
-    "confidence": 0.8,
+    "confidence": 0.9,
     "country": null,
-    "director": "アーサー・エルゴート",
+    "director": "Arthur Elgort",
     "english_title": "Texas Tenor: The Illinois Jacquet Story",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:35+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:18+00:00",
     "notes": "",
     "original_title": "Texas Tenor: The Illinois Jacquet Story",
     "release_year": 1992
@@ -14154,7 +14175,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -14244,12 +14265,12 @@
   },
   "ナショナル・シアター・ライブ「みんな我が子」": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
+    "confidence": 1.0,
     "country": "イギリス",
     "director": null,
     "english_title": "National Theatre Live: All My Sons",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:41+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:22+00:00",
     "notes": "",
     "original_title": "National Theatre Live: All My Sons",
     "release_year": 2026
@@ -14808,9 +14829,9 @@
     "director": "セルゲイ・ロズニツァ",
     "english_title": "Babi Yar. Context",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:45+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:29+00:00",
     "notes": "",
-    "original_title": "バビ・ヤール",
+    "original_title": "Babi Yar. Context",
     "release_year": 2021
   },
   "バラの刺青": {
@@ -14861,7 +14882,7 @@
     "director": "Robert Bresson",
     "english_title": "Au Hasard Balthazar",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:25+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:06+00:00",
     "notes": "",
     "original_title": "Au hasard Balthazar",
     "release_year": 1966
@@ -15153,7 +15174,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -15171,7 +15192,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -15799,11 +15820,11 @@
   "プラットホーム": {
     "ai_provider": "deepseek",
     "confidence": 0.95,
-    "country": "香港・日本・フランス",
+    "country": "香港・日本・フランス合作",
     "director": "ジャ・ジャンクー",
     "english_title": "Platform",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:25+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:08+00:00",
     "notes": "",
     "original_title": "站台",
     "release_year": 2000
@@ -16790,12 +16811,12 @@
   },
   "ミスター・ランズベルギス": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
+    "confidence": 0.8,
     "country": "リトアニア・オランダ",
     "director": null,
     "english_title": "Mr. Landsbergis",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:05+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:45+00:00",
     "notes": "",
     "original_title": "ミスター・ランズベルギス",
     "release_year": 2021
@@ -16828,7 +16849,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -16857,7 +16878,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -17274,11 +17295,14 @@
   },
   "モーレツ花嫁 気弱な婿さん（三八新娘憨子婿）": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 70,
+    "country": "Taiwan",
+    "director": null,
+    "english_title": "The Fierce Bride and the Timid Groom",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
-    "notes": "local_ai_no_result",
+    "last_ai_attempt_at": "2026-11-29T03:15:11+00:00",
+    "notes": "",
+    "original_title": "三八新娘憨子婿",
     "release_year": null
   },
   "ヤマトタケル　白鳥伝説": {
@@ -17580,14 +17604,14 @@
   },
   "ラルジャン 2Kレストア ＜ロベール・ブレッソン傑作選＞": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
-    "country": "France",
+    "confidence": 0.95,
+    "country": "フランス",
     "director": "Robert Bresson",
     "english_title": "L'Argent",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:20+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:00+00:00",
     "notes": "",
-    "original_title": "L'argent",
+    "original_title": "L'Argent",
     "release_year": 1983
   },
   "ラルジャン ＜ロベール・ブレッソン傑作選＞": {
@@ -17732,12 +17756,12 @@
   },
   "リベラ・メ リストア版": {
     "ai_provider": "deepseek",
-    "confidence": 90,
-    "country": "フランス",
+    "confidence": 85,
+    "country": null,
     "director": "アラン・カヴァリエ",
     "english_title": "Libera Me",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:00+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:39+00:00",
     "notes": "",
     "original_title": "Libera me",
     "release_year": 1993
@@ -18281,7 +18305,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -18311,12 +18335,15 @@
   },
   "ワーズ・アイ・ウォント・トゥ・セイ": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 0.7,
+    "country": null,
+    "director": "宮本亮",
+    "english_title": "Words I Want to Say",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
-    "notes": "local_ai_no_result",
-    "release_year": null
+    "last_ai_attempt_at": "2026-11-29T03:14:03+00:00",
+    "notes": "",
+    "original_title": "ワーズ・アイ・ウォント・トゥ・セイ",
+    "release_year": 2026
   },
   "ワールドクラシック＠シネマ2011 オペラ 「ばらの騎士」　バーデン・バーデン祝祭劇場": {
     "ai_provider": "deepseek",
@@ -18822,7 +18849,7 @@
     "director": "ロバート・ピロッシュ",
     "english_title": "Go for Broke!",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:25+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:08+00:00",
     "notes": "",
     "original_title": "Go for Broke!",
     "release_year": 1951
@@ -18848,11 +18875,14 @@
   },
   "五月十三日 悲しき夜（五月十三傷心夜）": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 70,
+    "country": "Taiwan",
+    "director": null,
+    "english_title": "May 13th, Night of Sorrow",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
-    "notes": "local_ai_no_result",
+    "last_ai_attempt_at": "2026-11-29T03:15:11+00:00",
+    "notes": "",
+    "original_title": "五月十三傷心夜",
     "release_year": null
   },
   "五月十三日　悲しき夜": {
@@ -18860,7 +18890,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -18878,7 +18908,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -19458,7 +19488,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -19660,6 +19690,15 @@
     "notes": "",
     "original_title": "劇場版 仮面ライダー響鬼と7人の戦鬼",
     "release_year": 2005
+  },
+  "劇場版 心配無用ノ介 天下御免": {
+    "ai_provider": "deepseek",
+    "confidence": 0.0,
+    "english_title": null,
+    "failed": true,
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
   },
   "劇場版　かげる針路": {
     "ai_provider": "deepseek",
@@ -19963,7 +20002,7 @@
     "director": "Kōzaburō Yoshimura",
     "english_title": "Thousand Cranes",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:09+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:49+00:00",
     "notes": "",
     "original_title": "千羽鶴",
     "release_year": 1953
@@ -20022,12 +20061,12 @@
   },
   "南極料理人 ４Kリマスター": {
     "ai_provider": "deepseek",
-    "confidence": 0.95,
+    "confidence": 0.9,
     "country": "日本",
     "director": "沖田修一",
     "english_title": "The Chef of South Polar",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:05+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:45+00:00",
     "notes": "",
     "original_title": "南極料理人",
     "release_year": 2009
@@ -20069,7 +20108,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -20562,7 +20601,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -20570,13 +20609,13 @@
     "ai_provider": "deepseek",
     "confidence": 70,
     "country": "Taiwan",
-    "director": "Hsin Chi",
+    "director": null,
     "english_title": "Bride from Hell",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:30+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:11+00:00",
     "notes": "",
     "original_title": "地獄新娘",
-    "release_year": 1965
+    "release_year": null
   },
   "地獄の埠頭": {
     "ai_provider": "deepseek",
@@ -20960,7 +20999,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -21079,11 +21118,14 @@
   },
   "夫の秘密（丈夫的秘密）": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 70,
+    "country": "Taiwan",
+    "director": null,
+    "english_title": "Husband's Secret",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
-    "notes": "local_ai_no_result",
+    "last_ai_attempt_at": "2026-11-29T03:15:11+00:00",
+    "notes": "",
+    "original_title": "丈夫的秘密",
     "release_year": null
   },
   "奇妙な女": {
@@ -21129,12 +21171,12 @@
   },
   "女ともだち 2K修復版 ＜アントニオーニ特集＞": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
-    "country": "Italy",
+    "confidence": 0.95,
+    "country": "イタリア",
     "director": "Michelangelo Antonioni",
     "english_title": "Le Amiche",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:20+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:00+00:00",
     "notes": "",
     "original_title": "Le amiche",
     "release_year": 1955
@@ -21207,7 +21249,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -21724,12 +21766,12 @@
   },
   "少女ムシェット 4Kレストア ＜ロベール・ブレッソン傑作選＞": {
     "ai_provider": "deepseek",
-    "confidence": 0.95,
+    "confidence": 1.0,
     "country": "France",
     "director": "Robert Bresson",
     "english_title": "Mouchette",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:14+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:06+00:00",
     "notes": "",
     "original_title": "Mouchette",
     "release_year": 1967
@@ -22358,7 +22400,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -22472,7 +22514,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -22490,7 +22532,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -22525,7 +22567,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -22645,7 +22687,7 @@
     "director": "Michelangelo Antonioni",
     "english_title": "L'Avventura",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:20+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:06+00:00",
     "notes": "",
     "original_title": "L'avventura",
     "release_year": 1960
@@ -22733,7 +22775,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -22742,7 +22784,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -22777,15 +22819,15 @@
   },
   "愛と殺意 4K修復版 ＜アントニオーニ特集＞": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
-    "country": "Italy",
+    "confidence": 0.85,
+    "country": "イタリア",
     "director": "Michelangelo Antonioni",
-    "english_title": "Story of a Love Affair",
+    "english_title": "Love and Anger",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:20+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:00+00:00",
     "notes": "",
-    "original_title": "Cronaca di un amore",
-    "release_year": 1950
+    "original_title": "Amore e rabbia",
+    "release_year": 1969
   },
   "愛と破滅のアヴァンギャルド ATG 真夜中篇": {
     "confidence": 0.0,
@@ -22852,14 +22894,13 @@
     "release_year": 1932
   },
   "愛の挨拶": {
-    "confidence": 0.9,
-    "country": "Japan",
-    "director": "Akira Iwamatsu",
-    "english_title": "Love's Greeting",
+    "ai_provider": "deepseek",
+    "confidence": 0.0,
+    "english_title": null,
     "failed": true,
-    "notes": "",
-    "original_title": "愛の挨拶",
-    "release_year": 2024
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
   },
   "愛の挨拶 Short Film Biotope #9": {
     "confidence": 1.0,
@@ -23010,6 +23051,15 @@
     "notes": "local_ai_unavailable",
     "release_year": null
   },
+  "或る女たらしの死": {
+    "ai_provider": "deepseek",
+    "confidence": 0.0,
+    "english_title": null,
+    "failed": true,
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
+  },
   "戦争と貞操（1957）": {
     "ai_provider": "deepseek",
     "confidence": 0.0,
@@ -23033,7 +23083,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -23058,14 +23108,14 @@
   "手回しオルガンのためのメロディー Мелодия для шарманки": {
     "ai_provider": "deepseek",
     "confidence": 90,
-    "country": "Ukraine",
-    "director": "Kira Muratova",
+    "country": null,
+    "director": null,
     "english_title": "Melody for a Street Organ",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:30+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:11+00:00",
     "notes": "",
     "original_title": "Мелодия для шарманки",
-    "release_year": 2009
+    "release_year": null
   },
   "打ち上げ花火、下から見るか？横から見るか？（1993）": {
     "confidence": 1.0,
@@ -23203,13 +23253,13 @@
   "撃たれた自由の声を撮れ": {
     "ai_provider": "deepseek",
     "confidence": 0.95,
-    "country": "Afghanistan",
+    "country": "アフガニスタン",
     "director": "ザイナブ・エンテザール",
     "english_title": "Shot the Voice of Freedom",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:55+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:34+00:00",
     "notes": "",
-    "original_title": null,
+    "original_title": "Shot the Voice of Freedom",
     "release_year": 2024
   },
   "放浪の王者": {
@@ -23242,13 +23292,13 @@
   "政党大会　陰謀のタイムループ": {
     "ai_provider": "deepseek",
     "confidence": 0.95,
-    "country": "India",
+    "country": "インド",
     "director": "ベンカト・プラブ",
     "english_title": "Maanaadu",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:55+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:34+00:00",
     "notes": "",
-    "original_title": "மாநாடு",
+    "original_title": "Maanaadu",
     "release_year": 2021
   },
   "敗北者たち": {
@@ -23264,12 +23314,12 @@
   },
   "敗北者たち 2K修復版 ＜アントニオーニ特集＞": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
-    "country": "Italy",
+    "confidence": 0.9,
+    "country": "イタリア",
     "director": "Michelangelo Antonioni",
-    "english_title": "I Vinti",
+    "english_title": "The Vanquished",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:20+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:00+00:00",
     "notes": "",
     "original_title": "I vinti",
     "release_year": 1953
@@ -23379,7 +23429,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -23460,7 +23510,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -25039,7 +25089,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -25463,14 +25513,14 @@
   },
   "済州島　声たち": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
+    "confidence": 0.9,
     "country": "韓国",
     "director": "チ・ヘウォン",
     "english_title": "Voices",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:50+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:34+00:00",
     "notes": "",
-    "original_title": "Voices",
+    "original_title": "済州島　声たち",
     "release_year": 2024
   },
   "渚のシンドバッド【ゆっきゅんセレクト】": {
@@ -25674,12 +25724,12 @@
   },
   "無気力症シンドローム Астенический синдром": {
     "ai_provider": "deepseek",
-    "confidence": 95,
+    "confidence": 1.0,
     "country": "Soviet Union",
     "director": "Kira Muratova",
     "english_title": "The Asthenic Syndrome",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:30+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:06+00:00",
     "notes": "",
     "original_title": "Астенический синдром",
     "release_year": 1989
@@ -25856,7 +25906,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -26162,7 +26212,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -26273,7 +26323,7 @@
     "director": "野村芳太郎",
     "english_title": "The Pace that Thrills",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:45+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:22+00:00",
     "notes": "",
     "original_title": "男なら振りむくな",
     "release_year": 1967
@@ -26405,7 +26455,7 @@
     "director": "Robert Bresson",
     "english_title": "Four Nights of a Dreamer",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:20+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:06+00:00",
     "notes": "",
     "original_title": "Quatre nuits d'un rêveur",
     "release_year": 1971
@@ -26463,7 +26513,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -26626,9 +26676,9 @@
     "director": "セルゲイ・ロズニツァ",
     "english_title": "The Natural History of Destruction",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:45+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:29+00:00",
     "notes": "",
-    "original_title": "破壊の自然史",
+    "original_title": "The Natural History of Destruction",
     "release_year": 2022
   },
   "破局 リストア版": {
@@ -27195,17 +27245,20 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
   "第6の容疑者（六個嫌疑犯）": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 70,
+    "country": "Taiwan",
+    "director": null,
+    "english_title": "The Sixth Suspect",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
-    "notes": "local_ai_no_result",
+    "last_ai_attempt_at": "2026-11-29T03:15:11+00:00",
+    "notes": "",
+    "original_title": "六個嫌疑犯",
     "release_year": null
   },
   "第6回映画批評月間 フランス映画の現在をめぐって": {
@@ -27284,7 +27337,7 @@
     "director": "セルゲイ・ロズニツァ",
     "english_title": "The Trial",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:50+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:29+00:00",
     "notes": "",
     "original_title": "The Trial",
     "release_year": 2018
@@ -27580,12 +27633,12 @@
   },
   "美しく、黙りなさい": {
     "ai_provider": "deepseek",
-    "confidence": 95,
+    "confidence": 90,
     "country": "フランス",
     "director": "デルフィーヌ・セイリグ",
     "english_title": "Be Pretty and Shut Up!",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:00+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:39+00:00",
     "notes": "",
     "original_title": "Sois belle et tais-toi",
     "release_year": 1976
@@ -28374,7 +28427,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -28653,12 +28706,12 @@
   },
   "調律師 Настройщик": {
     "ai_provider": "deepseek",
-    "confidence": 90,
+    "confidence": 0.9,
     "country": "Russia",
     "director": "Kira Muratova",
     "english_title": "The Tuner",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:30+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:06+00:00",
     "notes": "",
     "original_title": "Настройщик",
     "release_year": 2004
@@ -28742,12 +28795,12 @@
   },
   "赤い砂漠 4K修復版 ＜アントニオーニ特集＞": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
-    "country": "Italy",
+    "confidence": 0.95,
+    "country": "イタリア",
     "director": "Michelangelo Antonioni",
     "english_title": "Red Desert",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:20+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:00+00:00",
     "notes": "",
     "original_title": "Il deserto rosso",
     "release_year": 1964
@@ -29158,7 +29211,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -29401,12 +29454,12 @@
   },
   "長い見送り Долгие проводы": {
     "ai_provider": "deepseek",
-    "confidence": 95,
+    "confidence": 0.9,
     "country": "Soviet Union",
     "director": "Kira Muratova",
-    "english_title": "The Long Farewell",
+    "english_title": "Long Farewells",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:30+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:06+00:00",
     "notes": "",
     "original_title": "Долгие проводы",
     "release_year": 1971
@@ -29461,7 +29514,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -29695,7 +29748,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -29889,7 +29942,7 @@
     "director": null,
     "english_title": "Frankenstein",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:07:16+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:13:58+00:00",
     "notes": "",
     "original_title": "Frankenstein",
     "release_year": 2024
@@ -30457,7 +30510,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -30466,7 +30519,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -31169,6 +31222,15 @@
     "notes": "local_ai_no_result",
     "release_year": null
   },
+  "［前田弘二監督特集］放し飼いの人々【B】ラーメン／遊泳禁止区域／先輩の女": {
+    "ai_provider": "deepseek",
+    "confidence": 0.0,
+    "english_title": null,
+    "failed": true,
+    "last_ai_attempt_at": "2026-11-29T03:15:16+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
+  },
   "［舞台挨拶付］PEACOCK／ﾋﾟｰｺｯｸ": {
     "ai_provider": "deepseek",
     "confidence": 0.3,
@@ -31211,11 +31273,13 @@
   },
   "ｱｯﾄ･ｻﾞ･ﾍﾞﾝﾁ 劇場公開2周年記念": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
-    "failed": true,
-    "last_ai_attempt_at": "2026-11-28T04:08:37+00:00",
-    "notes": "local_ai_no_result",
+    "confidence": 0.5,
+    "country": null,
+    "director": null,
+    "english_title": "At the Bench",
+    "last_ai_attempt_at": "2026-11-29T03:14:45+00:00",
+    "notes": "",
+    "original_title": "アット・ザ・ベンチ",
     "release_year": null
   },
   "ｲﾝﾋﾞｼﾞﾌﾞﾙﾊｰﾌ[0622先行特別上映]": {
@@ -31341,14 +31405,14 @@
   },
   "ﾌｧｰｻﾞｰﾏｻﾞｰｼｽﾀｰﾌﾞﾗｻﾞｰ": {
     "ai_provider": "deepseek",
-    "confidence": 0.5,
+    "confidence": 0.7,
     "country": null,
     "director": null,
     "english_title": "Father Mother Sister Brother",
     "failed": true,
-    "last_ai_attempt_at": "2026-11-27T04:20:59+00:00",
+    "last_ai_attempt_at": "2026-11-29T03:14:45+00:00",
     "notes": "",
-    "original_title": "Father Mother Sister Brother",
+    "original_title": "ファーザー・マザー・シスター・ブラザー",
     "release_year": null
   },
   "ﾌﾞﾙｯｸﾘﾝでZ級監督[0214ｲﾍﾞﾝﾄ]": {

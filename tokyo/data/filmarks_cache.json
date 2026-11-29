@@ -22339,6 +22339,35 @@
     "status": "accepted",
     "updated_at": "2026-08-19T22:54:09.980792+00:00"
   },
+  "symphonyno.0::2026::27::菅野祐悟": {
+    "candidate": {
+      "director": "菅野祐悟",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "27",
+      "score": 18,
+      "support": 2,
+      "title": "Symphony No.0",
+      "url": "https://filmarks.com/movies/128057",
+      "year": ""
+    },
+    "candidate_count": 16,
+    "filmarks_url": "https://filmarks.com/movies/128057",
+    "query": "Symphony No.0",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=Symphony%20No.0",
+    "status": "accepted",
+    "updated_at": "2026-11-29T03:16:03.490813+00:00"
+  },
   "symphonyno.0::2026::::菅野祐悟": {
     "candidate": {
       "director": "菅野祐悟",
@@ -25274,6 +25303,31 @@
     "search_url": "https://filmarks.com/search/movies?q=To%20Sleep%20with%20Anger",
     "status": "review",
     "updated_at": "2026-07-02T23:33:37.873298+00:00"
+  },
+  "transantarcticaexpedition＜thinksouthforthenext2026＞::::::": {
+    "candidate": {
+      "director": "池島ゆたか",
+      "reasons": [
+        "title_miss"
+      ],
+      "runtime": "62",
+      "score": -10,
+      "support": 0,
+      "title": "大淫乱　飛び散るスケベ汁",
+      "url": "https://filmarks.com/movies/123860",
+      "year": ""
+    },
+    "candidate_count": 26,
+    "filmarks_url": "",
+    "query": "Trans-Antarctica Expedition＜THINK SOUTH FOR THE NEXT 2026＞",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss"
+    ],
+    "score": -10,
+    "search_url": "https://filmarks.com/search/movies?q=Trans-Antarctica%20Expedition%EF%BC%9CTHINK%20SOUTH%20FOR%20THE%20NEXT%202026%EF%BC%9E",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:18.529147+00:00"
   },
   "travelinbandcreedenceclearwaterrevivalattheroyalalberthall::2022::86::bobsmeaton": {
     "candidate": {
@@ -33652,6 +33706,35 @@
     "status": "review",
     "updated_at": "2026-06-25T23:43:09.099411+00:00"
   },
+  "こちら55ゴーゴー号応答せよ！危機百発::1970::88::野村芳太郎、ジェームス三木、吉田剛": {
+    "candidate": {
+      "director": "イングマール・ベルイマン",
+      "reasons": [
+        "title_partial",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "89",
+      "score": 1,
+      "support": 1,
+      "title": "危機",
+      "url": "https://filmarks.com/movies/45113",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "こちら55(ゴーゴー)号応答せよ！危機百発",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%93%E3%81%A1%E3%82%8955%28%E3%82%B4%E3%83%BC%E3%82%B4%E3%83%BC%29%E5%8F%B7%E5%BF%9C%E7%AD%94%E3%81%9B%E3%82%88%EF%BC%81%E5%8D%B1%E6%A9%9F%E7%99%BE%E7%99%BA",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:13.305388+00:00"
+  },
   "このごにおよんで愛など::2026::128::広瀬奈々子": {
     "candidate": {
       "director": "広瀬奈々子",
@@ -37364,6 +37447,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%81%B2%E3%81%AA%E3%81%8E%E3%81%8F",
     "status": "review",
     "updated_at": "2026-10-26T00:22:51.696354+00:00"
+  },
+  "ひばり橋の花と喧嘩::1969::94::野村芳太郎、ジェームス三木": {
+    "candidate": {
+      "director": "野村芳太郎",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "94",
+      "score": 8,
+      "support": 1,
+      "title": "ひばり・橋の花と喧嘩",
+      "url": "https://filmarks.com/movies/8856",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "ひばり・橋の花と喧嘩",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%B2%E3%81%B0%E3%82%8A%E3%83%BB%E6%A9%8B%E3%81%AE%E8%8A%B1%E3%81%A8%E5%96%A7%E5%98%A9",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:12.084303+00:00"
   },
   "ひまつぶし、のようなもの::2026::127::山本啓太": {
     "candidate": {
@@ -50652,6 +50764,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%EF%BC%86%E3%82%B7%E3%82%AC%E3%83%AC%E3%83%83%E3%83%84",
     "status": "review",
     "updated_at": "2026-11-26T04:23:28.124482+00:00"
+  },
+  "コール＆レスポンス::2026::229::坂上香": {
+    "candidate": {
+      "director": "坂上香",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "229",
+      "score": 21,
+      "support": 3,
+      "title": "コール＆レスポンス",
+      "url": "https://filmarks.com/movies/130517",
+      "year": "2026"
+    },
+    "candidate_count": 27,
+    "filmarks_url": "https://filmarks.com/movies/130517",
+    "query": "コール＆レスポンス",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B3%E3%83%BC%E3%83%AB%EF%BC%86%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9",
+    "status": "accepted",
+    "updated_at": "2026-11-29T03:16:09.802296+00:00"
   },
   "コーンフレーク::2023::93::磯部鉄平": {
     "candidate": {
@@ -74522,6 +74665,37 @@
     "status": "review",
     "updated_at": "2026-11-13T02:54:36.418523+00:00"
   },
+  "メモリィズ::2026::97::坂⻄未郁": {
+    "candidate": {
+      "director": "坂⻄未郁",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "97",
+      "score": 21,
+      "support": 3,
+      "title": "メモリィズ",
+      "url": "https://filmarks.com/movies/126353",
+      "year": "2026"
+    },
+    "candidate_count": 26,
+    "filmarks_url": "https://filmarks.com/movies/126353",
+    "query": "メモリィズ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A1%E3%83%A2%E3%83%AA%E3%82%A3%E3%82%BA",
+    "status": "accepted",
+    "updated_at": "2026-11-29T03:16:08.338846+00:00"
+  },
   "メモリィズ::2026::97::坂西未郁": {
     "candidate": {
       "director": "坂⻄未郁",
@@ -88151,6 +88325,31 @@
     "status": "accepted",
     "updated_at": "2026-09-03T00:18:29.826135+00:00"
   },
+  "劇場版心配無用ノ介天下御免::::::": {
+    "candidate": {
+      "director": "渡辺邦男",
+      "reasons": [
+        "title_partial"
+      ],
+      "runtime": "88",
+      "score": 5,
+      "support": 0,
+      "title": "天下御免",
+      "url": "https://filmarks.com/movies/38377",
+      "year": ""
+    },
+    "candidate_count": 35,
+    "filmarks_url": "",
+    "query": "劇場版 心配無用ノ介 天下御免",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8A%87%E5%A0%B4%E7%89%88%20%E5%BF%83%E9%85%8D%E7%84%A1%E7%94%A8%E3%83%8E%E4%BB%8B%20%E5%A4%A9%E4%B8%8B%E5%BE%A1%E5%85%8D",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:14.580413+00:00"
+  },
   "劇場版旅人検視官道場修作::2026::118::兼﨑涼介": {
     "candidate": {
       "director": "兼﨑涼介",
@@ -88270,6 +88469,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%8A%87%E5%A0%B4%E7%89%88%E7%B7%8F%E9%9B%86%E7%B7%A8%E3%80%90%E5%BE%8C%E7%B7%A8%E3%80%91%E3%83%A1%E3%82%A4%E3%83%89%E3%82%A4%E3%83%B3%E3%82%A2%E3%83%93%E3%82%B9%20%E6%94%BE%E6%B5%AA%E3%81%99%E3%82%8B%E9%BB%84%E6%98%8F",
     "status": "accepted",
     "updated_at": "2026-06-07T05:10:45.143275+00:00"
+  },
+  "劇場版荒野に希望の灯をともす::2022::90::谷津賢二": {
+    "candidate": {
+      "director": "出崎統",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "88",
+      "score": -14,
+      "support": 1,
+      "title": "エースをねらえ！　劇場版",
+      "url": "https://filmarks.com/movies/27162",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "",
+    "query": "劇場版 荒野に希望の灯をともす",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": -14,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8A%87%E5%A0%B4%E7%89%88%20%E8%8D%92%E9%87%8E%E3%81%AB%E5%B8%8C%E6%9C%9B%E3%81%AE%E7%81%AF%E3%82%92%E3%81%A8%E3%82%82%E3%81%99",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:05.955429+00:00"
   },
   "劇場版魔法少女まどか☆マギカ〈ワルプルギスの廻天〉::2026::120::新房昭之": {
     "candidate": {
@@ -89966,6 +90194,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%8F%B0%E9%A2%A8%E3%82%AF%E3%83%A9%E3%83%96",
     "status": "accepted",
     "updated_at": "2026-08-03T23:33:33.126396+00:00"
+  },
+  "台風騒動記::1956::107::山本薩夫": {
+    "candidate": {
+      "director": "山本薩夫",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "107",
+      "score": 18,
+      "support": 2,
+      "title": "台風騒動記",
+      "url": "https://filmarks.com/movies/26672",
+      "year": ""
+    },
+    "candidate_count": 6,
+    "filmarks_url": "https://filmarks.com/movies/26672",
+    "query": "台風騒動記",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8F%B0%E9%A2%A8%E9%A8%92%E5%8B%95%E8%A8%98",
+    "status": "accepted",
+    "updated_at": "2026-11-29T03:16:11.062062+00:00"
   },
   "名探偵コナン14番目の標的::1998::99::こだま兼嗣": {
     "candidate": {
@@ -104408,6 +104665,37 @@
     "status": "review",
     "updated_at": "2026-06-18T00:04:36.258582+00:00"
   },
+  "愛の挨拶::2025::27::岩松あきら": {
+    "candidate": {
+      "director": "岩松あきら",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director"
+      ],
+      "runtime": "27",
+      "score": 12,
+      "support": 2,
+      "title": "愛の挨拶",
+      "url": "https://filmarks.com/movies/127361",
+      "year": "2026"
+    },
+    "candidate_count": 1,
+    "filmarks_url": "https://filmarks.com/movies/127361",
+    "query": "愛の挨拶",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director"
+    ],
+    "score": 12,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%84%9B%E3%81%AE%E6%8C%A8%E6%8B%B6",
+    "status": "accepted",
+    "updated_at": "2026-11-29T03:16:05.209036+00:00"
+  },
   "愛の新世界::1994::115::高橋伴明": {
     "candidate": {
       "director": "高橋伴明",
@@ -104902,6 +105190,31 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%88%91%E5%9C%A8%E9%80%99%E8%A3%A1%E7%AD%89%E4%BD%A0",
     "status": "accepted",
     "updated_at": "2026-07-15T23:23:13.857773+00:00"
+  },
+  "或る女たらしの死::::::": {
+    "candidate": {
+      "director": "下社敦郎",
+      "reasons": [
+        "title_exact"
+      ],
+      "runtime": "71",
+      "score": 10,
+      "support": 0,
+      "title": "或る女たらしの死",
+      "url": "https://filmarks.com/movies/131668",
+      "year": "2026"
+    },
+    "candidate_count": 26,
+    "filmarks_url": "",
+    "query": "或る女たらしの死",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%88%96%E3%82%8B%E5%A5%B3%E3%81%9F%E3%82%89%E3%81%97%E3%81%AE%E6%AD%BB",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:16.064782+00:00"
   },
   "戦いの向こう侍たちの記録2026worldbaseballclassic::2026::119::三木慎太郎": {
     "candidate": {
@@ -134723,6 +135036,37 @@
     "status": "accepted",
     "updated_at": "2026-06-16T00:12:59.458379+00:00"
   },
+  "還り花::2026::84::編集三室力也": {
+    "candidate": {
+      "director": "三室力也",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "84",
+      "score": 11,
+      "support": 2,
+      "title": "還り花",
+      "url": "https://filmarks.com/movies/131128",
+      "year": "2026"
+    },
+    "candidate_count": 28,
+    "filmarks_url": "",
+    "query": "還り花",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E9%82%84%E3%82%8A%E8%8A%B1",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:17.289468+00:00"
+  },
   "部屋lachambre::::::": {
     "candidate": {
       "director": "ヴィム・ヴェンダース",
@@ -141323,6 +141667,35 @@
     "status": "review",
     "updated_at": "2026-08-27T03:28:33.087886+00:00"
   },
+  "얼굴::2025::103::ヨンサンホ新感染ファイナルエクスプレス": {
+    "candidate": {
+      "director": "ソン・チャンヨン",
+      "reasons": [
+        "title_miss",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "103",
+      "score": -12,
+      "support": 1,
+      "title": "フェイスレス　顔のないボス",
+      "url": "https://filmarks.com/movies/86971",
+      "year": ""
+    },
+    "candidate_count": 8,
+    "filmarks_url": "",
+    "query": "얼굴",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": -12,
+    "search_url": "https://filmarks.com/search/movies?q=%EC%96%BC%EA%B5%B4",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:07.384180+00:00"
+  },
   "여행자의필요::2024::90::ホンサンス": {
     "candidate": {
       "director": "ホン・サンス",
@@ -142361,6 +142734,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%EF%BC%BB%E3%81%97%E3%82%83%E3%81%B9%E3%82%8C%E5%A0%B4%EF%BC%BD%EF%BE%87%EF%BD%B0%EF%BD%B3%EF%BE%9E%EF%BD%AA%EF%BE%99%EF%BD%B3%EF%BE%9E%EF%BD%A7%EF%BD%B0%EF%BD%B8%EF%BE%9E",
     "status": "review",
     "updated_at": "2026-08-04T23:33:05.072768+00:00"
+  },
+  "［前田弘二監督特集］放し飼いの人々【b】ラーメン遊泳禁止区域先輩の女::::::前田弘二": {
+    "candidate": {
+      "director": "前田弘二",
+      "reasons": [
+        "title_partial",
+        "director"
+      ],
+      "runtime": "",
+      "score": 10,
+      "support": 1,
+      "title": "先輩の女",
+      "url": "https://filmarks.com/movies/130288",
+      "year": ""
+    },
+    "candidate_count": 23,
+    "filmarks_url": "",
+    "query": "［前田弘二監督特集］放し飼いの人々【B】ラーメン／遊泳禁止区域／先輩の女",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "director"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=%EF%BC%BB%E5%89%8D%E7%94%B0%E5%BC%98%E4%BA%8C%E7%9B%A3%E7%9D%A3%E7%89%B9%E9%9B%86%EF%BC%BD%E6%94%BE%E3%81%97%E9%A3%BC%E3%81%84%E3%81%AE%E4%BA%BA%E3%80%85%E3%80%90B%E3%80%91%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%EF%BC%8F%E9%81%8A%E6%B3%B3%E7%A6%81%E6%AD%A2%E5%8C%BA%E5%9F%9F%EF%BC%8F%E5%85%88%E8%BC%A9%E3%81%AE%E5%A5%B3",
+    "status": "review",
+    "updated_at": "2026-11-29T03:16:19.907103+00:00"
   },
   "［舞台挨拶付］peacockﾋﾟｰｺｯｸ::::::": {
     "candidate": {
