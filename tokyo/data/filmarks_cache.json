@@ -4951,6 +4951,35 @@
     "status": "review",
     "updated_at": "2026-07-23T23:23:45.863676+00:00"
   },
+  "citystreets::1931::83::roubenmamoulian": {
+    "candidate": {
+      "director": "ルーベン・マムーリアン",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "82",
+      "score": 6,
+      "support": 1,
+      "title": "市街",
+      "url": "https://filmarks.com/movies/22276",
+      "year": ""
+    },
+    "candidate_count": 34,
+    "filmarks_url": "",
+    "query": "City Streets",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=City%20Streets",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:25.320625+00:00"
+  },
   "citystreets::1931::83::ルーベンマムーリアン": {
     "candidate": {
       "director": "ルーベン・マムーリアン",
@@ -8510,6 +8539,35 @@
     "status": "review",
     "updated_at": "2026-07-23T23:23:49.943939+00:00"
   },
+  "hellonfriscobay::1955::98::franktuttle": {
+    "candidate": {
+      "director": "フランク・タトル",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "98",
+      "score": 8,
+      "support": 1,
+      "title": "地獄の埠頭",
+      "url": "https://filmarks.com/movies/15541",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "Hell on Frisco Bay",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=Hell%20on%20Frisco%20Bay",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:22.785695+00:00"
+  },
   "hellonfriscobay::1955::98::フランクタトル": {
     "candidate": {
       "director": "フランク・タトル",
@@ -8979,6 +9037,35 @@
     "search_url": "https://filmarks.com/search/movies?q=H%C3%BAsm%C3%A6%C3%B0rask%C3%B3linn",
     "status": "accepted",
     "updated_at": "2026-07-04T23:32:07.709867+00:00"
+  },
+  "i,thejury::1953::87::harryessex": {
+    "candidate": {
+      "director": "ハリー・エセックス",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "87",
+      "score": 8,
+      "support": 1,
+      "title": "裁くのは俺だ",
+      "url": "https://filmarks.com/movies/129562",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "I, the Jury",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=I%2C%20the%20Jury",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:21.483379+00:00"
   },
   "i,thejury::1953::87::ハリーエセックス": {
     "candidate": {
@@ -23322,6 +23409,35 @@
     "status": "review",
     "updated_at": "2026-07-23T23:23:51.298110+00:00"
   },
+  "thebreakingpoint::1950::97::michaelcurtiz": {
+    "candidate": {
+      "director": "マイケル・カーティス",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "97",
+      "score": 8,
+      "support": 1,
+      "title": "破局",
+      "url": "https://filmarks.com/movies/26728",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "The Breaking Point",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=The%20Breaking%20Point",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:17.245568+00:00"
+  },
   "thebreakingpoint::1950::97::マイケルカーティス": {
     "candidate": {
       "director": "マイケル・カーティス",
@@ -33735,6 +33851,35 @@
     "status": "review",
     "updated_at": "2026-11-29T03:16:13.305388+00:00"
   },
+  "こちら55号応答せよ!危機百発::1970::88::野村芳太郎": {
+    "candidate": {
+      "director": "イングマール・ベルイマン",
+      "reasons": [
+        "title_partial",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "89",
+      "score": 1,
+      "support": 1,
+      "title": "危機",
+      "url": "https://filmarks.com/movies/45113",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "こちら55号応答せよ! 危機百発",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%93%E3%81%A1%E3%82%8955%E5%8F%B7%E5%BF%9C%E7%AD%94%E3%81%9B%E3%82%88%21%20%E5%8D%B1%E6%A9%9F%E7%99%BE%E7%99%BA",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:13.728219+00:00"
+  },
   "このごにおよんで愛など::2026::128::広瀬奈々子": {
     "candidate": {
       "director": "広瀬奈々子",
@@ -35158,6 +35303,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%81%9D%E3%81%A3%E3%81%A8%E3%81%8A%E4%BC%91%E3%81%BF",
     "status": "review",
     "updated_at": "2026-06-07T05:09:04.803506+00:00"
+  },
+  "その女を殺せ::1952::72::richardfleischer": {
+    "candidate": {
+      "director": "リチャード・フライシャー",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "70",
+      "score": 6,
+      "support": 1,
+      "title": "その女を殺せ",
+      "url": "https://filmarks.com/movies/40485",
+      "year": ""
+    },
+    "candidate_count": 27,
+    "filmarks_url": "",
+    "query": "その女を殺せ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%9D%E3%81%AE%E5%A5%B3%E3%82%92%E6%AE%BA%E3%81%9B",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:16.069828+00:00"
   },
   "それいけ！アンパンマンパンタンと約束の星::2026::61::矢野博之": {
     "candidate": {
@@ -37447,6 +37621,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%81%B2%E3%81%AA%E3%81%8E%E3%81%8F",
     "status": "review",
     "updated_at": "2026-10-26T00:22:51.696354+00:00"
+  },
+  "ひばり橋の花と喧嘩::1969::94::野村芳太郎": {
+    "candidate": {
+      "director": "野村芳太郎",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "94",
+      "score": 18,
+      "support": 2,
+      "title": "ひばり・橋の花と喧嘩",
+      "url": "https://filmarks.com/movies/8856",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "https://filmarks.com/movies/8856",
+    "query": "ひばり・橋の花と喧嘩",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%B2%E3%81%B0%E3%82%8A%E3%83%BB%E6%A9%8B%E3%81%AE%E8%8A%B1%E3%81%A8%E5%96%A7%E5%98%A9",
+    "status": "accepted",
+    "updated_at": "2026-11-30T03:38:14.841343+00:00"
   },
   "ひばり橋の花と喧嘩::1969::94::野村芳太郎、ジェームス三木": {
     "candidate": {
@@ -47316,6 +47519,33 @@
     "status": "review",
     "updated_at": "2026-11-08T01:34:24.254302+00:00"
   },
+  "カレーライス::1962::83::渡邊祐介": {
+    "candidate": {
+      "director": "渡邊祐介",
+      "reasons": [
+        "title_exact",
+        "director"
+      ],
+      "runtime": "",
+      "score": 15,
+      "support": 1,
+      "title": "カレーライス",
+      "url": "https://filmarks.com/movies/35858",
+      "year": ""
+    },
+    "candidate_count": 30,
+    "filmarks_url": "https://filmarks.com/movies/35858",
+    "query": "カレーライス",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "director"
+    ],
+    "score": 15,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%A9%E3%82%A4%E3%82%B9",
+    "status": "accepted",
+    "updated_at": "2026-11-30T03:38:12.476840+00:00"
+  },
   "カンタ！ティモール::2012::110::": {
     "candidate": {
       "director": "広田奈津子",
@@ -48025,6 +48255,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%AC%E3%83%A1%E3%83%A9%E5%AF%BE%E6%B7%B1%E6%B5%B7%E6%80%AA%E7%8D%A3%E3%82%B8%E3%82%B0%E3%83%A9",
     "status": "accepted",
     "updated_at": "2026-10-16T16:22:01.476596+00:00"
+  },
+  "ガラスの鍵::1942::82::stuartheisler": {
+    "candidate": {
+      "director": "フランク・タトル",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "80",
+      "score": 6,
+      "support": 1,
+      "title": "ガラスの鍵",
+      "url": "https://filmarks.com/movies/36663",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "",
+    "query": "ガラスの鍵",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%AC%E3%83%A9%E3%82%B9%E3%81%AE%E9%8D%B5",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:18.447273+00:00"
   },
   "ガラスの鍵::1942::82::スチュアートヘイスラー": {
     "candidate": {
@@ -64341,6 +64600,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%A2%E3%83%AF%E3%83%BC",
     "status": "accepted",
     "updated_at": "2026-06-07T05:11:50.899466+00:00"
+  },
+  "ハッピーエンド::2024::107::梶雄太": {
+    "candidate": {
+      "director": "ミヒャエル・ハネケ",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "107",
+      "score": 2,
+      "support": 1,
+      "title": "ハッピーエンド",
+      "url": "https://filmarks.com/movies/64865",
+      "year": "2018"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "ハッピーエンド",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 2,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%A8%E3%83%B3%E3%83%89",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:26.712864+00:00"
   },
   "ハッピーエンド::2024::113::空音央": {
     "candidate": {
@@ -88325,6 +88615,35 @@
     "status": "accepted",
     "updated_at": "2026-09-03T00:18:29.826135+00:00"
   },
+  "劇場版心配無用ノ介天下御免::2026::76::安田淳一": {
+    "candidate": {
+      "director": "渡辺邦男",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "88",
+      "score": -4,
+      "support": 0,
+      "title": "天下御免",
+      "url": "https://filmarks.com/movies/38377",
+      "year": ""
+    },
+    "candidate_count": 35,
+    "filmarks_url": "",
+    "query": "劇場版 心配無用ノ介 天下御免",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": -4,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8A%87%E5%A0%B4%E7%89%88%20%E5%BF%83%E9%85%8D%E7%84%A1%E7%94%A8%E3%83%8E%E4%BB%8B%20%E5%A4%A9%E4%B8%8B%E5%BE%A1%E5%85%8D",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:11.415580+00:00"
+  },
   "劇場版心配無用ノ介天下御免::::::": {
     "candidate": {
       "director": "渡辺邦男",
@@ -101125,6 +101444,35 @@
     "status": "review",
     "updated_at": "2026-07-23T23:23:57.481890+00:00"
   },
+  "影なき男::1934::90::w.s.vandyke": {
+    "candidate": {
+      "director": "W・S・ヴァン・ダイク",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "92",
+      "score": 6,
+      "support": 1,
+      "title": "影なき男",
+      "url": "https://filmarks.com/movies/29515",
+      "year": ""
+    },
+    "candidate_count": 28,
+    "filmarks_url": "",
+    "query": "影なき男",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%BD%B1%E3%81%AA%E3%81%8D%E7%94%B7",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:19.585754+00:00"
+  },
   "影なき男::1934::90::ウィリアムsヴァンダイク": {
     "candidate": {
       "director": "W・S・ヴァン・ダイク",
@@ -102628,6 +102976,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%81%8B%E3%81%99%E3%82%8B%E6%83%91%E6%98%9F",
     "status": "review",
     "updated_at": "2026-07-24T23:28:00.917671+00:00"
+  },
+  "恋にいのちを::1961::92::増村保造": {
+    "candidate": {
+      "director": "増村保造",
+      "reasons": [
+        "title_exact",
+        "director"
+      ],
+      "runtime": "",
+      "score": 15,
+      "support": 1,
+      "title": "恋にいのちを",
+      "url": "https://filmarks.com/movies/28689",
+      "year": ""
+    },
+    "candidate_count": 25,
+    "filmarks_url": "https://filmarks.com/movies/28689",
+    "query": "恋にいのちを",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "director"
+    ],
+    "score": 15,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%81%8B%E3%81%AB%E3%81%84%E3%81%AE%E3%81%A1%E3%82%92",
+    "status": "accepted",
+    "updated_at": "2026-11-30T03:38:09.439436+00:00"
   },
   "恋にいのちを::1961::94::増村保造": {
     "candidate": {
@@ -115351,6 +115726,35 @@
     "status": "review",
     "updated_at": "2026-07-23T23:23:43.227266+00:00"
   },
+  "殺人者::1946::95::ロバートシオドマク": {
+    "candidate": {
+      "director": "ロバート・シオドマク",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "105",
+      "score": 11,
+      "support": 1,
+      "title": "殺人者",
+      "url": "https://filmarks.com/movies/11654",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "殺人者",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%AE%BA%E4%BA%BA%E8%80%85",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:24.032973+00:00"
+  },
   "殺人者〈1946年〉::::::": {
     "candidate": {
       "director": "イ・ギウク",
@@ -118176,6 +118580,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%B8%A9%E6%B3%89%E3%82%B7%E3%83%A3%E3%83%BC%E3%82%AF2%E4%B9%9D%E5%B7%9E%E5%A4%A7%E6%B1%BA%E6%88%A6",
     "status": "review",
     "updated_at": "2026-09-01T01:29:26.990560+00:00"
+  },
+  "湖中の女::1946::103::robertmontgomery": {
+    "candidate": {
+      "director": "ロバート・モンゴメリー",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "103",
+      "score": 8,
+      "support": 1,
+      "title": "湖中の女",
+      "url": "https://filmarks.com/movies/12343",
+      "year": ""
+    },
+    "candidate_count": 9,
+    "filmarks_url": "",
+    "query": "湖中の女",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%B9%96%E4%B8%AD%E3%81%AE%E5%A5%B3",
+    "status": "review",
+    "updated_at": "2026-11-30T03:38:20.659007+00:00"
   },
   "湖中の女::1946::105::robertmontgomery": {
     "candidate": {
