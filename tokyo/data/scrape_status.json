@@ -1,7 +1,7 @@
 {
-  "scraped_at": "2026-12-01T11:02:12+00:00",
-  "run_id": "46628370403",
-  "current_showings": 3019,
+  "scraped_at": "2026-12-02T17:43:28+00:00",
+  "run_id": "46932900494",
+  "current_showings": 3467,
   "current_cinemas": 54,
   "source_issues": [
     {
@@ -17,16 +17,10 @@
       "error": null
     },
     {
-      "cinema": "Jack and Betty Yokohama",
-      "status": "WARNING",
-      "count": 0,
-      "error": null
-    },
-    {
       "cinema": "White Cine Quinto",
       "status": "FAILURE",
       "count": 0,
-      "error": "404 Client Error: Not Found for url: https://www.cinequinto.com/white/movie/"
+      "error": "503 Server Error: Service Temporarily Unavailable for url: https://www.cinequinto.com/white/movie/"
     }
   ]
 }
