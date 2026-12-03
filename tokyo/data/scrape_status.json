@@ -1,8 +1,8 @@
 {
-  "scraped_at": "2026-12-02T17:43:28+00:00",
-  "run_id": "46932900494",
-  "current_showings": 3467,
-  "current_cinemas": 54,
+  "scraped_at": "2026-12-03T21:46:39+00:00",
+  "run_id": "47206562695",
+  "current_showings": 3553,
+  "current_cinemas": 53,
   "source_issues": [
     {
       "cinema": "Kino Cinema",
@@ -20,7 +20,7 @@
       "cinema": "White Cine Quinto",
       "status": "FAILURE",
       "count": 0,
-      "error": "503 Server Error: Service Temporarily Unavailable for url: https://www.cinequinto.com/white/movie/"
+      "error": "404 Client Error: Not Found for url: https://www.cinequinto.com/white/movie/"
     }
   ]
 }
