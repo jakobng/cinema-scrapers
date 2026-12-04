@@ -377,6 +377,31 @@
     "status": "review",
     "updated_at": "2026-06-29T23:26:12.398162+00:00"
   },
+  "1226土～19土::::::": {
+    "candidate": {
+      "director": "内田吐夢",
+      "reasons": [
+        "title_partial"
+      ],
+      "runtime": "92",
+      "score": 5,
+      "support": 0,
+      "title": "土",
+      "url": "https://filmarks.com/movies/37321",
+      "year": ""
+    },
+    "candidate_count": 19,
+    "filmarks_url": "",
+    "query": "12 / 26 （土） ～ 1 / 9 （土）",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=12%20/%2026%20%EF%BC%88%E5%9C%9F%EF%BC%89%20%EF%BD%9E%201%20/%209%20%EF%BC%88%E5%9C%9F%EF%BC%89",
+    "status": "review",
+    "updated_at": "2026-12-04T11:20:20.611338+00:00"
+  },
   "1230【吹替】アメリと雨の物語::::::": {
     "candidate": {
       "director": "マイリス・ヴァラード",
@@ -7045,6 +7070,33 @@
     "search_url": "https://filmarks.com/search/movies?q=EXO%20PLANET%20%236%20-%20EXhOrizon%20%5Bdot%5D%20in%20CINEMAS",
     "status": "review",
     "updated_at": "2026-11-08T01:33:55.068010+00:00"
+  },
+  "feelunfeelフィールアンフィール―感覚過敏と感じない社会::2026::118::": {
+    "candidate": {
+      "director": "ザニア・アダミ",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch"
+      ],
+      "runtime": "29",
+      "score": 1,
+      "support": 0,
+      "title": "感覚",
+      "url": "https://filmarks.com/movies/70796",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "Feel/Unfeel フィール／アンフィール ―感覚過敏と感じない社会",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=Feel/Unfeel%20%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%EF%BC%8F%E3%82%A2%E3%83%B3%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%20%E2%80%95%E6%84%9F%E8%A6%9A%E9%81%8E%E6%95%8F%E3%81%A8%E6%84%9F%E3%81%98%E3%81%AA%E3%81%84%E7%A4%BE%E4%BC%9A",
+    "status": "review",
+    "updated_at": "2026-12-04T11:20:19.260430+00:00"
   },
   "feverビーバー！::2022::108::マイクチェスリック": {
     "candidate": {
@@ -32376,6 +32428,35 @@
     "status": "review",
     "updated_at": "2026-09-12T00:25:00.610248+00:00"
   },
+  "いごっそう革命児坂本清馬::2026::98::大塚正之": {
+    "candidate": {
+      "director": "キム・ソンホン",
+      "reasons": [
+        "title_miss",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "98",
+      "score": -12,
+      "support": 1,
+      "title": "失踪",
+      "url": "https://filmarks.com/movies/41263",
+      "year": ""
+    },
+    "candidate_count": 28,
+    "filmarks_url": "",
+    "query": "いごっそう革命児 坂本清馬",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": -12,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%84%E3%81%94%E3%81%A3%E3%81%9D%E3%81%86%E9%9D%A9%E5%91%BD%E5%85%90%20%E5%9D%82%E6%9C%AC%E6%B8%85%E9%A6%AC",
+    "status": "review",
+    "updated_at": "2026-12-04T11:20:12.347435+00:00"
+  },
   "いごっそう革命児坂本清馬::::::": {
     "candidate": {
       "director": "ウィリアム・ディターレ",
@@ -47731,6 +47812,37 @@
     "status": "review",
     "updated_at": "2026-08-10T23:08:29.143339+00:00"
   },
+  "オークストリートの異変::2026::100::デヴィッドロバートミッチェル": {
+    "candidate": {
+      "director": "デヴィッド・ロバート・ミッチェル",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "100",
+      "score": 21,
+      "support": 3,
+      "title": "オークストリートの異変",
+      "url": "https://filmarks.com/movies/124155",
+      "year": "2026"
+    },
+    "candidate_count": 31,
+    "filmarks_url": "https://filmarks.com/movies/124155",
+    "query": "オークストリートの異変",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%AA%E3%83%BC%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88%E3%81%AE%E7%95%B0%E5%A4%89",
+    "status": "accepted",
+    "updated_at": "2026-12-04T11:20:15.154495+00:00"
+  },
   "オーパンクペ::1968::68::ギィジル": {
     "candidate": {
       "director": "原正弘",
@@ -61440,6 +61552,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%87%E3%82%A3%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%BB%E3%83%87%E3%82%A4",
     "status": "review",
     "updated_at": "2026-10-16T16:20:32.311104+00:00"
+  },
+  "ディスクロージャーデイ::2026::145::スティーヴンスピルバーグ": {
+    "candidate": {
+      "director": "スティーヴン・スピルバーグ",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "145",
+      "score": 21,
+      "support": 3,
+      "title": "ディスクロージャー・デイ",
+      "url": "https://filmarks.com/movies/126412",
+      "year": "2026"
+    },
+    "candidate_count": 33,
+    "filmarks_url": "https://filmarks.com/movies/126412",
+    "query": "ディスクロージャー・デイ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%87%E3%82%A3%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%BB%E3%83%87%E3%82%A4",
+    "status": "accepted",
+    "updated_at": "2026-12-04T11:20:16.448517+00:00"
   },
   "ディスタンス::2001::132::是枝裕和": {
     "candidate": {
@@ -102368,6 +102511,37 @@
     "status": "review",
     "updated_at": "2026-12-02T17:42:59.303328+00:00"
   },
+  "島の光きぼう::2026::102::田村杏太郎": {
+    "candidate": {
+      "director": "河瀨直美",
+      "reasons": [
+        "title_partial",
+        "year_mismatch",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "102",
+      "score": -3,
+      "support": 1,
+      "title": "光",
+      "url": "https://filmarks.com/movies/70981",
+      "year": "2017"
+    },
+    "candidate_count": 22,
+    "filmarks_url": "",
+    "query": "島の光（きぼう）",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "year_mismatch",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": -3,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%B3%B6%E3%81%AE%E5%85%89%EF%BC%88%E3%81%8D%E3%81%BC%E3%81%86%EF%BC%89",
+    "status": "review",
+    "updated_at": "2026-12-04T11:20:14.090701+00:00"
+  },
   "嵐が丘::2026::136::エメラルドフェネル": {
     "candidate": {
       "director": "エメラルド・フェネル",
@@ -105091,6 +105265,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%80%AA%E5%A5%87%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E5%B8%83%E5%91%8A%E3%82%92%E7%9F%A5%E3%82%89%E3%81%AC%E8%80%85%E9%81%94%E3%81%AB",
     "status": "accepted",
     "updated_at": "2026-07-21T23:24:24.452268+00:00"
+  },
+  "怪奇蒐集者themovie::2026::73::横山一洋": {
+    "candidate": {
+      "director": "横山一洋",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "73",
+      "score": 21,
+      "support": 3,
+      "title": "怪奇蒐集者 THE MOVIE",
+      "url": "https://filmarks.com/movies/131667",
+      "year": "2026"
+    },
+    "candidate_count": 29,
+    "filmarks_url": "https://filmarks.com/movies/131667",
+    "query": "怪奇蒐集者 THE MOVIE",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%80%AA%E5%A5%87%E8%92%90%E9%9B%86%E8%80%85%20THE%20MOVIE",
+    "status": "accepted",
+    "updated_at": "2026-12-04T11:20:17.896449+00:00"
   },
   "怪奇蒐集者themovie::::::": {
     "candidate": {

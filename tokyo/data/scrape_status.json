@@ -1,9 +1,27 @@
 {
-  "scraped_at": "2026-12-03T21:46:39+00:00",
-  "run_id": "47206562695",
-  "current_showings": 3553,
-  "current_cinemas": 53,
+  "scraped_at": "2026-12-04T11:20:30+00:00",
+  "run_id": "47320920487",
+  "current_showings": 3612,
+  "current_cinemas": 54,
   "source_issues": [
+    {
+      "cinema": "Theatre Shinjuku",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Human Trust Cinema Shibuya",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Human Trust Cinema Yurakucho",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
     {
       "cinema": "Kino Cinema",
       "status": "WARNING",
@@ -18,9 +36,9 @@
     },
     {
       "cinema": "White Cine Quinto",
-      "status": "FAILURE",
+      "status": "WARNING",
       "count": 0,
-      "error": "404 Client Error: Not Found for url: https://www.cinequinto.com/white/movie/"
+      "error": null
     }
   ]
 }
