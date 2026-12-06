@@ -10185,6 +10185,37 @@
     "status": "review",
     "updated_at": "2026-08-27T03:28:59.499868+00:00"
   },
+  "kizuna::2026::106::川岸才門": {
+    "candidate": {
+      "director": "川岸才門",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "106",
+      "score": 21,
+      "support": 3,
+      "title": "KIZUNA",
+      "url": "https://filmarks.com/movies/129553",
+      "year": "2026"
+    },
+    "candidate_count": 25,
+    "filmarks_url": "https://filmarks.com/movies/129553",
+    "query": "KIZUNA",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=KIZUNA",
+    "status": "accepted",
+    "updated_at": "2026-12-06T03:27:49.936460+00:00"
+  },
   "kizuna::::106::川岸才門": {
     "candidate": {
       "director": "川岸才門",
@@ -34597,6 +34628,37 @@
     "status": "review",
     "updated_at": "2026-06-30T23:38:25.895047+00:00"
   },
+  "きれっぱしの愛::2025::109::フリーヌルパルマソンゴッドランドgodland": {
+    "candidate": {
+      "director": "フリヌル・パルマソン",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "109",
+      "score": 2,
+      "support": 1,
+      "title": "きれっぱしの愛",
+      "url": "https://filmarks.com/movies/125805",
+      "year": "2026"
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "きれっぱしの愛",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 2,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%8D%E3%82%8C%E3%81%A3%E3%81%B1%E3%81%97%E3%81%AE%E6%84%9B",
+    "status": "review",
+    "updated_at": "2026-12-06T03:27:41.182092+00:00"
+  },
   "きれっぱしの愛字幕::::109::フリーヌルパルマソン": {
     "candidate": {
       "director": "フリヌル・パルマソン",
@@ -52494,6 +52556,35 @@
     "status": "accepted",
     "updated_at": "2026-11-23T02:47:12.424904+00:00"
   },
+  "コント55号水前寺清子の大勝負::1970::85::野村芳太郎、砂山圭介、山根成之": {
+    "candidate": {
+      "director": "井上梅次",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "92",
+      "score": -4,
+      "support": 0,
+      "title": "大勝負",
+      "url": "https://filmarks.com/movies/13238",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "コント55号水前寺清子の大勝負",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": -4,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B3%E3%83%B3%E3%83%8855%E5%8F%B7%E6%B0%B4%E5%89%8D%E5%AF%BA%E6%B8%85%E5%AD%90%E3%81%AE%E5%A4%A7%E5%8B%9D%E8%B2%A0",
+    "status": "review",
+    "updated_at": "2026-12-06T03:27:45.369483+00:00"
+  },
   "コントラクトキラー::1990::80::アキカウリスマキ": {
     "candidate": {
       "director": "アキ・カウリスマキ",
@@ -56589,6 +56680,31 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E3%83%A1%E3%83%B3",
     "status": "accepted",
     "updated_at": "2026-08-23T22:50:13.767123+00:00"
+  },
+  "シークレットサンシャイン4kレストア＜イチャンドン特集＞::::::": {
+    "candidate": {
+      "director": "イ・チャンドン",
+      "reasons": [
+        "title_partial"
+      ],
+      "runtime": "142",
+      "score": 5,
+      "support": 0,
+      "title": "シークレット・サンシャイン 4K レストア",
+      "url": "https://filmarks.com/movies/110780",
+      "year": "2023"
+    },
+    "candidate_count": 36,
+    "filmarks_url": "",
+    "query": "シークレット・サンシャイン 4Kレストア ＜イ・チャンドン特集＞",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3%204K%E3%83%AC%E3%82%B9%E3%83%88%E3%82%A2%20%EF%BC%9C%E3%82%A4%E3%83%BB%E3%83%81%E3%83%A3%E3%83%B3%E3%83%89%E3%83%B3%E7%89%B9%E9%9B%86%EF%BC%9E",
+    "status": "review",
+    "updated_at": "2026-12-06T03:27:52.138423+00:00"
   },
   "シークレットサンシャイン::2007::142::イチャンドン": {
     "candidate": {
@@ -73395,6 +73511,31 @@
     "status": "accepted",
     "updated_at": "2026-06-07T23:31:10.954217+00:00"
   },
+  "ポエトリーアグネスの詩4kレストア＜イチャンドン特集＞::::::": {
+    "candidate": {
+      "director": "イ・チャンドン",
+      "reasons": [
+        "title_partial"
+      ],
+      "runtime": "139",
+      "score": 5,
+      "support": 0,
+      "title": "ポエトリー アグネスの詩 4K レストア",
+      "url": "https://filmarks.com/movies/110779",
+      "year": "2023"
+    },
+    "candidate_count": 34,
+    "filmarks_url": "",
+    "query": "ポエトリー アグネスの詩 4Kレストア ＜イ・チャンドン特集＞",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%9D%E3%82%A8%E3%83%88%E3%83%AA%E3%83%BC%20%E3%82%A2%E3%82%B0%E3%83%8D%E3%82%B9%E3%81%AE%E8%A9%A9%204K%E3%83%AC%E3%82%B9%E3%83%88%E3%82%A2%20%EF%BC%9C%E3%82%A4%E3%83%BB%E3%83%81%E3%83%A3%E3%83%B3%E3%83%89%E3%83%B3%E7%89%B9%E9%9B%86%EF%BC%9E",
+    "status": "review",
+    "updated_at": "2026-12-06T03:27:53.504892+00:00"
+  },
   "ポエトリーアグネスの詩::2010::139::イチャンドン": {
     "candidate": {
       "director": "イ・チャンドン",
@@ -79201,6 +79342,35 @@
     "status": "accepted",
     "updated_at": "2026-12-03T21:46:08.849841+00:00"
   },
+  "ラストソングフォーユー邂逅の浜辺舞台挨拶付::2024::::ジルリョン": {
+    "candidate": {
+      "director": "ジル・リョン",
+      "reasons": [
+        "title_partial",
+        "year_mismatch",
+        "director"
+      ],
+      "runtime": "106",
+      "score": 4,
+      "support": 1,
+      "title": "ラスト・ソング・フォー・ユー 邂逅の浜辺",
+      "url": "https://filmarks.com/movies/121299",
+      "year": "2026"
+    },
+    "candidate_count": 30,
+    "filmarks_url": "",
+    "query": "ラスト・ソング・フォー・ユー 邂逅の浜辺』舞台挨拶付",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "year_mismatch",
+      "director"
+    ],
+    "score": 4,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A9%E3%82%B9%E3%83%88%E3%83%BB%E3%82%BD%E3%83%B3%E3%82%B0%E3%83%BB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%BB%E3%83%A6%E3%83%BC%20%E9%82%82%E9%80%85%E3%81%AE%E6%B5%9C%E8%BE%BA%E3%80%8F%E8%88%9E%E5%8F%B0%E6%8C%A8%E6%8B%B6%E4%BB%98",
+    "status": "review",
+    "updated_at": "2026-12-06T03:27:48.757431+00:00"
+  },
   "ラストファーマー最後の農夫::2021::145::mマニカンダン": {
     "candidate": {
       "director": "M・マニカンダン",
@@ -84256,6 +84426,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E4%B8%89%E5%BA%A6%E7%9B%AE%E3%81%AE%E6%AE%BA%E4%BA%BA",
     "status": "accepted",
     "updated_at": "2026-06-07T05:10:49.356998+00:00"
+  },
+  "三度笠だよ人生は::1970::84::ジェームス三木、野村芳太郎": {
+    "candidate": {
+      "director": "深田金之助",
+      "reasons": [
+        "title_miss",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "84",
+      "score": -12,
+      "support": 1,
+      "title": "いかすじゃねえか三度笠",
+      "url": "https://filmarks.com/movies/7024",
+      "year": ""
+    },
+    "candidate_count": 34,
+    "filmarks_url": "",
+    "query": "三度笠だよ人生は",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": -12,
+    "search_url": "https://filmarks.com/search/movies?q=%E4%B8%89%E5%BA%A6%E7%AC%A0%E3%81%A0%E3%82%88%E4%BA%BA%E7%94%9F%E3%81%AF",
+    "status": "review",
+    "updated_at": "2026-12-06T03:27:44.072814+00:00"
   },
   "三月のライオン::1991::118::矢崎仁司": {
     "candidate": {
@@ -122960,6 +123159,31 @@
     "status": "review",
     "updated_at": "2026-06-07T05:17:18.393571+00:00"
   },
+  "濱口竜介監督特集::::::": {
+    "candidate": {
+      "director": "真砂豪",
+      "reasons": [
+        "title_miss"
+      ],
+      "runtime": "87",
+      "score": -10,
+      "support": 0,
+      "title": "監督力",
+      "url": "https://filmarks.com/movies/113974",
+      "year": ""
+    },
+    "candidate_count": 23,
+    "filmarks_url": "",
+    "query": "濱口竜介監督特集",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss"
+    ],
+    "score": -10,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%BF%B1%E5%8F%A3%E7%AB%9C%E4%BB%8B%E7%9B%A3%E7%9D%A3%E7%89%B9%E9%9B%86",
+    "status": "review",
+    "updated_at": "2026-12-06T03:27:42.971185+00:00"
+  },
   "瀧の白糸::1946::80::木村恵吾": {
     "candidate": {
       "director": "木村恵吾",
@@ -126371,6 +126595,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E7%94%B7%E3%81%AE%E9%AD%82",
     "status": "accepted",
     "updated_at": "2026-08-01T23:23:37.416563+00:00"
+  },
+  "男はつらいよ寅次郎忘れな草::1973::100::山田洋次": {
+    "candidate": {
+      "director": "山田洋次",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "99",
+      "score": 19,
+      "support": 3,
+      "title": "男はつらいよ 寅次郎忘れな草",
+      "url": "https://filmarks.com/movies/18001",
+      "year": "1973"
+    },
+    "candidate_count": 35,
+    "filmarks_url": "https://filmarks.com/movies/18001",
+    "query": "男はつらいよ 寅次郎忘れな草",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime_near",
+      "director"
+    ],
+    "score": 19,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%94%B7%E3%81%AF%E3%81%A4%E3%82%89%E3%81%84%E3%82%88%20%E5%AF%85%E6%AC%A1%E9%83%8E%E5%BF%98%E3%82%8C%E3%81%AA%E8%8D%89",
+    "status": "accepted",
+    "updated_at": "2026-12-06T03:27:46.700912+00:00"
   },
   "男はつらいよ寅次郎忘れな草::1973::99::山田洋次": {
     "candidate": {
@@ -146860,6 +147115,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%EC%9A%B0%EB%A6%AC%EC%9D%98%20%ED%95%98%EB%A3%A8",
     "status": "review",
     "updated_at": "2026-06-07T05:15:14.024683+00:00"
+  },
+  "이창동아이러니의예술::2023::100::alainmazars": {
+    "candidate": {
+      "director": "アラン・マザール",
+      "reasons": [
+        "title_partial",
+        "year",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "99",
+      "score": 4,
+      "support": 2,
+      "title": "イ・チャンドン アイロニーの芸術",
+      "url": "https://filmarks.com/movies/110214",
+      "year": "2023"
+    },
+    "candidate_count": 1,
+    "filmarks_url": "",
+    "query": "이창동: 아이러니의 예술",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "year",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 4,
+    "search_url": "https://filmarks.com/search/movies?q=%EC%9D%B4%EC%B0%BD%EB%8F%99%3A%20%EC%95%84%EC%9D%B4%EB%9F%AC%EB%8B%88%EC%9D%98%20%EC%98%88%EC%88%A0",
+    "status": "review",
+    "updated_at": "2026-12-06T03:27:51.217208+00:00"
   },
   "이창동아이러니의예술::2023::99::アランマザール": {
     "candidate": {
