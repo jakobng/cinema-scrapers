@@ -6359,6 +6359,35 @@
     "status": "review",
     "updated_at": "2026-08-11T23:13:21.711504+00:00"
   },
+  "earthsgreatestenemy::2025::121::abbymartin&mikeprysner": {
+    "candidate": {
+      "director": "ビル・パクストン",
+      "reasons": [
+        "title_miss",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "121",
+      "score": -12,
+      "support": 1,
+      "title": "グレイテスト・ゲーム",
+      "url": "https://filmarks.com/movies/50797",
+      "year": ""
+    },
+    "candidate_count": 28,
+    "filmarks_url": "",
+    "query": "Earth's Greatest Enemy",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": -12,
+    "search_url": "https://filmarks.com/search/movies?q=Earth%27s%20Greatest%20Enemy",
+    "status": "review",
+    "updated_at": "2026-12-07T03:35:59.189469+00:00"
+  },
   "eddington::2025::148::アリアスター": {
     "candidate": {
       "director": "アリ・アスター",
@@ -8199,6 +8228,37 @@
     "search_url": "https://filmarks.com/search/movies?q=GOOD%20BOY%EF%BC%8F%E3%82%B0%E3%83%83%E3%83%89%E3%83%BB%E3%83%9C%E3%83%BC%E3%82%A4",
     "status": "review",
     "updated_at": "2026-07-14T23:22:16.011259+00:00"
+  },
+  "goodone::2024::89::インディアドナルドソン": {
+    "candidate": {
+      "director": "インディア・ドナルドソン",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director"
+      ],
+      "runtime": "89",
+      "score": 12,
+      "support": 2,
+      "title": "グッドワン",
+      "url": "https://filmarks.com/movies/114063",
+      "year": "2026"
+    },
+    "candidate_count": 31,
+    "filmarks_url": "https://filmarks.com/movies/114063",
+    "query": "Good One",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director"
+    ],
+    "score": 12,
+    "search_url": "https://filmarks.com/search/movies?q=Good%20One",
+    "status": "accepted",
+    "updated_at": "2026-12-07T03:35:53.382700+00:00"
   },
   "goutted’or::2023::98::clémentcogitore": {
     "candidate": {
@@ -35885,6 +35945,35 @@
     "status": "review",
     "updated_at": "2026-09-22T01:01:38.457508+00:00"
   },
+  "しびれくらげ::1970::92::増村保造": {
+    "candidate": {
+      "director": "増村保造",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "92",
+      "score": 18,
+      "support": 2,
+      "title": "しびれくらげ",
+      "url": "https://filmarks.com/movies/57749",
+      "year": ""
+    },
+    "candidate_count": 22,
+    "filmarks_url": "https://filmarks.com/movies/57749",
+    "query": "しびれくらげ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%97%E3%81%B3%E3%82%8C%E3%81%8F%E3%82%89%E3%81%92",
+    "status": "accepted",
+    "updated_at": "2026-12-07T03:35:43.531131+00:00"
+  },
   "しびれくらげ::1970::94::増村保造": {
     "candidate": {
       "director": "増村保造",
@@ -52556,6 +52645,35 @@
     "status": "accepted",
     "updated_at": "2026-11-23T02:47:12.424904+00:00"
   },
+  "コント55号水前寺清子の大勝負::1970::85::野村芳太郎": {
+    "candidate": {
+      "director": "野村芳太郎",
+      "reasons": [
+        "title_miss",
+        "runtime",
+        "director"
+      ],
+      "runtime": "85",
+      "score": -2,
+      "support": 2,
+      "title": "コント55号と水前寺清子の大勝負",
+      "url": "https://filmarks.com/movies/13115",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "コント55号水前寺清子の大勝負",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime",
+      "director"
+    ],
+    "score": -2,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B3%E3%83%B3%E3%83%8855%E5%8F%B7%E6%B0%B4%E5%89%8D%E5%AF%BA%E6%B8%85%E5%AD%90%E3%81%AE%E5%A4%A7%E5%8B%9D%E8%B2%A0",
+    "status": "review",
+    "updated_at": "2026-12-07T03:35:50.819400+00:00"
+  },
   "コント55号水前寺清子の大勝負::1970::85::野村芳太郎、砂山圭介、山根成之": {
     "candidate": {
       "director": "井上梅次",
@@ -58932,6 +59050,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%B9%E3%83%99%E3%83%AB%E3%83%88%E3%83%8E%E3%83%BB%E3%83%A2%E3%83%BC%E3%83%86",
     "status": "review",
     "updated_at": "2026-10-22T00:53:26.101208+00:00"
+  },
+  "スペーストラベラーズ::2000::125::本広克行": {
+    "candidate": {
+      "director": "本広克行",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "125",
+      "score": 21,
+      "support": 3,
+      "title": "スペーストラベラーズ",
+      "url": "https://filmarks.com/movies/36525",
+      "year": "2000"
+    },
+    "candidate_count": 30,
+    "filmarks_url": "https://filmarks.com/movies/36525",
+    "query": "スペーストラベラーズ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%99%E3%83%A9%E3%83%BC%E3%82%BA",
+    "status": "accepted",
+    "updated_at": "2026-12-07T03:35:57.868996+00:00"
   },
   "スマッシングマシーン::2025::123::ベニーサフディ": {
     "candidate": {
@@ -71101,6 +71250,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%96%E3%83%AB%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9",
     "status": "accepted",
     "updated_at": "2026-12-05T03:50:29.166021+00:00"
+  },
+  "ブルークリスマス::1978::134::岡本喜八": {
+    "candidate": {
+      "director": "岡本喜八",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "133",
+      "score": 16,
+      "support": 2,
+      "title": "ブルークリスマス",
+      "url": "https://filmarks.com/movies/3610",
+      "year": ""
+    },
+    "candidate_count": 34,
+    "filmarks_url": "https://filmarks.com/movies/3610",
+    "query": "ブルークリスマス",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%96%E3%83%AB%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9",
+    "status": "accepted",
+    "updated_at": "2026-12-07T03:35:49.499378+00:00"
   },
   "ブルースの魂::1973::88::ロバートマンスーリス": {
     "candidate": {
@@ -84456,6 +84634,35 @@
     "status": "review",
     "updated_at": "2026-12-06T03:27:44.072814+00:00"
   },
+  "三度笠だよ人生は::1970::85::野村芳太郎": {
+    "candidate": {
+      "director": "佐々木康",
+      "reasons": [
+        "title_miss",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "85",
+      "score": -12,
+      "support": 1,
+      "title": "旅笠道中",
+      "url": "https://filmarks.com/movies/12637",
+      "year": ""
+    },
+    "candidate_count": 34,
+    "filmarks_url": "",
+    "query": "三度笠だよ人生は",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": -12,
+    "search_url": "https://filmarks.com/search/movies?q=%E4%B8%89%E5%BA%A6%E7%AC%A0%E3%81%A0%E3%82%88%E4%BA%BA%E7%94%9F%E3%81%AF",
+    "status": "review",
+    "updated_at": "2026-12-07T03:35:52.006224+00:00"
+  },
   "三月のライオン::1991::118::矢崎仁司": {
     "candidate": {
       "director": "矢崎仁司",
@@ -84631,6 +84838,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E4%B8%8B%E8%90%BD%E5%90%88%E7%84%BC%E3%81%A8%E3%82%8A%E3%83%A0%E3%83%BC%E3%83%93%E3%83%BC",
     "status": "accepted",
     "updated_at": "2026-08-05T23:30:16.420265+00:00"
+  },
+  "不夜城::1998::122::李志毅": {
+    "candidate": {
+      "director": "リー・チーガイ",
+      "reasons": [
+        "title_partial",
+        "year",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "122",
+      "score": 6,
+      "support": 2,
+      "title": "不夜城 SLEEPLESS TOWN",
+      "url": "https://filmarks.com/movies/22931",
+      "year": "1998"
+    },
+    "candidate_count": 6,
+    "filmarks_url": "",
+    "query": "不夜城",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "year",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E4%B8%8D%E5%A4%9C%E5%9F%8E",
+    "status": "review",
+    "updated_at": "2026-12-07T03:35:56.790913+00:00"
   },
   "不定形の人間像limitlessnea双極の星有科珠々舞踏女enohli荒蕪地にて::::::": {
     "candidate": {
@@ -98141,6 +98379,35 @@
     "status": "accepted",
     "updated_at": "2026-10-16T16:22:09.482619+00:00"
   },
+  "大悪党::1968::92::増村保造": {
+    "candidate": {
+      "director": "増村保造",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "93",
+      "score": 16,
+      "support": 2,
+      "title": "大悪党",
+      "url": "https://filmarks.com/movies/13663",
+      "year": ""
+    },
+    "candidate_count": 34,
+    "filmarks_url": "https://filmarks.com/movies/13663",
+    "query": "大悪党",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%A4%A7%E6%82%AA%E5%85%9A",
+    "status": "accepted",
+    "updated_at": "2026-12-07T03:35:46.691161+00:00"
+  },
   "大悪党::1968::93::増村保造": {
     "candidate": {
       "director": "増村保造",
@@ -100204,6 +100471,35 @@
     "status": "review",
     "updated_at": "2026-11-21T03:24:10.075393+00:00"
   },
+  "女経::1960::101::吉村公三郎": {
+    "candidate": {
+      "director": "増村保造",
+      "reasons": [
+        "title_miss",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "101",
+      "score": -12,
+      "support": 1,
+      "title": "女経（じょきょう）",
+      "url": "https://filmarks.com/movies/10413",
+      "year": ""
+    },
+    "candidate_count": 30,
+    "filmarks_url": "",
+    "query": "女経",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": -12,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%A5%B3%E7%B5%8C",
+    "status": "review",
+    "updated_at": "2026-12-07T03:35:45.261691+00:00"
+  },
   "女鹿::1968::99::": {
     "candidate": {
       "director": "クロード・シャブロル",
@@ -100348,6 +100644,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%A6%84%E6%83%B3%E4%BB%A3%E7%90%86%E4%BA%BA%20%E5%89%8D%E7%B7%A8",
     "status": "review",
     "updated_at": "2026-08-02T23:21:50.794854+00:00"
+  },
+  "妖怪、化物をひろう::2026::108::池田暁": {
+    "candidate": {
+      "director": "池田暁",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "108",
+      "score": 21,
+      "support": 3,
+      "title": "妖怪、化物をひろう",
+      "url": "https://filmarks.com/movies/130597",
+      "year": "2026"
+    },
+    "candidate_count": 27,
+    "filmarks_url": "https://filmarks.com/movies/130597",
+    "query": "妖怪、化物をひろう",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%A6%96%E6%80%AA%E3%80%81%E5%8C%96%E7%89%A9%E3%82%92%E3%81%B2%E3%82%8D%E3%81%86",
+    "status": "accepted",
+    "updated_at": "2026-12-07T03:35:48.115061+00:00"
   },
   "婦系図::1962::99::三隅研次": {
     "candidate": {
@@ -120018,6 +120345,35 @@
     "status": "review",
     "updated_at": "2026-07-19T23:17:10.600926+00:00"
   },
+  "水俣患者さんとその世界::1971::167::土本典昭": {
+    "candidate": {
+      "director": "塚田万理奈",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "38",
+      "score": -4,
+      "support": 0,
+      "title": "世界",
+      "url": "https://filmarks.com/movies/108668",
+      "year": ""
+    },
+    "candidate_count": 24,
+    "filmarks_url": "",
+    "query": "水俣 患者さんとその世界",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": -4,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%B0%B4%E4%BF%A3%20%E6%82%A3%E8%80%85%E3%81%95%E3%82%93%E3%81%A8%E3%81%9D%E3%81%AE%E4%B8%96%E7%95%8C",
+    "status": "review",
+    "updated_at": "2026-12-07T03:35:54.741868+00:00"
+  },
   "氷血::2026::98::内藤瑛亮": {
     "candidate": {
       "director": "内藤瑛亮",
@@ -138375,6 +138731,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E8%B5%A4%E3%81%A8%E9%BB%92",
     "status": "review",
     "updated_at": "2026-08-19T22:54:14.539083+00:00"
+  },
+  "赤穂城断絶::1978::159::深作欣二": {
+    "candidate": {
+      "director": "深作欣二",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "140",
+      "score": 11,
+      "support": 1,
+      "title": "赤穂城断絶",
+      "url": "https://filmarks.com/movies/9211",
+      "year": ""
+    },
+    "candidate_count": 3,
+    "filmarks_url": "",
+    "query": "赤穂城断絶",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%B5%A4%E7%A9%82%E5%9F%8E%E6%96%AD%E7%B5%B6",
+    "status": "review",
+    "updated_at": "2026-12-07T03:35:55.900531+00:00"
   },
   "赤線地帯::1956::85::溝口健二": {
     "candidate": {
