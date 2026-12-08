@@ -15,10 +15,25 @@ from bs4 import BeautifulSoup
 
 # Constants
 BASE_URL = "https://kinocinema.jp"
+EIGALAND_BASE_URL = "https://eigaland.com"
 LOCATIONS = {
     "shinjuku": "kino cinéma新宿",
     "tachikawa": "kino cinéma立川髙島屋S.C.館",
     "minatomirai": "kino cinéma横浜みなとみらい",
+}
+EIGALAND_CINEMA_IDS = {
+    "shinjuku": "1001",
+    "tachikawa": "644",
+    "minatomirai": "636",
+}
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/126.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
 }
 
 import urllib3
@@ -26,9 +41,9 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 def fetch_soup(url: str) -> Optional[BeautifulSoup]:
     try:
-        resp = requests.get(url, timeout=10, verify=False)
+        resp = requests.get(url, headers=HEADERS, timeout=15, verify=False)
         resp.raise_for_status()
-        return BeautifulSoup(resp.text, "html.parser")
+        return BeautifulSoup(resp.content, "html.parser")
     except Exception as e:
         print(f"ERROR [Kino Cinema]: Failed to fetch {url} - {e}", file=sys.stderr)
         return None
@@ -95,12 +110,92 @@ def parse_detail_page(url: str) -> Dict:
 
     return details
 
-def scrape_location(location_slug: str, cinema_name_jp: str) -> List[Dict]:
+def _parse_eigaland_day_rows(
+    soup: BeautifulSoup,
+    cinema_name_jp: str,
+    cinema_site_url: str,
+    date_iso: str,
+) -> List[Dict]:
+    rows: List[Dict] = []
+    seen = set()
+    for row in soup.select("div.cv-row"):
+        name_tag = row.select_one("a.cv-row-name")
+        if not name_tag:
+            continue
+        movie_title = clean_text(name_tag.get_text())
+        if not movie_title:
+            continue
+        for chip in row.select("a.cv-chip"):
+            raw_time = clean_text(chip.get_text(" ", strip=True))
+            match = re.match(r"(\d{1,2}):(\d{2})", raw_time)
+            if not match:
+                continue
+            showtime = f"{int(match.group(1)):02d}:{match.group(2)}"
+            href = (chip.get("href") or "").strip()
+            purchase_url = href if href.startswith("https://app.eigaland.com/booking") else None
+            key = (date_iso, showtime, movie_title)
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append({
+                "cinema_name": cinema_name_jp,
+                "cinema_site_url": cinema_site_url,
+                "movie_title": movie_title,
+                "movie_title_en": None,
+                "date_text": date_iso,
+                "showtime": showtime,
+                "screen_name": "",
+                "director": None,
+                "year": None,
+                "country": None,
+                "runtime_min": None,
+                "detail_page_url": cinema_site_url,
+                "purchase_url": purchase_url,
+            })
+    return rows
+
+
+def scrape_location_eigaland(location_slug: str, cinema_name_jp: str, max_days: int = 7) -> List[Dict]:
+    """Fallback to Eigaland's public Kino Cinema page when kinocinema.jp blocks CI IPs."""
+    cinema_id = EIGALAND_CINEMA_IDS.get(location_slug)
+    if not cinema_id:
+        return []
+    cinema_site_url = f"{BASE_URL}/{location_slug}/"
+    base_page_url = f"{EIGALAND_BASE_URL}/cinema/{cinema_id}"
+    print(f"INFO [Kino Cinema]: Falling back to Eigaland for {cinema_name_jp} ({base_page_url})")
+    first_soup = fetch_soup(base_page_url)
+    if not first_soup:
+        return []
+
+    date_pairs: List[tuple[str, str]] = []
+    seen_dates = set()
+    for anchor in first_soup.select("a.cv-date[href]"):
+        href = anchor.get("href") or ""
+        m = re.search(r"date=(\d{4})/(\d{2})/(\d{2})", href)
+        if not m:
+            continue
+        date_iso = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+        if date_iso not in seen_dates:
+            seen_dates.add(date_iso)
+            date_pairs.append((date_iso, urljoin(base_page_url, href)))
+    if not date_pairs:
+        date_pairs = [(datetime.date.today().isoformat(), base_page_url)]
+
+    all_rows: List[Dict] = []
+    for idx, (date_iso, day_url) in enumerate(date_pairs[:max_days]):
+        day_soup = first_soup if idx == 0 else fetch_soup(day_url)
+        if not day_soup:
+            continue
+        all_rows.extend(_parse_eigaland_day_rows(day_soup, cinema_name_jp, cinema_site_url, date_iso))
+    return all_rows
+
+
+def scrape_location(location_slug: str, cinema_name_jp: str, max_days: int = 7) -> List[Dict]:
     url = f"{BASE_URL}/{location_slug}/"
     print(f"INFO [Kino Cinema]: Scraping {cinema_name_jp} ({url})")
     soup = fetch_soup(url)
     if not soup:
-        return []
+        return scrape_location_eigaland(location_slug, cinema_name_jp, max_days=max_days)
 
     # Get today's date
     today = datetime.date.today()
@@ -131,7 +226,7 @@ def scrape_location(location_slug: str, cinema_name_jp: str) -> List[Dict]:
     
     if not target_item:
         print(f"WARN [Kino Cinema]: No schedule found on page for {location_slug}.")
-        return []
+        return scrape_location_eigaland(location_slug, cinema_name_jp, max_days=max_days)
 
     # Parse movies
     results = []
@@ -172,6 +267,9 @@ def scrape_location(location_slug: str, cinema_name_jp: str) -> List[Dict]:
                 if not re.match(r"\d{1,2}:\d{2}", showtime):
                     continue
 
+                booking_link = li.select_one('a[href*="eigaland.com/booking"]')
+                purchase_url = booking_link.get("href") if booking_link else None
+
                 # Details
                 details = {}
                 if detail_rel_url:
@@ -183,6 +281,7 @@ def scrape_location(location_slug: str, cinema_name_jp: str) -> List[Dict]:
                 
                 results.append({
                     "cinema_name": cinema_name_jp,
+                    "cinema_site_url": url,
                     "movie_title": movie_title,
                     "movie_title_en": details.get("original_title"),
                     "date_text": date_text_iso,
@@ -192,10 +291,12 @@ def scrape_location(location_slug: str, cinema_name_jp: str) -> List[Dict]:
                     "year": details.get("year"),
                     "country": details.get("country"),
                     "runtime_min": details.get("runtime_min"),
-                    "detail_page_url": full_detail_url if detail_rel_url else None,
-                    "purchase_url": None # Could extract from <a> in li if present
+                    "detail_page_url": full_detail_url if detail_rel_url else url,
+                    "purchase_url": purchase_url,
                 })
 
+    if not results:
+        return scrape_location_eigaland(location_slug, cinema_name_jp, max_days=max_days)
     return results
 
 def scrape_kino_cinema() -> List[Dict]:

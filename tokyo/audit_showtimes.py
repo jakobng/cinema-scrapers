@@ -37,14 +37,21 @@ EXPECTED_CINEMA_HOST_HINTS = {
 CINEMA_SITE_FALLBACKS = {
     "Bunkamura ル・シネマ 渋谷宮下": "https://www.bunkamura.co.jp/cinema/",
     "CINEMA AMIGO": "https://cinema-amigo.com/",
+    "CINEMA Chupki TABATA": "https://chupki.jpn.org/",
     "K2 Cinema": "https://k2-cinema.com/",
     "K's Cinema (ケイズシネマ)": "https://www.ks-cinema.com/",
+    "kino cinéma新宿": "https://kinocinema.jp/shinjuku/",
+    "kino cinéma立川髙島屋S.C.館": "https://kinocinema.jp/tachikawa/",
+    "kino cinéma横浜みなとみらい": "https://kinocinema.jp/minatomirai/",
+    "アテネ・フランセ文化センター": "https://athenee.net/culturalcenter/",
+    "シネマ・ノヴェチェント": "https://cinema1900.shop-pro.jp/",
     "シネマート新宿": "https://www.cinemart.co.jp/theater/shinjuku/",
     "シネマヴェーラ渋谷": "https://www.cinemavera.com/",
     "シネマブルースタジオ": "http://www.art-center.jp/tokyo/bluestudio/profile.html",
     "シネスイッチ銀座": "https://cineswitch.com/",
     "テアトル新宿": "https://ttcg.jp/theatre_shinjuku/",
     "ヒューマントラストシネマ渋谷": "https://ttcg.jp/human_shibuya/",
+    "ホワイト シネクイント": "https://www.cinequinto.com/white/",
     "ポレポレ東中野": "https://pole2.co.jp/",
     "ユーロスペース": "https://www.eurospace.co.jp/",
     "下北沢トリウッド": "https://tollywood.jp/",
@@ -52,8 +59,11 @@ CINEMA_SITE_FALLBACKS = {
     "国立映画アーカイブ": "https://www.nfaj.go.jp/",
     "新宿武蔵野館": "https://shinjuku.musashino-k.jp/",
     "早稲田松竹": "https://wasedashochiku.co.jp/",
+    "池袋シネマ・ロサ": "https://www.cinemarosa.net/",
     "目黒シネマ": "https://www.okura-movie.co.jp/meguro_cinema/",
     "神保町シアター": "https://www.shogakukan.co.jp/jinbocho-theater/",
+    "角川シネマ有楽町": "https://www.kadokawa-cinema.jp/theaters/yurakucho/",
+    "高円寺シアターバッカス": "https://bacchus-tokyo.com/",
 }
 ALLOWLIST_LINKLESS = {
     # Program-row placeholders may not have a per-title page, but should still be rare.

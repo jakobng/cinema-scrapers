@@ -5,7 +5,11 @@ import sys
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cinema_modules import bluestudio_module as blue, musashino_kan_module as musashino
+from cinema_modules import (
+    bluestudio_module as blue,
+    cine_switch_ginza_module as cine_switch,
+    musashino_kan_module as musashino,
+)
 
 
 def test_musashino_needs_both_a_current_closure_banner_and_no_current_films(monkeypatch):
@@ -37,3 +41,22 @@ def test_verified_closure_is_a_note_and_a_missing_notice_remains_a_warning(monke
     report = main_scraper.ScrapeReport()
     report.add("Shinjuku Musashino-kan", "SUCCESS", 0)
     assert len(report.print_summary()[1]) == 1
+
+
+def test_cine_switch_ginza_recognises_official_closure_notice(monkeypatch):
+    def check(markup):
+        monkeypatch.setattr(cine_switch, "_fetch_homepage_soup", lambda: BeautifulSoup(markup, "html.parser"))
+        return cine_switch.current_closure_reason()
+
+    assert check("<div>シネスイッチ銀座 閉館のお知らせ</div><p>上映中の映画情報はありません</p>")
+    assert check("<div>シネスイッチ銀座 閉館のお知らせ</div><p>上映中: テスト作品</p>") is None
+    assert check("<div>お知らせ</div><p>上映中の映画情報はありません</p>") is None
+    monkeypatch.setattr(cine_switch, "_fetch_homepage_soup", lambda: None)
+    assert cine_switch.current_closure_reason() is None
+
+
+def test_cine_switch_registered_and_novecento_not_stale_dark():
+    import main_scraper
+
+    assert "Cine Switch Ginza" in main_scraper.LIVE_CLOSURE_CHECKS
+    assert "Cinema Novecento" not in main_scraper.KNOWN_DARK

@@ -13,6 +13,7 @@
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary">
     <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="/tokyo-cinema-scrapers/icons/icon-192.png">
     <link rel="apple-touch-icon" href="/tokyo-cinema-scrapers/icons/icon-192.png">
     <meta name="theme-color" content="#f5f3ef">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1350,7 +1351,7 @@
                 if (applyingUrlState) return;
                 const params = new URLSearchParams();
                 if (state.view !== "film") params.set("view", state.view);
-                if (state.selectedCinema) params.set("cinema", state.selectedCinema);
+                if (state.view === "cinema" && state.selectedCinema) params.set("cinema", state.selectedCinema);
                 if (state.filters.search) params.set("q", state.filters.search);
                 if (state.filters.date !== "today") params.set("date", state.filters.date);
                 if (state.filters.region !== "all") params.set("region", state.filters.region);
@@ -1591,6 +1592,9 @@
             });
             function setView(view) {
                 state.view = view;
+                if (view !== "cinema") {
+                    state.selectedCinema = "";
+                }
                 elements.viewButtons.forEach(function (button) {
                     const isActive = button.getAttribute("data-view") === view;
                     button.classList.toggle("is-active", isActive);

@@ -45,6 +45,16 @@ SHOULD_CLEAN = {
     # Leading festival-series 【…】 prefix with no decoration keyword inside.
     "【ミケランジェロ・フランマルティーノの驚くべき世界】四つのいのち": "四つのいのち",
     "【フェリーニ特集】道": "道",
+    # Full-width angle brackets ＜…＞ (U+FF1C/U+FF1E) used by CineMalice etc.
+    "オアシス 4Kレストア ＜イ・チャンドン特集＞": "オアシス",
+    "もしもの愛 ＜イ・チャンドン特集＞": "もしもの愛",
+    "シークレット・サンシャイン 4Kレストア ＜イ・チャンドン特集＞": "シークレット・サンシャイン",
+    # Dotted ディレクターズ・カット版 and 〈…ver.〉 / 【…アップデート版】 / unbracketed stage greetings.
+    "ソウ 4Kレストア ディレクターズ・カット版": "ソウ",
+    "ミッシェル・ガン・エレファント “THEE MOVIE” -LAST HEAVEN 031011-〈幕張ブーストver.〉": "ミッシェル・ガン・エレファント “THEE MOVIE” -LAST HEAVEN 031011-",
+    "ヒポクラテスの盲点【2026年アップデート版】": "ヒポクラテスの盲点",
+    "『ラスト・ソング・フォー・ユー　邂逅の浜辺』舞台挨拶付": "ラスト・ソング・フォー・ユー 邂逅の浜辺",
+    "OiBokkeShi 99歳の看板俳優バリアフリー上映": "OiBokkeShi 99歳の看板俳優",
 }
 
 # Titles that must pass through UNCHANGED (no over-stripping of real titles).

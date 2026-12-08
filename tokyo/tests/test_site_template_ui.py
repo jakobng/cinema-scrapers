@@ -147,6 +147,15 @@ class SiteTemplateUiTest(unittest.TestCase):
         self.assertIn('state.filters.time = "all";', handler)
         self.assertIn('elements.timeSelect.value = "all";', handler)
 
+    def test_template_declares_favicon_and_clears_cinema_hash_when_leaving_cinema_view(self):
+        self.assertRegex(self.source, r'<link\s+rel="icon"\s')
+        start = self.source.index("function setView(view)")
+        end = self.source.index("function setLang(lang)", start)
+        set_view = self.source[start:end]
+        self.assertIn('if (view !== "cinema")', set_view)
+        self.assertIn('state.selectedCinema = "";', set_view)
+        self.assertIn('if (state.view === "cinema" && state.selectedCinema) params.set("cinema", state.selectedCinema);', self.source)
+
 
 if __name__ == "__main__":
     unittest.main()

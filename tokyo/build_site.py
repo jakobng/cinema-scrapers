@@ -116,6 +116,7 @@ CINEMA_SLUG_MAP = {
     "kino cinéma横浜みなとみらい": "kino-cinema-yokohama-minatomirai",
     "kino cinéma立川髙島屋S.C.館": "kino-cinema-tachikawa",
     "あつぎのえいがかんkiki": "atsugi-no-eigakan-kiki",
+    "アテネ・フランセ文化センター": "athenee-francais",
     "アップリンク吉祥寺": "uplink-kichijoji",
     "アンスティチュ・フランセ東京": "institut-francais-tokyo",
     "キネカ大森": "cineka-omori",
@@ -158,6 +159,7 @@ CINEMA_SLUG_MAP = {
     "目黒シネマ": "meguro-cinema",
     "神保町シアター": "jinbocho-theater",
     "角川シネマ有楽町": "kadokawa-cinema-yurakucho",
+    "高円寺シアターバッカス": "koenji-theater-bacchus",
 }
 
 
@@ -359,6 +361,7 @@ def head(title: str, description: str, canonical: str, base_url: str,
         tags.append(f'<meta property="og:image" content="{e(image)}">')
         tags.append(f'<meta name="twitter:image" content="{e(image)}">')
     tags += [
+        '<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">',
@@ -497,12 +500,13 @@ def render_cinema_page(cname, cin, slug, films, film_slugs, base_url, today):
         "最新ミニシアタースケジュール。 Tokyo cinema showtimes."
     )
 
+    site = cin["meta"].get("cinema_site_url") or CINEMA_SITE_FALLBACKS.get(cname)
     theater_ld = {"@context": "https://schema.org", "@type": "MovieTheater",
                   "name": cname, "url": canonical}
     if cin["meta"].get("cinema_address"):
         theater_ld["address"] = cin["meta"]["cinema_address"]
-    if cin["meta"].get("cinema_site_url"):
-        theater_ld["sameAs"] = cin["meta"]["cinema_site_url"]
+    if site:
+        theater_ld["sameAs"] = site
     events = []
     for s in upcoming:
         start = iso_start(s["date_text"], s["showtime"])
@@ -520,7 +524,6 @@ def render_cinema_page(cname, cin, slug, films, film_slugs, base_url, today):
              "<body>", '<div class="wrap">',
              f'<div class="crumb"><a href="{base_url}/">← Tokyo Cinema</a></div>',
              f"<h1>{e(cname)}</h1>"]
-    site = cin["meta"].get("cinema_site_url")
     if cin["meta"].get("cinema_address"):
         parts.append(f'<p class="meta">{e(cin["meta"]["cinema_address"])}</p>')
     if site:

@@ -139,11 +139,11 @@ def _normalize_eurospace_schema(listings: list) -> list:
 # regression, which is the exact failure this whole reporting path exists to catch.
 KNOWN_DARK = {
     "Koenji Cinema Club": "meetup.com group deleted; the club now announces on Instagram only",
-    "Cinema Novecento": "Yokohama venue closed 2026-08-31; reopening in Tsurukawa, Machida, announced for 2026-10-31",
 }
 LIVE_CLOSURE_CHECKS = {
     "Shinjuku Musashino-kan": musashino_kan_module.current_closure_reason,
     "Cinema Blue Studio": bluestudio_module.current_closure_reason,
+    "Cine Switch Ginza": cine_switch_ginza_module.current_closure_reason,
 }
 
 class ScrapeReport:
@@ -282,7 +282,7 @@ report = ScrapeReport()
 # could rescue previously-unmatched titles. On the next run the scraper drops the
 # cached "not found" (null) entries once so they are re-searched with the better
 # query (see reset_stale_tmdb_nulls). Confirmed matches are always preserved.
-CLEAN_TITLE_VERSION = 4
+CLEAN_TITLE_VERSION = 5
 
 
 def clean_title_for_tmdb(title: str) -> str:
@@ -300,12 +300,14 @@ def clean_title_for_tmdb(title: str) -> str:
     keyword_pattern = (
         r"(?:上映|字幕|吹替|舞台挨拶|イベント|ｲﾍﾞﾝﾄ|特集|記念|公開|"
         r"オールナイト|未体験|復刻|再上映|先行|限定|特別|"
-        r"ライブ|生中継|応援上映|4K|2K|リマスター|レストア|修復|デジタル)"
+        r"ライブ|生中継|応援上映|4K|2K|リマスター|レストア|修復|デジタル|"
+        r"ver\.?|アップデート|バリアフリー)"
     )
     patterns = [
         rf"【[^】]*?{keyword_pattern}[^】]*】",
         rf"［[^］]*?{keyword_pattern}[^］]*］",
         rf"〈[^〉]*?{keyword_pattern}[^〉]*〉",
+        rf"＜[^＞]*?{keyword_pattern}[^＞]*＞",
         rf"《[^》]*?{keyword_pattern}[^》]*》",
         rf"\[[^\]]*?{keyword_pattern}[^\]]*\]",
         rf"\([^\)]*?{keyword_pattern}[^\)]*\)",
@@ -313,14 +315,16 @@ def clean_title_for_tmdb(title: str) -> str:
         # Leading orphan-closing-bracket decoration, e.g. "字幕版】タイトル" — a scraped
         # fragment that lost its opening bracket. Only fires when the leading run
         # holds a known decoration keyword and ends at a close bracket.
-        rf"^[^【［〈《\[(]{{0,14}}?{keyword_pattern}[^】］〉》\])]{{0,14}}?[】］〉》\])]",
+        rf"^[^【［〈＜《\[(]{{0,14}}?{keyword_pattern}[^】］〉＞》\])]{{0,14}}?[】］〉＞》\])]",
         r"^\s*[A-Z]\.?\s+",
         r"^\s*\d+\.\s+",
         # 修復 (restoration) sits alongside リマスター/レストア (remaster/restore).
         r"\s*(?:4K|2K)\s*(?:デジタル)?(?:リマスター|レストア|修復)?(?:版)?\s*$",
         r"\s*(?:デジタル)?(?:リマスター|レストア|修復)(?:版)?\s*$",
         r"\s*(?:IMAX|Dolby|4DX|SCREENX)\s*$",
-        r"\s*(?:完全版|ディレクターズカット|Director's Cut|DC版)\s*$",
+        r"\s*(?:完全版|ディレクターズ・?カット(?:版)?|Director's Cut|DC版)\s*$",
+        r"\s*(?:上映[前後]?)?舞台挨拶(?:付き?|あり)?(?:先行上映|上映)?\s*$",
+        r"\s*バリアフリー上映\s*$",
         # Trailing version annotations, e.g. "（long version）" / "（オリジナル版）".
         r"\s*[（(]\s*(?:long|short|full|original|theatrical|extended|uncut|remastered|restored)\s*(?:version|ver\.?|cut|edition)?\s*[)）]\s*$",
         r"\s*[（(](?:ロング|ショート|オリジナル|劇場|完全)?(?:バージョン|ヴァージョン|版)[)）]\s*$",
