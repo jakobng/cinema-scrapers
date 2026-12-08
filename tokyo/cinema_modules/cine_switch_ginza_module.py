@@ -36,6 +36,14 @@ EIGALAND_BASE_URL = "https://schedule.eigaland.com/schedule?webKey=5c896e66-aaf7
 CINEMA_NAME = "シネスイッチ銀座"
 DEFAULT_SELENIUM_TIMEOUT = 20
 DAYS_TO_SCRAPE = 7
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/126.0 Safari/537.36"
+    ),
+    "Accept-Language": "ja,en;q=0.8",
+}
 
 # --- Eigaland Selectors ---
 DATE_CALENDAR_AREA_SELECTOR_CSS = "div.calendar-head.component"
@@ -207,11 +215,36 @@ def scrape_eigaland_schedule() -> List[Dict]:
 
 # --- Refactored Main Functions ---
 
+def _fetch_homepage_soup() -> Optional[BeautifulSoup]:
+    try:
+        response = requests.get(CSG_BASE_URL, headers=HEADERS, timeout=15, verify=False)
+        response.raise_for_status()
+        return BeautifulSoup(response.content, "html.parser")
+    except requests.RequestException as e:
+        print(f"WARN [Cine Switch]: Could not fetch homepage {CSG_BASE_URL}: {e}", file=sys.stderr)
+        return None
+
+
+def current_closure_reason() -> Optional[str]:
+    """Recognise the official closure notice while no films are listed."""
+    soup = _fetch_homepage_soup()
+    if not soup:
+        return None
+    text = soup.get_text(" ", strip=True)
+    if "閉館のお知らせ" in text and "上映中の映画情報はありません" in text:
+        return "The official homepage announces closure (閉館のお知らせ) and lists no current films."
+    return None
+
+
 def scrape_cine_switch_ginza() -> List[Dict]:
     """
     This is the new main function to be called by other scripts.
     It performs the full scrape and returns the data as a list of dictionaries.
     """
+    if closure_reason := current_closure_reason():
+        print(f"INFO [Cine Switch]: Skipping scrape — {closure_reason}", file=sys.stderr)
+        return []
+
     # PART 1: Get movie details from cineswitch.com
     details_cache = get_movie_details_from_cineswitch()
 

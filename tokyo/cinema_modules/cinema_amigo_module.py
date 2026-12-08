@@ -252,6 +252,12 @@ def _clean_pdf_movie_title(text: str) -> str:
             continue
         if re.search(r"^\d{4}年", normalized):
             continue
+        if re.fullmatch(
+            r"\d{1,2}\s*/\s*\d{1,2}\s*(?:[（(][^）)]{1,4}[）)])?"
+            r"(?:\s*[~\-]\s*(?:\d{1,2}\s*/\s*)?\d{1,2}\s*(?:[（(][^）)]{1,4}[）)])?)?",
+            normalized,
+        ):
+            continue
         compact = re.sub(r"\s+", "", normalized).upper()
         if compact in SKIP_TITLES:
             continue

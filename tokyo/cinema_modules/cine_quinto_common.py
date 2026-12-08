@@ -122,21 +122,118 @@ def _strip_title(title: str) -> str:
     return title.strip()
 
 
+def parse_cineticket_schedule_html(
+    html: str,
+    cinema_name: str,
+    schedule_url: str,
+    max_days: int = 7,
+) -> List[Dict[str, Optional[str]]]:
+    """Parse Cineticket's static multi-day schedule HTML (used during PARCO maintenance)."""
+    soup = BeautifulSoup(html, "html.parser")
+    date_blocks = soup.find_all("div", id=re.compile(r"^dateJouei(\d{8})$"))
+    rows: List[Dict[str, Optional[str]]] = []
+    seen = set()
+
+    for block in date_blocks[:max_days]:
+        date_digits = block["id"][-8:]
+        try:
+            date_iso = _dt.datetime.strptime(date_digits, "%Y%m%d").date().isoformat()
+        except ValueError:
+            continue
+
+        for panel in block.select("div.movie-panel"):
+            title_tag = panel.select_one(".title-jp")
+            if not title_tag:
+                continue
+            title = _normalize(title_tag.get_text(" ", strip=True))
+            if not title:
+                continue
+
+            runtime_min: Optional[str] = None
+            runtime_tag = panel.select_one(".total-time")
+            if runtime_tag:
+                rt_match = re.search(r"(\d+)\s*分", _normalize(runtime_tag.get_text(" ", strip=True)))
+                if rt_match:
+                    runtime_min = rt_match.group(1)
+
+            for sched in panel.select("div.movie-schedule"):
+                begin_tag = sched.select_one(".movie-schedule-begin")
+                if not begin_tag:
+                    continue
+                time_match = _TIME_RE.search(_normalize(begin_tag.get_text(" ", strip=True)))
+                if not time_match:
+                    continue
+                showtime = f"{int(time_match.group(1)):02d}:{time_match.group(2)}"
+                key = (date_iso, showtime, title)
+                if key in seen:
+                    continue
+                seen.add(key)
+                rows.append(
+                    {
+                        "cinema_name": cinema_name,
+                        "movie_title": title,
+                        "movie_title_en": "",
+                        "director": None,
+                        "year": None,
+                        "country": None,
+                        "runtime_min": runtime_min,
+                        "synopsis": None,
+                        "date_text": date_iso,
+                        "showtime": showtime,
+                        "detail_page_url": schedule_url,
+                        "purchase_url": schedule_url,
+                    }
+                )
+
+    rows.sort(key=lambda row: (row.get("date_text", ""), row.get("showtime", ""), row.get("movie_title", "")))
+    return rows
+
+
+def scrape_cineticket_schedule(
+    schedule_url: str,
+    cinema_name: str,
+    session: Optional[requests.Session] = None,
+    max_days: int = 7,
+) -> List[Dict[str, Optional[str]]]:
+    http = session or requests.Session()
+    http.headers.update(HEADERS)
+    html = _fetch(http, schedule_url)
+    return parse_cineticket_schedule_html(html, cinema_name, schedule_url, max_days=max_days)
+
+
 def scrape_cine_quinto_weekly_schedule(
     listing_url: str,
     cinema_name: str,
     ticket_url: str,
-) -> List[Dict[str, str]]:
+    cineticket_url: Optional[str] = None,
+    max_days: int = 7,
+) -> List[Dict[str, Optional[str]]]:
     session = requests.Session()
     session.headers.update(HEADERS)
 
-    detail_url = _find_weekly_schedule_url(listing_url, session)
-    if not detail_url:
-        return []
+    def _fallback() -> List[Dict[str, Optional[str]]]:
+        if not cineticket_url:
+            return []
+        try:
+            return scrape_cineticket_schedule(cineticket_url, cinema_name, session=session, max_days=max_days)
+        except requests.RequestException:
+            return []
 
-    article_text = _extract_schedule_text(detail_url, session)
+    try:
+        detail_url = _find_weekly_schedule_url(listing_url, session)
+    except requests.RequestException:
+        return _fallback()
+
+    if not detail_url:
+        return _fallback()
+
+    try:
+        article_text = _extract_schedule_text(detail_url, session)
+    except requests.RequestException:
+        return _fallback()
+
     if not article_text:
-        return []
+        return _fallback()
 
     today = _dt.date.today()
     rows: List[Dict[str, str]] = []
@@ -209,5 +306,7 @@ def scrape_cine_quinto_weekly_schedule(
                     )
             pending_title = None
 
+    if not rows:
+        return _fallback()
     rows.sort(key=lambda row: (row.get("date_text", ""), row.get("showtime", ""), row.get("movie_title", "")))
     return rows
