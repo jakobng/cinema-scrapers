@@ -54,6 +54,7 @@ CINEMA_SITE_FALLBACKS = {
     "ホワイト シネクイント": "https://www.cinequinto.com/white/",
     "ポレポレ東中野": "https://pole2.co.jp/",
     "ユーロスペース": "https://www.eurospace.co.jp/",
+    "ラピュタ阿佐ヶ谷": "https://www.laputa-jp.com/",
     "下北沢トリウッド": "https://tollywood.jp/",
     "下高井戸シネマ": "https://shimotakaidocinema.com/",
     "国立映画アーカイブ": "https://www.nfaj.go.jp/",

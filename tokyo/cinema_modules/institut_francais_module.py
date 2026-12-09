@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import urljoin, urlparse
@@ -311,6 +311,70 @@ def scrape_event_page(
             )
 
     return results
+
+
+def current_closure_reason(today: Optional[date] = None) -> Optional[str]:
+    """Verify an empty Tokyo cinema programme window via the live WP API.
+
+    Returns a reason only when the API is reachable, contains no future
+    scheduled Tokyo cinema event, parses at least one recent historical
+    screening (proving the markup hasn't drifted), and the latest parsed
+    screening is within the past 90 days. Any ambiguity returns None so
+    real outages or parser breakages stay WARNING.
+    """
+    api_records = fetch_event_records()
+    if not api_records:
+        return None
+
+    today_date = today or datetime.now().date()
+    today_iso = today_date.isoformat()
+
+    for record in api_records:
+        event_start = str(record.get("_eventorganiser_schedule_start_start") or "")
+        start_match = re.match(r"(20\d{2}-\d{2}-\d{2})", event_start)
+        if start_match and start_match.group(1) >= today_iso:
+            return None
+
+    parsed_dates: List[str] = []
+    for record in api_records[:10]:
+        event_url = record.get("link") or ""
+        title_html = (record.get("title") or {}).get("rendered") or ""
+        content_html = (record.get("content") or {}).get("rendered") or ""
+        if not event_url or not content_html:
+            continue
+        event_title = clean_text(BeautifulSoup(title_html, "html.parser").get_text(" ", strip=True))
+        content_soup = BeautifulSoup(content_html, "html.parser")
+        event_start = str(record.get("_eventorganiser_schedule_start_start") or "")
+        start_year_match = re.match(r"(20\d{2})", event_start)
+        reference_year = int(start_year_match.group(1)) if start_year_match else None
+        for row in scrape_event_page(
+            event_url,
+            event_title,
+            soup=content_soup,
+            reference_year=reference_year,
+        ):
+            d = row.get("date_text") or ""
+            if d:
+                parsed_dates.append(d)
+
+    if not parsed_dates:
+        return None
+
+    latest_iso = max(parsed_dates)
+    if latest_iso >= today_iso:
+        return None
+
+    try:
+        latest_date = date.fromisoformat(latest_iso)
+    except ValueError:
+        return None
+    if (today_date - latest_date).days > 90:
+        return None
+
+    return (
+        "Official WordPress cinema feed lists no upcoming Tokyo screenings "
+        f"(latest listed: {latest_iso})."
+    )
 
 
 def scrape_institut_francais() -> List[Dict]:

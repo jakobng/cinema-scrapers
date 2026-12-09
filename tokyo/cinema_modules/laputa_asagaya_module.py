@@ -524,6 +524,8 @@ def scrape_laputa_asagaya() -> List[Dict]:
             seen_times.add(s["showtime"])
             
             s["cinema_name"] = CINEMA_NAME
+            if not s.get("cinema_site_url"):
+                s["cinema_site_url"] = BASE_URL
             final_shows.append(s)
 
     final_shows.sort(key=lambda x: (x.get("date_text", ""), x.get("showtime", ""), x.get("movie_title", "")))

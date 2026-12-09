@@ -59,4 +59,5 @@ def test_cine_switch_registered_and_novecento_not_stale_dark():
     import main_scraper
 
     assert "Cine Switch Ginza" in main_scraper.LIVE_CLOSURE_CHECKS
+    assert "Institut Francais Tokyo" in main_scraper.LIVE_CLOSURE_CHECKS
     assert "Cinema Novecento" not in main_scraper.KNOWN_DARK

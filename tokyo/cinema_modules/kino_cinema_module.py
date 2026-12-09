@@ -8,6 +8,7 @@ Scrapes today's schedule from the main page and fetches movie details.
 import re
 import sys
 import datetime
+import unicodedata
 from typing import List, Dict, Optional
 from urllib.parse import urljoin
 import requests
@@ -49,7 +50,7 @@ def fetch_soup(url: str) -> Optional[BeautifulSoup]:
         return None
 
 def clean_text(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text)).strip()
 
 def parse_detail_page(url: str) -> Dict:
     """

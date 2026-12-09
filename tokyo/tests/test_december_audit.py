@@ -94,3 +94,34 @@ def test_static_pages_include_favicon_and_cinema_official_site_fallback():
     )
     assert 'href="https://bacchus-tokyo.com/"' in cinema_page
     assert "公式サイト →" in cinema_page
+
+
+def test_kino_clean_text_normalizes_nfd_katakana_to_nfc():
+    assert kino.clean_text("アメリ テ\u3099シ\u3099タルリマスター版") == "アメリ デジタルリマスター版"
+
+
+def test_laputa_asagaya_has_official_site_fallback_and_emits_cinema_site_url(monkeypatch):
+    from bs4 import BeautifulSoup
+    import datetime as dt
+    from cinema_modules import laputa_asagaya_module as laputa
+
+    assert audit_showtimes.CINEMA_SITE_FALLBACKS.get("ラピュタ阿佐ヶ谷") == "https://www.laputa-jp.com/"
+    assert audit_showtimes.has_usable_link({"cinema_name": "ラピュタ阿佐ヶ谷", "movie_title": "荷車の歌", "detail_page_url": ""})
+
+    html = """
+    <html><body>
+    <table class="px12">
+      <tr><td>12/16</td><td>12/17</td><td>12/18</td></tr>
+      <tr><td colspan="3">10:30</td></tr>
+      <tr><td colspan="1"><p>荷車の歌</p><p>1959年</p></td><td></td><td></td></tr>
+    </table>
+    </body></html>
+    """
+    monkeypatch.setattr(laputa, "_fetch_soup", lambda _u: BeautifulSoup(html, "html.parser"))
+    class FakeDate(dt.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 15)
+    monkeypatch.setattr(laputa.dt, "date", FakeDate)
+    rows = laputa.scrape_laputa_asagaya()
+    assert any(r["movie_title"] == "荷車の歌" and r.get("cinema_site_url") == laputa.BASE_URL for r in rows)

@@ -55,6 +55,19 @@ SHOULD_CLEAN = {
     "ヒポクラテスの盲点【2026年アップデート版】": "ヒポクラテスの盲点",
     "『ラスト・ソング・フォー・ユー　邂逅の浜辺』舞台挨拶付": "ラスト・ソング・フォー・ユー 邂逅の浜辺",
     "OiBokkeShi 99歳の看板俳優バリアフリー上映": "OiBokkeShi 99歳の看板俳優",
+    # NFD combining dakuten (e.g. from Eigaland) must normalize before stripping suffixes.
+    "アメリ テ\u3099シ\u3099タルリマスター版": "アメリ",
+    # Distributor/format label wrapping a quoted title.
+    "Vシネクスト「仮面ライダーカブト20th 天を継ぐもの」": "仮面ライダーカブト20th 天を継ぐもの",
+    "映画『タコピーの原罪 -ありがとう、また明日-』": "タコピーの原罪 -ありがとう、また明日-",
+    "映画『SB19 Wakas at Simula: The Trilogy Concert Finale In Cinema』": "SB19 Wakas at Simula: The Trilogy Concert Finale In Cinema",
+    # Inline/trailing pure-kana furigana reading glosses after kanji or digits.
+    "身土不二（しんどふじ）": "身土不二",
+    "島の光（きぼう）": "島の光",
+    "怪奇蒐集者（コレクター） THE MOVIE": "怪奇蒐集者 THE MOVIE",
+    "こちら55(ゴーゴー)号応答せよ！危機百発": "こちら55号応答せよ！危機百発",
+    # Trailing asterisked screening format note.
+    "『飢餓海峡』 ＊デジタル上映": "飢餓海峡",
 }
 
 # Titles that must pass through UNCHANGED (no over-stripping of real titles).
@@ -64,6 +77,9 @@ SHOULD_KEEP = [
     "ドライブ・マイ・カー",
     "君たちはどう生きるか",
     "4分間のピアニスト",  # leading "4" must not be eaten as a "4K"/numbering artifact
+    "映画ちいかわ 人魚の島のひみつ",  # unbracketed 映画 prefix is part of the title
+    "さようなら十七歳（再會十七歳）",  # kanji alt-title in parens is not furigana
+    "サッカー日本代表 FIFAワールドカップ2026 「最高の景色」への挑戦 ONE CREATURE 2nd Leg",
 ]
 
 # Multi-part / event titles with internal brackets must not be mangled.
@@ -152,6 +168,51 @@ def test_reset_clears_nulls_once_and_preserves_hits():
         assert m.reset_stale_tmdb_nulls(cache) is False
     finally:
         m.TMDB_CACHE_FILE, m.TMDB_CACHE_META_FILE = orig_cache, orig_meta
+
+
+def test_normalize_and_merge_dedupes_cross_source_title_variants():
+    # Full-width parens/punctuation normalize cleanly and keep ー (prolonged sound mark).
+    assert m._normalize_title_for_match("身土不二（しんどふじ）") == m._normalize_title_for_match("身土不二")
+    assert m._normalize_title_for_match("島の光（きぼう）") == m._normalize_title_for_match("島の光")
+    assert m._normalize_title_for_match("怪奇蒐集者（コレクター） THE MOVIE") == m._normalize_title_for_match("怪奇蒐集者 THE MOVIE")
+    assert m._normalize_title_for_match("こちら55号応答せよ! 危機百発") == m._normalize_title_for_match("こちら55(ゴーゴー)号応答せよ！危機百発")
+    assert "ー" in m._normalize_title_for_match("仮面ライダーカブト 20th 天を継ぐもの")
+
+    eiga = [
+        {"cinema_name": "kino cinéma新宿", "date_text": "2026-12-10", "showtime": "18:15", "movie_title": "アメリ", "detail_page_url": "https://eiga.com/movie/1254/"},
+        {"cinema_name": "kino cinéma立川髙島屋S.C.館", "date_text": "2026-12-10", "showtime": "17:20", "movie_title": "仮面ライダーカブト 20th 天を継ぐもの", "detail_page_url": "https://eiga.com/movie/105953/"},
+        {"cinema_name": "Cinema Neko (シネマネコ)", "date_text": "2026-12-11", "showtime": "11:50", "movie_title": "身土不二（しんどふじ）", "detail_page_url": "https://eiga.com/movie/106046/"},
+        {"cinema_name": "K2 Cinema", "date_text": "2026-12-10", "showtime": "20:15", "movie_title": "鯛と雨とゆきおんな", "detail_page_url": "https://eiga.com/movie/106890/"},
+        {"cinema_name": "ヒューマントラストシネマ渋谷", "date_text": "2026-12-10", "showtime": "17:25", "movie_title": "タコピーの原罪\u3000ありがとう、また明日", "detail_page_url": "https://eiga.com/movie/106246/"},
+        {"cinema_name": "kino cinéma立川髙島屋S.C.館", "date_text": "2026-12-10", "showtime": "18:45", "movie_title": "ピリオン", "detail_page_url": "https://eiga.com/movie/1/"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-10", "showtime": "14:00", "movie_title": "ゴッドファーザー", "detail_page_url": "https://eiga.com/movie/2/"},
+    ]
+    legacy = [
+        {"cinema_name": "kino cinéma新宿", "date_text": "2026-12-10", "showtime": "18:15", "movie_title": "アメリ テ\u3099シ\u3099タルリマスター版", "purchase_url": "https://app.eigaland.com/booking?id=1"},
+        {"cinema_name": "kino cinéma立川髙島屋S.C.館", "date_text": "2026-12-10", "showtime": "17:20", "movie_title": "Vシネクスト「仮面ライダーカブト20th 天を継ぐもの」", "purchase_url": "https://app.eigaland.com/booking?id=2"},
+        {"cinema_name": "Cinema Neko (シネマネコ)", "date_text": "2026-12-11", "showtime": "11:50", "movie_title": "身土不二", "detail_page_url": "https://cinema-neko.com/movie_detail.php?id=1"},
+        {"cinema_name": "K2 Cinema", "date_text": "2026-12-10", "showtime": "20:15", "movie_title": "鯛と雨とゆきおんなTRIPLEXプロジェクト", "purchase_url": "https://reel.lumiere.theater/bo_seats?id=1"},
+        {"cinema_name": "ヒューマントラストシネマ渋谷", "date_text": "2026-12-10", "showtime": "17:25", "movie_title": "タコピーの原罪", "purchase_url": "https://ttcg-shibuya.cineticket.jp/1"},
+        {"cinema_name": "kino cinéma立川髙島屋S.C.館", "date_text": "2026-12-10", "showtime": "18:45", "movie_title": "HOLE／ホール 呼び戻したら、戻れない", "purchase_url": "https://app.eigaland.com/booking?id=3"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-10", "showtime": "14:00", "movie_title": "ゴッドファーザー PART II", "purchase_url": "https://cinema.example/p2"},
+    ]
+
+    merged = m._merge_eiga_with_legacy(eiga, legacy)
+    # 5 cross-source variants merge cleanly; 2 unrelated / sequel rows remain separate -> 7 + 2 = 9.
+    assert len(merged) == 9
+    by_cinema_time = {(r["cinema_name"], r["showtime"]): [] for r in merged}
+    for r in merged:
+        by_cinema_time[(r["cinema_name"], r["showtime"])].append(r)
+    assert len(by_cinema_time[("kino cinéma新宿", "18:15")]) == 1
+    assert by_cinema_time[("kino cinéma新宿", "18:15")][0]["purchase_url"] == "https://app.eigaland.com/booking?id=1"
+    assert len(by_cinema_time[("kino cinéma立川髙島屋S.C.館", "17:20")]) == 1
+    assert len(by_cinema_time[("Cinema Neko (シネマネコ)", "11:50")]) == 1
+    assert len(by_cinema_time[("K2 Cinema", "20:15")]) == 1
+    assert by_cinema_time[("K2 Cinema", "20:15")][0]["purchase_url"] == "https://reel.lumiere.theater/bo_seats?id=1"
+    assert len(by_cinema_time[("ヒューマントラストシネマ渋谷", "17:25")]) == 1
+    assert by_cinema_time[("ヒューマントラストシネマ渋谷", "17:25")][0]["purchase_url"] == "https://ttcg-shibuya.cineticket.jp/1"
+    assert len(by_cinema_time[("kino cinéma立川髙島屋S.C.館", "18:45")]) == 2
+    assert len(by_cinema_time[("テスト映画館", "14:00")]) == 2
 
 
 if __name__ == "__main__":
