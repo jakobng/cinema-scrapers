@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -306,8 +307,23 @@ def scrape_human_shibuya(max_days: int = 7) -> List[Dict]:
                             # is truncated to fit the field, so clean it and mark it
                             # for the prefix repair below.
                             raw = mv.get("name") or mv.get("cname") or mv.get("title")
-                            meta["movie_title"], annotated = _strip_booking_annotation(raw)
-                            meta["_annotated"] = annotated
+                            stripped, annotated = _strip_booking_annotation(raw)
+                            # Event variants on TTCG use the same base movie_id with a
+                            # non-"00" two-digit suffix (e.g. 1362501 -> 1362500).
+                            # Reuse the base "00" detail page only when its title
+                            # corroborates the stripped feed title.
+                            adopted_base = False
+                            if stripped and len(mid) >= 5 and mid.isdigit() and not mid.endswith("00"):
+                                base_meta = _scrape_detail_page(mid[:-2] + "00")
+                                base_title = base_meta.get("movie_title") or ""
+                                norm_stripped = unicodedata.normalize("NFKC", stripped).casefold()
+                                norm_base = unicodedata.normalize("NFKC", base_title).casefold()
+                                if norm_stripped and norm_stripped in norm_base:
+                                    meta = dict(base_meta)
+                                    adopted_base = True
+                            if not adopted_base:
+                                meta["movie_title"] = stripped
+                                meta["_annotated"] = annotated
 
                     result.append(
                         {

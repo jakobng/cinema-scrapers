@@ -81,6 +81,50 @@ class RepairTruncatedTitlesTest(unittest.TestCase):
         rows = [row("361", annotated=True), row("フィッシュストーリー")]
         self.assertTrue(all("_annotated" not in r for r in _repair_truncated_titles(rows)))
 
+    def test_variant_movie_id_falls_back_to_base_00_detail_page_when_title_matches(self):
+        from unittest.mock import patch
+        from cinema_modules import human_shibuya_module as hs
+
+        base_meta = {
+            "1362500": {
+                "movie_title": "映画『タコピーの原罪 -ありがとう、また明日-』",
+                "detail_page_url": "https://ttcg.jp/human_shibuya/movie/1362500.html",
+            },
+            "1374000": {
+                "movie_title": "映画『SB19 Wakas at Simula: The Trilogy Concert Finale In Cinema』",
+                "detail_page_url": "https://ttcg.jp/human_shibuya/movie/1374000.html",
+            },
+            "9999900": {
+                "movie_title": "全く別の作品",
+                "detail_page_url": "https://ttcg.jp/human_shibuya/movie/9999900.html",
+            },
+        }
+        schedule_payload = {
+            "dates": [{"date_year": "2026", "date_month": "12", "date_day": "10", "movie": ["1362501", "1374001", "9999901"]}],
+            "movies": {
+                "1362501": [{"name": "タコピーの原罪"}],
+                "1374001": [{"name": "SB19[1212応援上映]"}],
+                "9999901": [{"name": "無関係なイベント"}],
+            },
+            "screens": {
+                "1362501-2026-12-10": [{"name": "スクリーン3", "time": [{"start_time_hour": 17, "start_time_minute": 25}]}],
+                "1374001-2026-12-10": [{"name": "スクリーン1", "time": [{"start_time_hour": 20, "start_time_minute": 20}]}],
+                "9999901-2026-12-10": [{"name": "スクリーン2", "time": [{"start_time_hour": 12, "start_time_minute": 0}]}],
+            },
+        }
+        with patch.object(hs, "_fetch_json", side_effect=[schedule_payload, {}]), \
+             patch.object(hs, "_scrape_detail_page", side_effect=lambda mid: dict(base_meta.get(mid, {}))):
+            rows = hs.scrape_human_shibuya(max_days=1)
+
+        by_time = {r["showtime"]: r for r in rows}
+        self.assertEqual(by_time["17:25"]["movie_title"], "映画『タコピーの原罪 -ありがとう、また明日-』")
+        self.assertEqual(by_time["17:25"]["detail_page_url"], "https://ttcg.jp/human_shibuya/movie/1362500.html")
+        self.assertEqual(by_time["20:20"]["movie_title"], "映画『SB19 Wakas at Simula: The Trilogy Concert Finale In Cinema』")
+        self.assertEqual(by_time["20:20"]["detail_page_url"], "https://ttcg.jp/human_shibuya/movie/1374000.html")
+        # Unrelated base title must never be adopted.
+        self.assertEqual(by_time["12:00"]["movie_title"], "無関係なイベント")
+        self.assertIsNone(by_time["12:00"]["detail_page_url"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,11 +22,12 @@ import collections
 import smtplib
 import ssl
 import random
+import unicodedata
 from datetime import datetime, timezone, timedelta
 from email.message import EmailMessage
 from pathlib import Path
 
-from listing_identity import canonicalize_listings
+from listing_identity import canonicalize_listings, normalize_showtime
 from publication_health import collection_status
 from typing import Optional
 from urllib.parse import quote
@@ -144,6 +145,7 @@ LIVE_CLOSURE_CHECKS = {
     "Shinjuku Musashino-kan": musashino_kan_module.current_closure_reason,
     "Cinema Blue Studio": bluestudio_module.current_closure_reason,
     "Cine Switch Ginza": cine_switch_ginza_module.current_closure_reason,
+    "Institut Francais Tokyo": institut_francais_module.current_closure_reason,
 }
 
 class ScrapeReport:
@@ -282,7 +284,7 @@ report = ScrapeReport()
 # could rescue previously-unmatched titles. On the next run the scraper drops the
 # cached "not found" (null) entries once so they are re-searched with the better
 # query (see reset_stale_tmdb_nulls). Confirmed matches are always preserved.
-CLEAN_TITLE_VERSION = 5
+CLEAN_TITLE_VERSION = 6
 
 
 def clean_title_for_tmdb(title: str) -> str:
@@ -292,7 +294,7 @@ def clean_title_for_tmdb(title: str) -> str:
     if not title:
         return ""
     
-    cleaned = title.replace("\u3000", " ").strip()
+    cleaned = unicodedata.normalize("NFC", title).replace("\u3000", " ").strip()
     # Normalise full-width 4K/2K (４Ｋ/２Ｋ) so the restoration patterns below match
     # decorations like "４Ｋデジタル修復版".
     cleaned = (cleaned.replace("４Ｋ", "4K").replace("２Ｋ", "2K")
@@ -318,6 +320,11 @@ def clean_title_for_tmdb(title: str) -> str:
         rf"^[^【［〈＜《\[(]{{0,14}}?{keyword_pattern}[^】］〉＞》\])]{{0,14}}?[】］〉＞》\])]",
         r"^\s*[A-Z]\.?\s+",
         r"^\s*\d+\.\s+",
+        # Inline/trailing pure-kana furigana reading glosses right after kanji or digits,
+        # e.g. "身土不二（しんどふじ）", "怪奇蒐集者（コレクター）", "55(ゴーゴー)号".
+        r"(?<=[\u4e00-\u9fff0-9])[（(][ぁ-ゖァ-ヶー・･\s]+[）)]",
+        # Trailing asterisked screening format notes, e.g. "『飢餓海峡』 ＊デジタル上映".
+        r"\s*[＊*※]\s*(?:デジタル|DCP|35mm|16mm)?\s*上映\s*$",
         # 修復 (restoration) sits alongside リマスター/レストア (remaster/restore).
         r"\s*(?:4K|2K)\s*(?:デジタル)?(?:リマスター|レストア|修復)?(?:版)?\s*$",
         r"\s*(?:デジタル)?(?:リマスター|レストア|修復)(?:版)?\s*$",
@@ -335,7 +342,8 @@ def clean_title_for_tmdb(title: str) -> str:
         r"\s*(?:公開)?\d+周年(?:記念|特別)*(?:版|上映|上映版)?\s*$",
         r"\s*(?:公開\d+周年記念版|\d+周年記念版|\d+周年記念)\s*$",
         r"\s*(?:復刻版|再上映)\s*$",
-        r"\s*(?:G|PG12|R15\+|R18\+)\s*$",
+        # Require whitespace before single-letter "G" so English words like "Leg" are untouched.
+        r"(?:\s+G|\s*(?:PG12|R15\+|R18\+))\s*$",
     ]
 
     def _strip_pass(text: str) -> str:
@@ -349,6 +357,14 @@ def clean_title_for_tmdb(title: str) -> str:
         for pat in patterns:
             text = re.sub(pat, "", text, flags=re.IGNORECASE)
         text = text.strip()
+        # Unwrap distributor/format labels wrapping a quoted title, e.g.
+        # "Vシネクスト「仮面ライダーカブト20th 天を継ぐもの」" or "映画『タコピーの原罪』".
+        label_wrap = re.match(r"^(?:Vシネクスト|Vシネマ|映画)\s*([「『])(.+)[」』]$", text)
+        if label_wrap:
+            opener, inner = label_wrap.group(1), label_wrap.group(2)
+            closer = "」" if opener == "「" else "』"
+            if text.endswith(closer) and closer not in inner and opener not in inner:
+                text = inner.strip()
         # Drop Japanese quotation brackets (『』「」) that scraped titles carry but
         # TMDB never does — only when they cleanly WRAP the whole title, or are a
         # genuine ORPHAN (opener with no closer / closer with no opener). Never touch
@@ -1031,10 +1047,10 @@ def _normalize_title_for_match(title: str) -> str:
     if not title:
         return ""
     cleaned = clean_title_for_tmdb(title)
-    cleaned = cleaned.strip().lower()
-    cleaned = re.sub(r"[\(\[\{???].*?[\)\]\}???]", "", cleaned)
-    cleaned = re.sub(r"[\"'????]", "", cleaned)
-    cleaned = re.sub(r"[\s:?/|\\_???????-]+", " ", cleaned)
+    cleaned = unicodedata.normalize("NFKC", cleaned).strip().lower()
+    cleaned = re.sub(r"[\(\[\{【〈＜《].*?[\)\]\}】〉＞》]", "", cleaned)
+    cleaned = re.sub(r"[\"'`“”‘’「」『』]", "", cleaned)
+    cleaned = re.sub(r"[\s:?/|\\_,!！？・･\-―—‐‑–～~。、.]+", " ", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 
@@ -1316,23 +1332,50 @@ EIGA_PREFERRED_FIELDS = (
     "eiga_theater_id",
 )
 
+_CROSS_SOURCE_SEQUEL_RE = re.compile(
+    r"^(?:part|vol|episode|ep|chapter|season|ii|iii|iv|v|2|3|4|5|続|新|後編|下巻|完結編|第[2-9])",
+    re.IGNORECASE,
+)
+_LEGACY_ACTION_FIELDS = ("purchase_url", "booking_url", "cinema_site_url", "screen_name")
+
+
+def _compact_match_key(title_key: str) -> str:
+    return re.sub(r"\s+", "", title_key or "")
+
+
+def _is_same_slot_prefix_variant(key_a: str, key_b: str) -> bool:
+    if not key_a or not key_b:
+        return False
+    short, long_ = (key_a, key_b) if len(key_a) <= len(key_b) else (key_b, key_a)
+    if len(short) < 4 or not long_.startswith(short):
+        return False
+    remainder = long_[len(short):]
+    return bool(remainder) and not _CROSS_SOURCE_SEQUEL_RE.match(remainder)
+
+
+def _copy_missing_legacy_fields(target: dict, source: dict) -> None:
+    for field in _LEGACY_ACTION_FIELDS:
+        if not target.get(field) and source.get(field):
+            target[field] = source[field]
+
+
 def _build_film_key(item: dict) -> str:
     for field in ("movie_title", "movie_title_jp", "movie_title_en", "movie_title_original"):
         value = item.get(field)
         if value:
-            key = _normalize_title_for_match(value)
+            key = _compact_match_key(_normalize_title_for_match(value))
             if key:
                 return key
     return ""
 
 def _build_listing_key(item: dict, film_key: str) -> tuple:
-    title_key = film_key or _normalize_title_for_match(item.get("movie_title", ""))
+    title_key = film_key or _compact_match_key(_normalize_title_for_match(item.get("movie_title", "")))
     if not title_key:
         title_key = item.get("movie_title", "")
     return (
         item.get("cinema_name", ""),
         item.get("date_text", ""),
-        item.get("showtime", ""),
+        normalize_showtime(item.get("showtime", "")),
         title_key,
     )
 
@@ -1360,15 +1403,23 @@ def _apply_eiga_metadata(target: dict, eiga_meta: dict) -> None:
 def _merge_eiga_with_legacy(eiga_listings: list, legacy_listings: list) -> list:
     film_index = _build_eiga_film_index(eiga_listings)
     merged = []
-    seen = set()
+    seen_idx = {}
+    eiga_slot_entries = collections.defaultdict(list)
 
     for item in eiga_listings:
         film_key = _build_film_key(item)
         key = _build_listing_key(item, film_key)
-        if key in seen:
+        if key in seen_idx:
             continue
-        merged.append(item)
-        seen.add(key)
+        idx = len(merged)
+        merged.append(dict(item))
+        seen_idx[key] = idx
+        slot = (
+            item.get("cinema_name", ""),
+            item.get("date_text", ""),
+            normalize_showtime(item.get("showtime", "")),
+        )
+        eiga_slot_entries[slot].append((film_key, idx))
 
     for item in legacy_listings:
         film_key = _build_film_key(item)
@@ -1377,10 +1428,23 @@ def _merge_eiga_with_legacy(eiga_listings: list, legacy_listings: list) -> list:
             merged_item = dict(item)
             _apply_eiga_metadata(merged_item, film_index[film_key])
         key = _build_listing_key(merged_item, film_key)
-        if key in seen:
+        if key in seen_idx:
+            _copy_missing_legacy_fields(merged[seen_idx[key]], item)
             continue
+        slot = (
+            merged_item.get("cinema_name", ""),
+            merged_item.get("date_text", ""),
+            normalize_showtime(merged_item.get("showtime", "")),
+        )
+        prefix_matches = [
+            idx for eiga_key, idx in eiga_slot_entries.get(slot, ())
+            if _is_same_slot_prefix_variant(film_key, eiga_key)
+        ]
+        if len(prefix_matches) == 1:
+            _copy_missing_legacy_fields(merged[prefix_matches[0]], item)
+            continue
+        seen_idx[key] = len(merged)
         merged.append(merged_item)
-        seen.add(key)
 
     return merged
 

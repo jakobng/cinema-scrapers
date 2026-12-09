@@ -136,3 +136,50 @@ def test_checked_in_cache_survives_ci_host_block(monkeypatch, tmp_path):
     monkeypatch.setattr(institut, "fetch_soup", lambda _url: None)
 
     assert institut.scrape_institut_francais() == cached
+
+
+def test_current_closure_reason_detects_verified_empty_programme_window(monkeypatch):
+    from datetime import date
+
+    past_record = {
+        "link": "https://culture.institutfrancais.jp/event/cinema20261117",
+        "title": {"rendered": "ジャック・ロジエ監督生誕100周年記念『オルエットの方へ』"},
+        "content": {
+            "rendered": (
+                "<p>場所：東京日仏学院エスパス・イマージュ</p>"
+                "<p>日程 2026年12月8日（火）18:30〜</p>"
+            )
+        },
+        "_eventorganiser_schedule_start_start": "2026-12-08 18:30:00",
+    }
+    monkeypatch.setattr(institut, "fetch_event_records", lambda: [past_record])
+    reason = institut.current_closure_reason(today=date(2026, 12, 10))
+    assert reason and "2026-12-08" in reason
+
+    # Fail closed (return None -> keep WARNING) when API is unreachable/empty.
+    monkeypatch.setattr(institut, "fetch_event_records", lambda: [])
+    assert institut.current_closure_reason(today=date(2026, 12, 10)) is None
+
+    # Fail closed if a future event exists in API metadata (even if unparsed).
+    future_record = {
+        "link": "https://culture.institutfrancais.jp/event/future",
+        "title": {"rendered": "次回特集"},
+        "content": {"rendered": "<p>詳細は近日公開</p>"},
+        "_eventorganiser_schedule_start_start": "2026-12-20 18:00:00",
+    }
+    monkeypatch.setattr(institut, "fetch_event_records", lambda: [future_record, past_record])
+    assert institut.current_closure_reason(today=date(2026, 12, 10)) is None
+
+    # Fail closed if latest parsed screening is stale (>90 days old).
+    monkeypatch.setattr(institut, "fetch_event_records", lambda: [past_record])
+    assert institut.current_closure_reason(today=date(2027, 4, 1)) is None
+
+    # Fail closed if parser cannot extract any historical screening dates (markup drift).
+    unparseable = {
+        "link": "https://culture.institutfrancais.jp/event/broken",
+        "title": {"rendered": "特集"},
+        "content": {"rendered": "<p>日程表記なし</p>"},
+        "_eventorganiser_schedule_start_start": "2026-12-08 18:30:00",
+    }
+    monkeypatch.setattr(institut, "fetch_event_records", lambda: [unparseable])
+    assert institut.current_closure_reason(today=date(2026, 12, 10)) is None
