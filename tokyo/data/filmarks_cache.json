@@ -20530,6 +20530,37 @@
     "status": "review",
     "updated_at": "2026-07-17T23:14:15.368224+00:00"
   },
+  "protector::2026::91::エイドリアングランバーグ": {
+    "candidate": {
+      "director": "エイドリアン・グランバーグ",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "92",
+      "score": 19,
+      "support": 3,
+      "title": "ミラ・ジョヴォヴィッチ in プロテクター",
+      "url": "https://filmarks.com/movies/127281",
+      "year": "2026"
+    },
+    "candidate_count": 29,
+    "filmarks_url": "https://filmarks.com/movies/127281",
+    "query": "Protector",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime_near",
+      "director"
+    ],
+    "score": 19,
+    "search_url": "https://filmarks.com/search/movies?q=Protector",
+    "status": "accepted",
+    "updated_at": "2026-12-09T06:52:13.182974+00:00"
+  },
   "pstorm::2019::96::林德禄": {
     "candidate": {
       "director": "デイヴィッド・ラム",
@@ -20651,6 +20682,35 @@
     "search_url": "https://filmarks.com/search/movies?q=Queen%20Budapest",
     "status": "review",
     "updated_at": "2026-10-16T16:23:27.275449+00:00"
+  },
+  "quietlife::2025::99::αλέξανδροςαβρανάς": {
+    "candidate": {
+      "director": "ジョン・ポーグ",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "98",
+      "score": -14,
+      "support": 1,
+      "title": "テスター・ルーム",
+      "url": "https://filmarks.com/movies/62425",
+      "year": ""
+    },
+    "candidate_count": 28,
+    "filmarks_url": "",
+    "query": "Quiet Life",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": -14,
+    "search_url": "https://filmarks.com/search/movies?q=Quiet%20Life",
+    "status": "review",
+    "updated_at": "2026-12-09T06:52:20.273919+00:00"
   },
   "quietlife::2025::99::アレクサンドロスアブラナス": {
     "candidate": {
@@ -56568,6 +56628,33 @@
     "status": "accepted",
     "updated_at": "2026-11-17T04:45:25.081370+00:00"
   },
+  "シネマ歌舞伎沓手鳥孤城落月::2019::10::がメガホン【特報映像完成】": {
+    "candidate": {
+      "director": "",
+      "reasons": [
+        "title_exact",
+        "year"
+      ],
+      "runtime": "",
+      "score": 13,
+      "support": 1,
+      "title": "シネマ歌舞伎 沓手鳥孤城落月",
+      "url": "https://filmarks.com/movies/78424",
+      "year": "2019"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "https://filmarks.com/movies/78424",
+    "query": "シネマ歌舞伎 沓手鳥孤城落月",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "year"
+    ],
+    "score": 13,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B7%E3%83%8D%E3%83%9E%E6%AD%8C%E8%88%9E%E4%BC%8E%20%E6%B2%93%E6%89%8B%E9%B3%A5%E5%AD%A4%E5%9F%8E%E8%90%BD%E6%9C%88",
+    "status": "accepted",
+    "updated_at": "2026-12-09T06:52:16.907553+00:00"
+  },
   "シネマ歌舞伎沓手鳥孤城落月::2019::10::の近況は？": {
     "candidate": {
       "director": "",
@@ -57025,6 +57112,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%B7%E3%83%8D%E3%83%9E%E6%AD%8C%E8%88%9E%E4%BC%8E%20%E9%87%8E%E7%94%B0%E7%89%88%20%E7%A0%94%E8%BE%B0%E3%81%AE%E8%A8%8E%E3%81%9F%E3%82%8C",
     "status": "accepted",
     "updated_at": "2026-12-02T17:42:42.988842+00:00"
+  },
+  "シネマ歌舞伎野田版研辰の討たれ::2007::97::がメガホン【特報映像完成】": {
+    "candidate": {
+      "director": "",
+      "reasons": [
+        "title_exact",
+        "runtime"
+      ],
+      "runtime": "97",
+      "score": 13,
+      "support": 1,
+      "title": "シネマ歌舞伎 野田版 研辰の討たれ",
+      "url": "https://filmarks.com/movies/56978",
+      "year": ""
+    },
+    "candidate_count": 35,
+    "filmarks_url": "https://filmarks.com/movies/56978",
+    "query": "シネマ歌舞伎 野田版 研辰の討たれ",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime"
+    ],
+    "score": 13,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B7%E3%83%8D%E3%83%9E%E6%AD%8C%E8%88%9E%E4%BC%8E%20%E9%87%8E%E7%94%B0%E7%89%88%20%E7%A0%94%E8%BE%B0%E3%81%AE%E8%A8%8E%E3%81%9F%E3%82%8C",
+    "status": "accepted",
+    "updated_at": "2026-12-09T06:52:15.654054+00:00"
   },
   "シネマ歌舞伎野田版研辰の討たれ::2007::97::の近況は？": {
     "candidate": {
@@ -77791,6 +77905,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E3%83%BB%E3%83%88%E3%83%AC%E3%82%A4%E3%83%B3",
     "status": "accepted",
     "updated_at": "2026-11-11T02:11:17.877613+00:00"
+  },
+  "ミステリートレイン::1989::118::映画": {
+    "candidate": {
+      "director": "ジム・ジャームッシュ",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "112",
+      "score": 4,
+      "support": 1,
+      "title": "ミステリー・トレイン",
+      "url": "https://filmarks.com/movies/22622",
+      "year": "1989"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "ミステリー・トレイン",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": 4,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E3%83%BB%E3%83%88%E3%83%AC%E3%82%A4%E3%83%B3",
+    "status": "review",
+    "updated_at": "2026-12-09T06:52:18.974996+00:00"
   },
   "ミスメンド::::251::": {
     "candidate": {
@@ -126436,6 +126581,35 @@
     "status": "review",
     "updated_at": "2026-12-02T17:42:42.086187+00:00"
   },
+  "煉瓦女工::1946::63::がメガホン【特報映像完成】": {
+    "candidate": {
+      "director": "千葉泰樹",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "63",
+      "score": 8,
+      "support": 1,
+      "title": "煉瓦女工",
+      "url": "https://filmarks.com/movies/32360",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "",
+    "query": "煉瓦女工",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%85%89%E7%93%A6%E5%A5%B3%E5%B7%A5",
+    "status": "review",
+    "updated_at": "2026-12-09T06:52:14.750473+00:00"
+  },
   "煉瓦女工::1946::63::の近況は？": {
     "candidate": {
       "director": "千葉泰樹",
@@ -136977,6 +137151,35 @@
     "status": "review",
     "updated_at": "2026-10-25T00:28:39.446460+00:00"
   },
+  "荷車の歌::1959::145::山本薩夫": {
+    "candidate": {
+      "director": "山本薩夫",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "145",
+      "score": 18,
+      "support": 2,
+      "title": "荷車の歌",
+      "url": "https://filmarks.com/movies/5614",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "https://filmarks.com/movies/5614",
+    "query": "荷車の歌",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%8D%B7%E8%BB%8A%E3%81%AE%E6%AD%8C",
+    "status": "accepted",
+    "updated_at": "2026-12-09T06:52:18.191128+00:00"
+  },
   "華麗なる一族::1974::211::山本薩夫": {
     "candidate": {
       "director": "山本薩夫",
@@ -141198,6 +141401,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E8%B6%85%E3%81%8B%E3%81%90%E3%82%84%E5%A7%AB%EF%BC%81",
     "status": "accepted",
     "updated_at": "2026-06-07T05:10:39.408287+00:00"
+  },
+  "超塑性変形::2026::125::園子温": {
+    "candidate": {
+      "director": "園子温",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "125",
+      "score": 21,
+      "support": 3,
+      "title": "超塑性変形",
+      "url": "https://filmarks.com/movies/131417",
+      "year": "2026"
+    },
+    "candidate_count": 1,
+    "filmarks_url": "https://filmarks.com/movies/131417",
+    "query": "超塑性変形",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%B6%85%E5%A1%91%E6%80%A7%E5%A4%89%E5%BD%A2",
+    "status": "accepted",
+    "updated_at": "2026-12-09T06:52:21.697246+00:00"
   },
   "超宇宙刑事ギャバンインフィニティvsライヤ::2026::69::福沢博文": {
     "candidate": {
