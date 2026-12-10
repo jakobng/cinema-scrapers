@@ -22526,6 +22526,33 @@
     "status": "review",
     "updated_at": "2026-12-08T07:52:57.760624+00:00"
   },
+  "sb19wakasatsimulathetrilogyconcertfinale::2026::129::yoondongoh": {
+    "candidate": {
+      "director": "",
+      "reasons": [
+        "title_miss",
+        "runtime_mismatch"
+      ],
+      "runtime": "95",
+      "score": -14,
+      "support": 0,
+      "title": "クイーン：ロック・モントリオール1981",
+      "url": "https://filmarks.com/movies/61835",
+      "year": ""
+    },
+    "candidate_count": 24,
+    "filmarks_url": "",
+    "query": "SB19 Wakas at Simula: The Trilogy Concert Finale",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_mismatch"
+    ],
+    "score": -14,
+    "search_url": "https://filmarks.com/search/movies?q=SB19%20Wakas%20at%20Simula%3A%20The%20Trilogy%20Concert%20Finale",
+    "status": "review",
+    "updated_at": "2026-12-10T00:06:46.132778+00:00"
+  },
   "scarborough::2022::138::シャシャナカイ": {
     "candidate": {
       "director": "シャシャ・ナカイ",
@@ -54410,6 +54437,37 @@
     "status": "review",
     "updated_at": "2026-10-27T01:40:49.317032+00:00"
   },
+  "ゴーストドッグ::1999::116::ジムジャームッシュ": {
+    "candidate": {
+      "director": "ジム・ジャームッシュ",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "116",
+      "score": 21,
+      "support": 3,
+      "title": "ゴースト・ドッグ",
+      "url": "https://filmarks.com/movies/38085",
+      "year": "1999"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "https://filmarks.com/movies/38085",
+    "query": "ゴースト・ドッグ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B4%E3%83%BC%E3%82%B9%E3%83%88%E3%83%BB%E3%83%89%E3%83%83%E3%82%B0",
+    "status": "accepted",
+    "updated_at": "2026-12-10T00:06:35.822001+00:00"
+  },
   "ゴールデンエイティーズgoldeneighties::::::": {
     "candidate": {
       "director": "シャンタル・アケルマン",
@@ -55536,6 +55594,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%B5%E3%83%BC%E3%83%89",
     "status": "accepted",
     "updated_at": "2026-12-01T11:01:39.732756+00:00"
+  },
+  "サード::1978::103::東陽一": {
+    "candidate": {
+      "director": "東陽一",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "102",
+      "score": 16,
+      "support": 2,
+      "title": "サード",
+      "url": "https://filmarks.com/movies/31439",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "https://filmarks.com/movies/31439",
+    "query": "サード",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B5%E3%83%BC%E3%83%89",
+    "status": "accepted",
+    "updated_at": "2026-12-10T00:06:34.563777+00:00"
   },
   "ザエージェント::1996::138::キャメロンクロウ": {
     "candidate": {
@@ -63720,6 +63807,37 @@
     "status": "accepted",
     "updated_at": "2026-12-02T17:42:48.071302+00:00"
   },
+  "デッドマン::1995::121::ジムジャームッシュ": {
+    "candidate": {
+      "director": "ジム・ジャームッシュ",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "121",
+      "score": 21,
+      "support": 3,
+      "title": "デッドマン",
+      "url": "https://filmarks.com/movies/16006",
+      "year": "1995"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "https://filmarks.com/movies/16006",
+    "query": "デッドマン",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%87%E3%83%83%E3%83%89%E3%83%9E%E3%83%B3",
+    "status": "accepted",
+    "updated_at": "2026-12-10T00:06:37.022284+00:00"
+  },
   "デッドマンズワイヤー::2026::105::ガスバンサント": {
     "candidate": {
       "director": "ガス・ヴァン・サント",
@@ -67592,6 +67710,35 @@
     "status": "review",
     "updated_at": "2026-12-02T17:43:10.779027+00:00"
   },
+  "ノスフェラトゥ::1979::83::ベルナーヘルツォーク": {
+    "candidate": {
+      "director": "ヴェルナー・ヘルツォーク",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "107",
+      "score": 1,
+      "support": 0,
+      "title": "ノスフェラトゥ",
+      "url": "https://filmarks.com/movies/23795",
+      "year": ""
+    },
+    "candidate_count": 24,
+    "filmarks_url": "",
+    "query": "ノスフェラトゥ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%8E%E3%82%B9%E3%83%95%E3%82%A7%E3%83%A9%E3%83%88%E3%82%A5",
+    "status": "review",
+    "updated_at": "2026-12-10T00:06:42.349522+00:00"
+  },
   "ノーエクソシズムフィルム+トラッキ＿＿ング::::::": {
     "candidate": {
       "director": "マヌエル・カルバージョ",
@@ -68935,6 +69082,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%90%E3%82%AF%E3%83%A9%E3%82%A6%E3%80%9C",
     "status": "review",
     "updated_at": "2026-12-08T15:52:59.991621+00:00"
+  },
+  "バグダッドカフェ::1987::91::パーシーアドロン": {
+    "candidate": {
+      "director": "パーシー・アドロン",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director"
+      ],
+      "runtime": "91",
+      "score": 12,
+      "support": 2,
+      "title": "バグダッド・カフェ",
+      "url": "https://filmarks.com/movies/18540",
+      "year": "1989"
+    },
+    "candidate_count": 29,
+    "filmarks_url": "https://filmarks.com/movies/18540",
+    "query": "バグダッド・カフェ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director"
+    ],
+    "score": 12,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%90%E3%82%B0%E3%83%80%E3%83%83%E3%83%89%E3%83%BB%E3%82%AB%E3%83%95%E3%82%A7",
+    "status": "accepted",
+    "updated_at": "2026-12-10T00:06:40.007343+00:00"
   },
   "バグダッドメッシ片足のサッカー少年::2023::84::サヒムオマールカリファ": {
     "candidate": {
@@ -75171,6 +75349,37 @@
     "status": "accepted",
     "updated_at": "2026-12-08T07:52:45.807537+00:00"
   },
+  "ポエトリーエンジェル::2017::95::飯塚俊光": {
+    "candidate": {
+      "director": "飯塚俊光",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "95",
+      "score": 21,
+      "support": 3,
+      "title": "ポエトリーエンジェル",
+      "url": "https://filmarks.com/movies/70168",
+      "year": "2017"
+    },
+    "candidate_count": 35,
+    "filmarks_url": "https://filmarks.com/movies/70168",
+    "query": "ポエトリーエンジェル",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%9D%E3%82%A8%E3%83%88%E3%83%AA%E3%83%BC%E3%82%A8%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%AB",
+    "status": "accepted",
+    "updated_at": "2026-12-10T00:06:32.735048+00:00"
+  },
   "ポカポン::2025::94::大塚信一": {
     "candidate": {
       "director": "大塚信一",
@@ -78740,6 +78949,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%A0%E3%82%AF%E3%83%89%E3%83%AA%E3%81%A8%E4%BA%BA%E7%94%9F%E3%81%A8%E3%83%AC%E3%83%A2%E3%83%B3%E3%83%91%E3%82%B9%E3%82%BF",
     "status": "accepted",
     "updated_at": "2026-11-08T01:33:33.856319+00:00"
+  },
+  "ムトゥ踊るマハラジャ::1995::166::ksラビクマール": {
+    "candidate": {
+      "director": "K・S・ラヴィクマール",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "166",
+      "score": 2,
+      "support": 1,
+      "title": "ムトゥ 踊るマハラジャ",
+      "url": "https://filmarks.com/movies/22860",
+      "year": "1998"
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "ムトゥ 踊るマハラジャ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 2,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A0%E3%83%88%E3%82%A5%20%E8%B8%8A%E3%82%8B%E3%83%9E%E3%83%8F%E3%83%A9%E3%82%B8%E3%83%A3",
+    "status": "review",
+    "updated_at": "2026-12-10T00:06:41.262750+00:00"
   },
   "ムーンフリート::1955::86::フリッツラング": {
     "candidate": {
@@ -93114,6 +93354,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%8A%87%E5%A0%B4%E7%89%88%20%E3%83%96%E3%83%AB%E3%83%BC%E3%82%A4%E3%83%B3%E3%83%91%E3%83%AB%E3%82%B9%E3%81%AE%E7%A9%BA%E3%81%B8",
     "status": "accepted",
     "updated_at": "2026-11-20T03:17:03.541611+00:00"
+  },
+  "劇場版ムーミン谷の彗星パペットアニメーション::2010::44::マリアリンドバーグ": {
+    "candidate": {
+      "director": "マリア・リンドバーグ",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "75",
+      "score": 5,
+      "support": 1,
+      "title": "劇場版 ムーミン谷の彗星 パペット・アニメーション",
+      "url": "https://filmarks.com/movies/60859",
+      "year": "2015"
+    },
+    "candidate_count": 28,
+    "filmarks_url": "",
+    "query": "劇場版 ムーミン谷の彗星 パペット・アニメーション",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8A%87%E5%A0%B4%E7%89%88%20%E3%83%A0%E3%83%BC%E3%83%9F%E3%83%B3%E8%B0%B7%E3%81%AE%E5%BD%97%E6%98%9F%20%E3%83%91%E3%83%9A%E3%83%83%E3%83%88%E3%83%BB%E3%82%A2%E3%83%8B%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3",
+    "status": "review",
+    "updated_at": "2026-12-10T00:06:43.586734+00:00"
   },
   "劇場版ムーミン谷の彗星パペットアニメーション::2010::77::marialindberg": {
     "candidate": {
@@ -122406,6 +122677,33 @@
     "status": "review",
     "updated_at": "2026-07-19T23:17:10.600926+00:00"
   },
+  "水俣一揆一生を問う人々::1973::108::土本典昭": {
+    "candidate": {
+      "director": "エドモン・T・グレヴィル",
+      "reasons": [
+        "title_miss",
+        "director_mismatch"
+      ],
+      "runtime": "",
+      "score": -15,
+      "support": 0,
+      "title": "ある映画監督の一生",
+      "url": "https://filmarks.com/movies/11777",
+      "year": ""
+    },
+    "candidate_count": 22,
+    "filmarks_url": "",
+    "query": "水俣一揆 一生を問う人々",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss",
+      "director_mismatch"
+    ],
+    "score": -15,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%B0%B4%E4%BF%A3%E4%B8%80%E6%8F%86%20%E4%B8%80%E7%94%9F%E3%82%92%E5%95%8F%E3%81%86%E4%BA%BA%E3%80%85",
+    "status": "review",
+    "updated_at": "2026-12-10T00:06:45.134729+00:00"
+  },
   "水俣患者さんとその世界::1971::167::土本典昭": {
     "candidate": {
       "director": "塚田万理奈",
@@ -131005,6 +131303,37 @@
     "status": "review",
     "updated_at": "2026-12-08T15:52:29.088206+00:00"
   },
+  "砂の器::1974::143::野村芳太郎": {
+    "candidate": {
+      "director": "野村芳太郎",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "143",
+      "score": 21,
+      "support": 3,
+      "title": "砂の器",
+      "url": "https://filmarks.com/movies/18976",
+      "year": "1974"
+    },
+    "candidate_count": 1,
+    "filmarks_url": "https://filmarks.com/movies/18976",
+    "query": "砂の器",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%A0%82%E3%81%AE%E5%99%A8",
+    "status": "accepted",
+    "updated_at": "2026-12-10T00:06:38.220004+00:00"
+  },
   "砂の女::1964::147::勅使河原宏": {
     "candidate": {
       "director": "勅使河原宏",
@@ -136334,6 +136663,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E8%8A%B1%E3%82%82%E5%AE%9F%E3%82%82%E3%81%82%E3%82%8B%E7%82%BA%E4%BA%94%E9%83%8E",
     "status": "review",
     "updated_at": "2026-12-08T15:52:29.911415+00:00"
+  },
+  "花も実もある為五郎::1971::86::野村芳太郎": {
+    "candidate": {
+      "director": "野村芳太郎",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "86",
+      "score": 18,
+      "support": 2,
+      "title": "花も実もある為五郎",
+      "url": "https://filmarks.com/movies/6612",
+      "year": ""
+    },
+    "candidate_count": 7,
+    "filmarks_url": "https://filmarks.com/movies/6612",
+    "query": "花も実もある為五郎",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%8A%B1%E3%82%82%E5%AE%9F%E3%82%82%E3%81%82%E3%82%8B%E7%82%BA%E4%BA%94%E9%83%8E",
+    "status": "accepted",
+    "updated_at": "2026-12-10T00:06:39.034832+00:00"
   },
   "花よりもなほ::2006::127::是枝裕和": {
     "candidate": {

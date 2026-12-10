@@ -1,11 +1,17 @@
 {
-  "scraped_at": "2026-12-09T06:52:29+00:00",
-  "run_id": "48244708843",
-  "current_showings": 3102,
-  "current_cinemas": 53,
+  "scraped_at": "2026-12-10T00:06:57+00:00",
+  "run_id": "48433527112",
+  "current_showings": 3417,
+  "current_cinemas": 52,
   "source_issues": [
     {
       "cinema": "Institut Francais Tokyo",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Athenee Francais",
       "status": "WARNING",
       "count": 0,
       "error": null
