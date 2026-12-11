@@ -156,8 +156,9 @@ def test_current_closure_reason_detects_verified_empty_programme_window(monkeypa
     reason = institut.current_closure_reason(today=date(2026, 12, 10))
     assert reason and "2026-12-08" in reason
 
-    # Fail closed (return None -> keep WARNING) when API is unreachable/empty.
+    # Fail closed (return None -> keep WARNING) when API and archive are unreachable/empty.
     monkeypatch.setattr(institut, "fetch_event_records", lambda: [])
+    monkeypatch.setattr(institut, "fetch_soup", lambda _url: None)
     assert institut.current_closure_reason(today=date(2026, 12, 10)) is None
 
     # Fail closed if a future event exists in API metadata (even if unparsed).
@@ -183,3 +184,67 @@ def test_current_closure_reason_detects_verified_empty_programme_window(monkeypa
     }
     monkeypatch.setattr(institut, "fetch_event_records", lambda: [unparseable])
     assert institut.current_closure_reason(today=date(2026, 12, 10)) is None
+
+
+def test_current_closure_reason_falls_back_to_html_archive_when_api_is_blocked(monkeypatch):
+    from datetime import date
+
+    empty_upcoming_html = """
+    <main>
+      <p>東京日仏学院 / 映画</p>
+      <div class="no-result">検索結果が見つかりませんでした</div>
+    </main>
+    """
+    past_archive_html = """
+    <main>
+      <a class="article-item" href="https://culture.institutfrancais.jp/event/cinema20261117">
+        <p class="title-main">ジャック・ロジエ監督生誕100周年記念 35mmで甦る『オルエットの方へ』</p>
+        <p>2026/12/08 東京日仏学院エスパス・イマージュ 映画</p>
+      </a>
+    </main>
+    """
+    monkeypatch.setattr(institut, "fetch_event_records", lambda: [])
+
+    def fake_fetch(url):
+        if "status=status02" in url:
+            return BeautifulSoup(past_archive_html, "html.parser")
+        return BeautifulSoup(empty_upcoming_html, "html.parser")
+
+    monkeypatch.setattr(institut, "fetch_soup", fake_fetch)
+    reason = institut.current_closure_reason(today=date(2026, 12, 12))
+    assert reason and "2026-12-08" in reason
+
+    # Fail closed when upcoming archive actually contains an event card.
+    non_empty_upcoming = """
+    <main>
+      <p>東京日仏学院 / 映画</p>
+      <a class="article-item" href="https://culture.institutfrancais.jp/event/next">次回上映</a>
+    </main>
+    """
+    monkeypatch.setattr(
+        institut,
+        "fetch_soup",
+        lambda url: BeautifulSoup(
+            past_archive_html if "status=status02" in url else non_empty_upcoming,
+            "html.parser",
+        ),
+    )
+    assert institut.current_closure_reason(today=date(2026, 12, 12)) is None
+
+    # Fail closed when past archive has no recent Tokyo cinema event.
+    stale_past = """
+    <main>
+      <a class="article-item" href="https://culture.institutfrancais.jp/event/old">
+        <p>2025/01/10 東京日仏学院エスパス・イマージュ 映画</p>
+      </a>
+    </main>
+    """
+    monkeypatch.setattr(
+        institut,
+        "fetch_soup",
+        lambda url: BeautifulSoup(
+            stale_past if "status=status02" in url else empty_upcoming_html,
+            "html.parser",
+        ),
+    )
+    assert institut.current_closure_reason(today=date(2026, 12, 12)) is None

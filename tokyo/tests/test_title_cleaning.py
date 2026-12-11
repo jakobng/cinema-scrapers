@@ -68,6 +68,14 @@ SHOULD_CLEAN = {
     "こちら55(ゴーゴー)号応答せよ！危機百発": "こちら55号応答せよ！危機百発",
     # Trailing asterisked screening format note.
     "『飢餓海峡』 ＊デジタル上映": "飢餓海峡",
+    # Mixed full-width/half-width 4K/2K tokens (e.g. TTCG's "４Kリマスター").
+    "南極料理人 ４Kリマスター": "南極料理人",
+    "東京物語 4Ｋデジタル修復版": "東京物語",
+    "羅生門 ２Kリマスター版": "羅生門",
+    # Film festival tags in angle brackets (e.g. CineMalice's "＜島んちゅぬ映画祭＞").
+    "祖父 ＜島んちゅぬ映画祭＞": "祖父",
+    # Co-feature trailer annotation appended to the main feature title.
+    "雷電／【同時併映】『Ovis Aries』（邦題『羊』）": "雷電",
 }
 
 # Titles that must pass through UNCHANGED (no over-stripping of real titles).
@@ -213,6 +221,51 @@ def test_normalize_and_merge_dedupes_cross_source_title_variants():
     assert by_cinema_time[("ヒューマントラストシネマ渋谷", "17:25")][0]["purchase_url"] == "https://ttcg-shibuya.cineticket.jp/1"
     assert len(by_cinema_time[("kino cinéma立川髙島屋S.C.館", "18:45")]) == 2
     assert len(by_cinema_time[("テスト映画館", "14:00")]) == 2
+
+
+def test_normalize_and_merge_dedupes_dec12_variant_duplicates():
+    # Wave dash U+301C (〜) and ASCII angle brackets (<...>, produced by NFKC of ＜…＞)
+    # must normalize cleanly for cross-source matching.
+    assert m._normalize_title_for_match("バクラウ〜") == "バクラウ"
+    assert m._normalize_title_for_match("ジーコ〜") == "ジーコ"
+    assert m._normalize_title_for_match("祖父 ＜島んちゅぬ映画祭＞") == "祖父"
+    assert m._normalize_title_for_match("南極料理人 ４Kリマスター") == "南極料理人"
+    assert m._normalize_title_for_match("雷電／【同時併映】『Ovis Aries』（邦題『羊』）") == "雷電"
+
+    eiga = [
+        {"cinema_name": "ヒューマントラストシネマ有楽町", "date_text": "2026-12-14", "showtime": "13:50", "movie_title": "南極料理人", "detail_page_url": "https://eiga.com/movie/54331/"},
+        {"cinema_name": "シネマリス", "date_text": "2026-12-11", "showtime": "16:30", "movie_title": "祖父", "detail_page_url": "https://eiga.com/movie/107530/"},
+        {"cinema_name": "アップリンク吉祥寺", "date_text": "2026-12-12", "showtime": "18:00", "movie_title": "雷電", "detail_page_url": "https://eiga.com/movie/106839/"},
+        {"cinema_name": "ユーロスペース", "date_text": "2026-12-13", "showtime": "14:20", "movie_title": "ジーコ\u3000キンチーノの侍", "detail_page_url": "https://eiga.com/movie/106498/"},
+        {"cinema_name": "ユーロスペース", "date_text": "2026-12-17", "showtime": "15:30", "movie_title": "ジーコ\u3000キンチーノの侍", "detail_page_url": "https://eiga.com/movie/106498/"},
+        {"cinema_name": "ユーロスペース", "date_text": "2026-12-15", "showtime": "19:20", "movie_title": "バクラウ\u3000地図から消された村", "detail_page_url": "https://eiga.com/movie/91141/"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-15", "showtime": "10:00", "movie_title": "愛 その後", "detail_page_url": "https://eiga.com/movie/999/"},
+    ]
+    legacy = [
+        {"cinema_name": "ヒューマントラストシネマ有楽町", "date_text": "2026-12-14", "showtime": "13:50", "movie_title": "南極料理人 ４Kリマスター", "screen_name": "シアター2", "detail_page_url": "https://ttcg.jp/human_yurakucho/movie/1347900.html"},
+        {"cinema_name": "シネマリス", "date_text": "2026-12-11", "showtime": "16:30", "movie_title": "祖父 ＜島んちゅぬ映画祭＞", "detail_page_url": "https://cinemalice.theater/schedules"},
+        {"cinema_name": "アップリンク吉祥寺", "date_text": "2026-12-12", "showtime": "18:00", "movie_title": "雷電／【同時併映】『Ovis Aries』（邦題『羊』）", "purchase_url": "https://uplinkkichijoji.sboticket.net/reserve?schedule=17052"},
+        {"cinema_name": "ユーロスペース", "date_text": "2026-12-13", "showtime": "14:20", "movie_title": "ジーコ〜", "detail_page_url": "http://www.eurospace.co.jp/works/detail.php?w_id=001033"},
+        {"cinema_name": "ユーロスペース", "date_text": "2026-12-17", "showtime": "15:30", "movie_title": "ジーコ", "detail_page_url": "http://www.eurospace.co.jp/works/detail.php?w_id=001033"},
+        {"cinema_name": "ユーロスペース", "date_text": "2026-12-15", "showtime": "19:20", "movie_title": "バクラウ〜", "detail_page_url": "http://www.eurospace.co.jp/works/detail.php?w_id=001033"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-15", "showtime": "10:00", "movie_title": "愛", "detail_page_url": "https://example.test/ai"},
+    ]
+
+    merged = m._merge_eiga_with_legacy(eiga, legacy)
+    # 6 cross-source duplicates merge cleanly; 1-char "愛" vs "愛 その後" stays separate -> 7 + 1 = 8.
+    assert len(merged) == 8
+    by_slot = {}
+    for r in merged:
+        by_slot.setdefault((r["cinema_name"], r["date_text"], r["showtime"]), []).append(r)
+    assert len(by_slot[("ヒューマントラストシネマ有楽町", "2026-12-14", "13:50")]) == 1
+    assert by_slot[("ヒューマントラストシネマ有楽町", "2026-12-14", "13:50")][0]["screen_name"] == "シアター2"
+    assert len(by_slot[("シネマリス", "2026-12-11", "16:30")]) == 1
+    assert len(by_slot[("アップリンク吉祥寺", "2026-12-12", "18:00")]) == 1
+    assert by_slot[("アップリンク吉祥寺", "2026-12-12", "18:00")][0]["purchase_url"] == "https://uplinkkichijoji.sboticket.net/reserve?schedule=17052"
+    assert len(by_slot[("ユーロスペース", "2026-12-13", "14:20")]) == 1
+    assert len(by_slot[("ユーロスペース", "2026-12-17", "15:30")]) == 1
+    assert len(by_slot[("ユーロスペース", "2026-12-15", "19:20")]) == 1
+    assert len(by_slot[("テスト映画館", "2026-12-15", "10:00")]) == 2
 
 
 if __name__ == "__main__":

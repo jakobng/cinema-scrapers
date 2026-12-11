@@ -25,15 +25,48 @@ def iso_date(month_day: str) -> str:
     return datetime.date(year, m, d).isoformat()
 
 
+_JP_CHAR_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff〈〉【】「」『』＜＞《》]")
+_SINGLE_SCREENING_NOTE_RE = re.compile(r"^「([^「」]+)」を上映$")
+
+
 def split_title(raw: str):
-    """Return (jp, en) by detecting ASCII in the string."""
-    parts = re.split(r"[ \u3000]+", raw.strip())
-    jp_parts, en_parts = [], []
-    for p in parts:
-        (en_parts if re.search(r"[A-Za-z]", p) else jp_parts).append(p)
-    jp = " ".join(jp_parts) if jp_parts else raw.strip()
-    en = " ".join(en_parts) or None
-    return jp, en
+    """Return (jp, en) by splitting a leading or trailing pure-ASCII title segment."""
+    cleaned = raw.strip()
+    parts = re.split(r"[ \u3000]+", cleaned)
+    if not parts:
+        return cleaned, None
+
+    has_jp = [bool(_JP_CHAR_RE.search(p)) for p in parts]
+    if not any(has_jp):
+        return cleaned, cleaned if re.search(r"[A-Za-z]", cleaned) else None
+
+    first_jp = has_jp.index(True)
+    last_jp = len(has_jp) - 1 - has_jp[::-1].index(True)
+
+    # Trailing English title (e.g. "コール＆レスポンス CALL & RESPONSE")
+    if last_jp < len(parts) - 1:
+        tail = " ".join(parts[last_jp + 1 :])
+        if re.search(r"[A-Za-z]", tail):
+            return " ".join(parts[: last_jp + 1]), tail
+
+    # Leading English title (e.g. "NAZA ナザ")
+    if first_jp > 0:
+        head = " ".join(parts[:first_jp])
+        if re.search(r"[A-Za-z]", head):
+            return " ".join(parts[first_jp:]), head
+
+    # Embedded ASCII inside a Japanese programme banner stays intact.
+    return cleaned, None
+
+
+def _extract_single_film_note(td) -> str | None:
+    """Return the individual film title from a span like '「夏の終わりの訪問者」を上映'."""
+    for sp in td.select("span"):
+        txt = sp.get_text(" ", strip=True)
+        match = _SINGLE_SCREENING_NOTE_RE.fullmatch(txt)
+        if match:
+            return match.group(1).strip()
+    return None
 
 
 def fetch(url: str) -> BeautifulSoup:
@@ -149,9 +182,21 @@ def scrape():
                 href = full_url(a_tag["href"])
                 showtime = td.select_one("div").get_text(strip=True)
                 raw_title = td.select_one("p").get_text(strip=True)
-                movie_title_jp, movie_title_en = split_title(raw_title)
+                single_film = _extract_single_film_note(td)
 
-                meta = parse_detail(href)
+                if single_film:
+                    movie_title_jp, movie_title_en = single_film, None
+                    meta = {
+                        "director": None,
+                        "year": None,
+                        "country": None,
+                        "runtime_min": None,
+                        "synopsis": None,
+                        "program_title": raw_title,
+                    }
+                else:
+                    movie_title_jp, movie_title_en = split_title(raw_title)
+                    meta = parse_detail(href)
 
                 results.append({
                     "cinema_name": CINEMA_NAME,

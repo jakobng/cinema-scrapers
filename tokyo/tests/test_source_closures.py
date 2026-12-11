@@ -60,4 +60,39 @@ def test_cine_switch_registered_and_novecento_not_stale_dark():
 
     assert "Cine Switch Ginza" in main_scraper.LIVE_CLOSURE_CHECKS
     assert "Institut Francais Tokyo" in main_scraper.LIVE_CLOSURE_CHECKS
+    assert "Athenee Francais" in main_scraper.LIVE_CLOSURE_CHECKS
     assert "Cinema Novecento" not in main_scraper.KNOWN_DARK
+
+
+def test_athenee_francais_recognises_verified_empty_programme_window(monkeypatch):
+    from cinema_modules import athenee_francais_module as athenee
+
+    index_html = """
+    <div id="year"><h1>2026</h1><a href="2026/schedule1011122026.html">10月.11月.12月</a></div>
+    """
+    quarter_html = """
+    <div id="headline"><div id="article"><a href="../program/ta/test.html">詳細</a></div></div>
+    """
+    program_html = """
+    <h2>2026年12月2日（水）―9日（水）</h2>
+    <span class="date">12月9日（水）</span>
+    <table class="schedule"><tr><td>15:30</td><td><span class="futo">『さようなら十七歳』</span></td></tr></table>
+    """
+
+    def fake_fetch(url):
+        if url.endswith("schedule.html"):
+            return BeautifulSoup(index_html, "html.parser")
+        if "schedule1011122026" in url:
+            return BeautifulSoup(quarter_html, "html.parser")
+        return BeautifulSoup(program_html, "html.parser")
+
+    monkeypatch.setattr(athenee, "_fetch_soup", fake_fetch)
+    reason = athenee.current_closure_reason(today=date(2026, 12, 20))
+    assert reason and "2026-12-09" in reason
+    # Fail closed if a future screening exists.
+    assert athenee.current_closure_reason(today=date(2026, 12, 8)) is None
+    # Fail closed if latest historical screening is stale (>120 days).
+    assert athenee.current_closure_reason(today=date(2027, 6, 1)) is None
+    # Fail closed when unreachable.
+    monkeypatch.setattr(athenee, "_fetch_soup", lambda _u: None)
+    assert athenee.current_closure_reason(today=date(2026, 12, 20)) is None

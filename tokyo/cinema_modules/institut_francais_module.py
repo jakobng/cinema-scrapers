@@ -15,7 +15,14 @@ BASE_ORIGIN = "https://culture.institutfrancais.jp"
 # Restrict the listing at source.  The unscoped cinema feed also contains
 # events in Fukuoka, Kyoto, Yokohama, and other Institut francais venues.
 BASE_URL = f"{BASE_ORIGIN}/event?taxonomy=cinema&host=tokyo"
+PAST_EVENTS_URL = f"{BASE_ORIGIN}/event?host=tokyo&taxonomy=cinema&status=status02"
 EVENT_API_URL = f"{BASE_ORIGIN}/wp-json/wp/v2/event"
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+    )
+}
 TOKYO_HOST_ID = 39
 CINEMA_TAXONOMY_ID = 20
 CINEMA_NAME = "アンスティチュ・フランセ東京"
@@ -39,7 +46,7 @@ def clean_text(text: str) -> str:
 def fetch_soup(url: str) -> Optional[BeautifulSoup]:
     """Fetch a URL and return a BeautifulSoup object, or None on error."""
     try:
-        resp = requests.get(url, timeout=15)
+        resp = requests.get(url, headers=HEADERS, timeout=15)
         resp.raise_for_status()
         return BeautifulSoup(resp.text, "html.parser")
     except requests.RequestException as e:
@@ -60,6 +67,7 @@ def fetch_event_records() -> List[Dict]:
                 "order": "desc",
                 "_fields": "link,title,content,_eventorganiser_schedule_start_start",
             },
+            headers=HEADERS,
             timeout=20,
         )
         resp.raise_for_status()
@@ -313,21 +321,84 @@ def scrape_event_page(
     return results
 
 
-def current_closure_reason(today: Optional[date] = None) -> Optional[str]:
-    """Verify an empty Tokyo cinema programme window via the live WP API.
+def _archive_card_dates(text: str) -> List[date]:
+    """Parse dates like '2026/12/08' or '2026/11/27 - 12/06' from archive cards."""
+    dates: List[date] = []
+    for m in re.finditer(
+        r"(20\d{2})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})"
+        r"(?:\s*[-–—〜～]\s*(?:(20\d{2})\s*/\s*)?(\d{1,2})\s*/\s*(\d{1,2}))?",
+        text or "",
+    ):
+        y1, m1, d1 = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        try:
+            start = date(y1, m1, d1)
+            dates.append(start)
+        except ValueError:
+            continue
+        if m.group(5) and m.group(6):
+            m2, d2 = int(m.group(5)), int(m.group(6))
+            y2 = int(m.group(4)) if m.group(4) else (y1 + 1 if m2 < m1 else y1)
+            try:
+                dates.append(date(y2, m2, d2))
+            except ValueError:
+                pass
+    return dates
 
-    Returns a reason only when the API is reachable, contains no future
-    scheduled Tokyo cinema event, parses at least one recent historical
-    screening (proving the markup hasn't drifted), and the latest parsed
-    screening is within the past 90 days. Any ambiguity returns None so
-    real outages or parser breakages stay WARNING.
-    """
-    api_records = fetch_event_records()
-    if not api_records:
+
+def _html_archive_closure_reason(today_date: date) -> Optional[str]:
+    """Fallback empty-programme check when XServer blocks /wp-json/ from CI."""
+    upcoming_soup = fetch_soup(BASE_URL)
+    if upcoming_soup is None:
         return None
 
+    upcoming_text = clean_text(upcoming_soup.get_text(" ", strip=True))
+    if "東京日仏学院" not in upcoming_text or "映画" not in upcoming_text:
+        return None
+    if upcoming_soup.select(".article-item"):
+        return None
+    if not upcoming_soup.select_one(".no-result") and "見つかりませんでした" not in upcoming_text:
+        return None
+
+    past_soup = fetch_soup(PAST_EVENTS_URL)
+    if past_soup is None:
+        return None
+
+    parsed_dates: List[date] = []
+    for card in past_soup.select(".article-item"):
+        card_text = clean_text(card.get_text(" ", strip=True))
+        if not any(marker in card_text for marker in ("東京日仏学院", "エスパス・イマージュ")):
+            continue
+        parsed_dates.extend(_archive_card_dates(card_text))
+
+    if not parsed_dates:
+        return None
+
+    latest_date = max(parsed_dates)
+    if latest_date >= today_date or (today_date - latest_date).days > 90:
+        return None
+
+    return (
+        "Official Tokyo cinema archive lists no upcoming screenings "
+        f"(latest listed: {latest_date.isoformat()})."
+    )
+
+
+def current_closure_reason(today: Optional[date] = None) -> Optional[str]:
+    """Verify an empty Tokyo cinema programme window via the live WP API or archive HTML.
+
+    Returns a reason only when the API (or, if blocked on CI, the official
+    HTML archive) is reachable, contains no future scheduled Tokyo cinema
+    event, parses at least one recent historical screening (proving the markup
+    hasn't drifted), and the latest parsed screening is within the past 90
+    days. Any ambiguity returns None so real outages or parser breakages stay
+    WARNING.
+    """
     today_date = today or datetime.now().date()
     today_iso = today_date.isoformat()
+
+    api_records = fetch_event_records()
+    if not api_records:
+        return _html_archive_closure_reason(today_date)
 
     for record in api_records:
         event_start = str(record.get("_eventorganiser_schedule_start_start") or "")

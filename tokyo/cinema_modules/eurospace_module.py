@@ -202,7 +202,10 @@ def scrape() -> List[Dict[str, str | int | None]]:
                 cell_text = cell.get_text(separator=" ")
                 sub_title_match = _SUB_TITLE_RE.search(cell_text)
 
-                title = _clean(sub_title_match.group(1)) if sub_title_match else _clean(a_tag.get_text())
+                if sub_title_match:
+                    title = _clean(sub_title_match.group(1)).rstrip("〜～~").strip()
+                else:
+                    title = _clean(a_tag.get_text())
                 
                 url = urljoin(BASE_URL, a_tag.get("href", ""))
                 time_str = times[idx] if idx < len(times) else ""

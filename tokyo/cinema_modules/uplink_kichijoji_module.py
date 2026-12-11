@@ -52,6 +52,19 @@ def _clean_text(text: Optional[str]) -> str:
     if not text: return ""
     return ' '.join(text.strip().split())
 
+
+def _extract_slot_film_title(s_block: Tag) -> Optional[str]:
+    """Extract an individual film title from a retrospective slot note like '【5分前開場】『パターソン』'."""
+    text_tag = s_block.select_one("p.list-calendar-text")
+    if not text_tag:
+        return None
+    note = _clean_text(text_tag.get_text(" ", strip=True))
+    # Strip bracketed operational badges (【5分前開場】, 【水曜サービスデー】) before checking
+    # whether the remainder is strictly a single quoted film title.
+    stripped = re.sub(r"【[^】]*】", "", note).strip()
+    match = re.fullmatch(r"『([^『』]+)』", stripped)
+    return _clean_text(match.group(1)) if match else None
+
 def _parse_date_from_header(date_str: str, year: int) -> Optional[dt.date]:
     """Parses date strings like '11.11火' from the schedule list header."""
     if match := re.match(r"(\d{1,2})\.(\d{1,2})", date_str):
@@ -246,7 +259,7 @@ def scrape_uplink_kichijoji() -> List[Dict[str, str]]:
                 # Fallback titles from schedule page
                 if not details.get("movie_title"):
                     title_en_tag = title_tag.select_one("small.original-title")
-                    details["movie_title_en"] = _clean_text(title_en_tag.extract().text) if en_tag else None
+                    details["movie_title_en"] = _clean_text(title_en_tag.extract().text) if title_en_tag else None
                     details["movie_title"] = _clean_text(title_tag.find(string=True, recursive=False))
                 
                 # --- Showtime Loop ---
@@ -260,13 +273,39 @@ def scrape_uplink_kichijoji() -> List[Dict[str, str]]:
                     if not re.match(r"^\d{1,2}:\d{2}$", showtime):
                         continue 
 
-                    showings.append({
+                    purchase_link = s_block.select_one("p.button-purchase a[href]")
+                    purchase_url = (
+                        purchase_link["href"].strip()
+                        if purchase_link and str(purchase_link.get("href", "")).startswith("http")
+                        else None
+                    )
+
+                    slot_title = _extract_slot_film_title(s_block)
+                    if slot_title:
+                        slot_details = {
+                            "movie_title": slot_title,
+                            "movie_title_en": None,
+                            "director": None,
+                            "year": None,
+                            "runtime_min": None,
+                            "country": None,
+                            "synopsis": None,
+                            "detail_page_url": details.get("detail_page_url"),
+                            "program_title": details.get("movie_title"),
+                        }
+                    else:
+                        slot_details = details
+
+                    row = {
                         "cinema_name": CINEMA_NAME,
                         "date_text": iso_date,
                         "showtime": showtime,
-                        "screen_name": None, 
-                        **details 
-                    })
+                        "screen_name": None,
+                        **slot_details,
+                    }
+                    if purchase_url:
+                        row["purchase_url"] = purchase_url
+                    showings.append(row)
             
             except Exception as e:
                 print(f"ERROR: [{CINEMA_NAME}] Failed to parse a movie article on {iso_date}: {e}", file=sys.stderr)
