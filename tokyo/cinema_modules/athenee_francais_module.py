@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import List, Dict, Optional
 from urllib.parse import urljoin
 
@@ -40,6 +40,51 @@ def _clean_text(text: str) -> str:
     if not text: return ""
     return " ".join(text.split())
 
+def _extract_workshop_screenings(
+    col_text: str, date_iso: str, url: str, default_start_time: Optional[str]
+) -> List[Dict]:
+    """Extract screenings listed under '上映作品：『…』' in single-column workshop tables."""
+    if "上映作品" not in col_text:
+        return []
+    time_match = re.search(
+        r"(\d{1,2})\s*[:：]\s*(\d{2})\s*(?:講座|上映)?開始", col_text
+    )
+    if time_match:
+        time_str = f"{int(time_match.group(1)):02d}:{time_match.group(2)}"
+    elif default_start_time:
+        time_str = default_start_time
+    else:
+        return []
+
+    after_label = re.split(r"上映作品\s*[：:]", col_text, maxsplit=1)[1]
+    after_label = re.split(r">>>|※|写真集展示|トーク[：:]|シンポジウム[：:]", after_label, maxsplit=1)[0]
+
+    items: List[Dict] = []
+    matches = list(re.finditer(r"『([^『』]+)』", after_label))
+    for idx, match in enumerate(matches):
+        movie_title = _clean_text(match.group(1))
+        if not movie_title:
+            continue
+        tail_end = matches[idx + 1].start() if idx + 1 < len(matches) else len(after_label)
+        tail = after_label[match.end():tail_end]
+        year_m = re.search(r"\b(19\d{2}|20\d{2})\b", tail)
+        runtime_m = re.search(r"(\d{2,3})\s*分", tail)
+        items.append({
+            "cinema_name": CINEMA_NAME,
+            "movie_title": movie_title,
+            "date_text": date_iso,
+            "showtime": time_str,
+            "detail_page_url": url,
+            "director": "",
+            "year": year_m.group(1) if year_m else "",
+            "country": "",
+            "runtime_min": runtime_m.group(1) if runtime_m else "",
+            "synopsis": "",
+            "movie_title_en": "",
+        })
+    return items
+
+
 def _parse_program_page(url: str, year_context: int) -> List[Dict]:
     """Scrapes a specific program page for showtimes."""
     soup = _fetch_soup(url)
@@ -57,17 +102,31 @@ def _parse_program_page(url: str, year_context: int) -> List[Dict]:
         if year_match:
             year_context = int(year_match.group(1))
 
+    page_text = _clean_text(soup.get_text(" ", strip=True))
+    default_time_match = re.search(
+        r"各回\s*(?:\d{1,2}\s*[:：]\s*\d{2}\s*開場\s*[／/]\s*)?(\d{1,2})\s*[:：]\s*(\d{2})\s*(?:講座|上映)?開始",
+        page_text,
+    )
+    default_start_time = (
+        f"{int(default_time_match.group(1)):02d}:{default_time_match.group(2)}"
+        if default_time_match
+        else None
+    )
+
     # Find all date spans
     date_spans = soup.find_all('span', class_='date')
     for span in date_spans:
         date_text = _clean_text(span.get_text())
-        # Format: "12月18日（木）"
-        m = re.search(r'(\d{1,2})月(\d{1,2})日', date_text)
-        if not m: continue
+        span_year_match = re.search(r'(\d{4})年', date_text)
+        span_year = int(span_year_match.group(1)) if span_year_match else year_context
+        # Format: "12月18日（木）" (take the last match when a rescheduled date follows a crossed-out date)
+        md_matches = list(re.finditer(r'(\d{1,2})月(\d{1,2})日', date_text))
+        if not md_matches: continue
+        m = md_matches[-1]
         
         month, day = int(m.group(1)), int(m.group(2))
         try:
-            date_obj = datetime(year_context, month, day).date()
+            date_obj = datetime(span_year, month, day).date()
         except ValueError:
             continue
 
@@ -81,6 +140,14 @@ def _parse_program_page(url: str, year_context: int) -> List[Dict]:
             rows = table.find_all('tr')
             for row in rows:
                 cols = row.find_all('td')
+                if len(cols) == 1:
+                    col_text = _clean_text(cols[0].get_text(" ", strip=True))
+                    showings.extend(
+                        _extract_workshop_screenings(
+                            col_text, date_obj.isoformat(), url, default_start_time
+                        )
+                    )
+                    continue
                 if len(cols) < 2: continue
                 
                 time_str = _clean_text(cols[0].get_text())
@@ -124,21 +191,16 @@ def _parse_program_page(url: str, year_context: int) -> List[Dict]:
 
     return showings
 
-def scrape_athenee_francais() -> List[Dict]:
-    """
-    Main entry point for the Athénée Français scraper.
-    """
+def _collect_all_showings(today: date) -> Optional[List[Dict]]:
+    """Collect all parsed showings (past and future) from the current quarter index."""
     print(f"INFO: [{CINEMA_NAME}] Fetching index: {SCHEDULE_INDEX_URL}")
     soup = _fetch_soup(SCHEDULE_INDEX_URL)
-    if not soup: return []
+    if not soup:
+        return None
 
-    all_showings = []
-    
-    # Determine the current JST time
-    JST = timezone(timedelta(hours=9))
-    now = datetime.now(timezone.utc).astimezone(JST)
-    current_year = now.year
-    current_month = now.month
+    all_showings: List[Dict] = []
+    current_year = today.year
+    current_month = today.month
     
     # Find links to quarterly schedules
     # They are in div#year blocks
@@ -165,10 +227,7 @@ def scrape_athenee_francais() -> List[Dict]:
                     break
         if target_quarter_link: break
 
-    # If not found for current year, check next year if it's late in the year? 
-    # Or just fallback to the first one available in the first div.
     if not target_quarter_link and year_divs:
-        # Fallback to the very first link in the first year div (most recent)
         first_a = year_divs[0].find('a')
         if first_a:
             target_quarter_link = urljoin(SCHEDULE_INDEX_URL, first_a['href'])
@@ -179,11 +238,12 @@ def scrape_athenee_francais() -> List[Dict]:
 
     if not target_quarter_link:
         print(f"WARN: [{CINEMA_NAME}] No quarterly schedule link found.")
-        return []
+        return None
 
     print(f"INFO: [{CINEMA_NAME}] Fetching quarter: {target_quarter_link}")
     q_soup = _fetch_soup(target_quarter_link)
-    if not q_soup: return []
+    if not q_soup:
+        return None
 
     # Program pages are linked in div#headline div#article
     program_links = []
@@ -210,9 +270,56 @@ def scrape_athenee_francais() -> List[Dict]:
         showings = _parse_program_page(p_url, target_year)
         all_showings.extend(showings)
 
-    # Filter for future dates (optional, but good for keeping it clean)
-    # The main scraper handles filtering usually, but we want to be relevant.
-    today = now.date()
+    return all_showings
+
+
+def current_closure_reason(today: Optional[date] = None) -> Optional[str]:
+    """Verify an empty Athénée Français programme window against the live schedule.
+
+    Returns a reason only when the schedule index and quarter page are
+    reachable, at least one recent historical screening parses (proving the
+    markup hasn't drifted), zero upcoming screenings exist, and the latest
+    listed screening is within the past 120 days.
+    """
+    jst = timezone(timedelta(hours=9))
+    today_date = today or datetime.now(timezone.utc).astimezone(jst).date()
+    today_iso = today_date.isoformat()
+
+    all_showings = _collect_all_showings(today_date)
+    if not all_showings:
+        return None
+
+    parsed_dates = [s.get("date_text") or "" for s in all_showings if s.get("date_text")]
+    if not parsed_dates:
+        return None
+
+    latest_iso = max(parsed_dates)
+    if latest_iso >= today_iso:
+        return None
+
+    try:
+        latest_date = date.fromisoformat(latest_iso)
+    except ValueError:
+        return None
+    if (today_date - latest_date).days > 120:
+        return None
+
+    return (
+        "Official schedule lists no upcoming screenings "
+        f"(latest listed: {latest_iso})."
+    )
+
+
+def scrape_athenee_francais() -> List[Dict]:
+    """
+    Main entry point for the Athénée Français scraper.
+    """
+    JST = timezone(timedelta(hours=9))
+    today = datetime.now(timezone.utc).astimezone(JST).date()
+    all_showings = _collect_all_showings(today)
+    if not all_showings:
+        return []
+
     # Keep showtimes from today onwards
     future_showings = [s for s in all_showings if s['date_text'] >= today.isoformat()]
 

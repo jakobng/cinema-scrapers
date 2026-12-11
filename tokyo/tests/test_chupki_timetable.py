@@ -147,6 +147,47 @@ def test_weekly_wednesday_closure_does_not_cancel_the_whole_date_range():
     assert _closure_days("※都合により休映日あり", [dt.date(2026, 10, 17)]) == (set(), True)
 
 
+def test_movie_box_suffix_after_brackets_matches_timetable_and_never_emits_linkless():
+    from cinema_modules import chupki_module as chupki
+
+    html = """
+    <div class="timetable">
+      <h3 class="timetable__ttl">12月18日(金)〜12月21日(月)＊4日間限定上映</h3>
+      <table>
+        <tr><th>19:50〜21:36</th><td>公園</td></tr>
+        <tr><th>12:00〜14:05</th><td>南極料理人</td></tr>
+        <tr><th>15:00〜16:30</th><td>未掲載作品</td></tr>
+      </table>
+    </div>
+    <section class="movie">
+      <div class="movie__box">
+        <h4 class="movie__ttl">『公園』劇場公開サポート第5弾</h4>
+        <div class="movie_etc">2024年／101分／台湾</div>
+        <a class="movie__btn" href="https://cinema-chupki.stores.jp/reserve/chupki/1847525">予約</a>
+      </div>
+      <div class="movie__box">
+        <h4 class="movie__ttl">『南極料理人』(2009年版・ユニバーサル上映・Blu-ray上映)</h4>
+        <div class="movie_etc">2009年／125分／日本</div>
+        <a class="movie__btn" href="https://cinema-chupki.stores.jp/reserve/chupki/4194060">予約</a>
+      </div>
+    </section>
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    details = _parse_movie_details(soup)
+    assert "公園" in details
+    assert "南極料理人" in details
+
+    found = _parse_schedule(soup, details, max_days=14, today=dt.date(2026, 12, 18))
+    by_title = {}
+    for row in found:
+        by_title.setdefault(row["movie_title"], []).append(row)
+
+    assert by_title["公園"][0]["purchase_url"] == "https://cinema-chupki.stores.jp/reserve/chupki/1847525"
+    assert by_title["公園"][0]["detail_page_url"] == chupki.BASE_URL
+    assert by_title["南極料理人"][0]["purchase_url"] == "https://cinema-chupki.stores.jp/reserve/chupki/4194060"
+    assert by_title["未掲載作品"][0]["detail_page_url"] == chupki.BASE_URL
+
+
 if __name__ == "__main__":
     test_every_timetable_block_is_read()
     test_the_closure_note_is_honoured_row_by_row()

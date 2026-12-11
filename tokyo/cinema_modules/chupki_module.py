@@ -53,6 +53,15 @@ def _parse_and_split_title(text: Optional[str]) -> tuple[str, str]:
     if not text:
         return "", ""
 
+    # Movie detail headings wrap the actual title in 『…』 and often append campaign or
+    # format notes outside the closing bracket (e.g. "『公園』劇場公開サポート第5弾" or
+    # "『南極料理人』(2009年版・ユニバーサル上映)"). Extract the inner title when only
+    # a single quoted title is present so it matches the timetable cell.
+    stripped = text.strip()
+    quoted = re.match(r"^『([^『』]+)』(.*)$", stripped)
+    if quoted and "『" not in quoted.group(2):
+        text = quoted.group(1)
+
     # Remove content in full-width parentheses, e.g.（アメリカ）
     text = re.sub(r'（[^）]+）', '', text)
     # Remove special brackets
@@ -284,7 +293,12 @@ def _showing(details: Dict, title_key: str, date: dt.date, showtime: str) -> Dic
         "movie_title_en": details.get("movie_title_en", ""),
         "date_text": date.isoformat(),
         "showtime": showtime,
-        **{k: v for k, v in details.items() if k not in ("movie_title", "movie_title_en")},
+        "detail_page_url": details.get("detail_page_url") or BASE_URL,
+        **{
+            k: v
+            for k, v in details.items()
+            if k not in ("movie_title", "movie_title_en", "detail_page_url")
+        },
     }
 
 
