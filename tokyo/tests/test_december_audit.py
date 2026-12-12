@@ -315,3 +315,197 @@ def test_eurospace_strips_trailing_wave_dash_truncation(monkeypatch):
     monkeypatch.setattr(euro, "_scrape_detail", lambda _u: {"director": None, "runtime": None, "country": None, "year": None, "movie_title_en": None})
     rows = euro.scrape()
     assert [r["title"] for r in rows] == ["ジーコ", "バクラウ"]
+
+
+def test_cinema_novecento_parses_on_the_hour_times_and_skips_talk_show_ticket_tiers(monkeypatch):
+    from bs4 import BeautifulSoup
+    from cinema_modules import cinema_novecento_module as novo
+
+    p_hour = novo.parse_item_title("12/19 9時〜「超塑性変形」", year=2026)
+    assert p_hour == {"date_iso": "2026-12-19", "time": "09:00", "movie_title": "超塑性変形"}
+
+    p_aux = novo.parse_item_title("12/20 11時〜「超塑性変形」補助席", year=2026)
+    assert p_aux == {"date_iso": "2026-12-20", "time": "11:00", "movie_title": "超塑性変形"}
+
+    p_jan = novo.parse_item_title("1/5 18時〜「おばあちゃんの秘密」", year=2027)
+    assert p_jan == {"date_iso": "2027-01-05", "time": "18:00", "movie_title": "おばあちゃんの秘密"}
+
+    # Quoted film screenings that also include a talk show must be preserved.
+    p_film_talk = novo.parse_item_title("1/10 13時30分〜「祭りの準備」トークショー付", year=2027)
+    assert p_film_talk == {"date_iso": "2027-01-10", "time": "13:30", "movie_title": "祭りの準備"}
+
+    # Standalone non-film talk-show / party ticket tiers must not be scraped as duplicate films.
+    assert novo.parse_item_title("1/10 15時45分〜江藤潤さんスペシャルトークショー", year=2027) is None
+    assert novo.parse_item_title("1/10 15時45分〜江藤潤さんスペシャルトークショー新年会込", year=2027) is None
+
+    home_html = """
+    <html><body>
+      <select name="cid">
+        <option value="2996423,0">2026年12月上映</option>
+        <option value="2996424,0">2027年1月上映</option>
+      </select>
+    </body></html>
+    """
+    dec_html = """
+    <html><body>
+      <div class="product_item"><div class="name"><a href="?pid=1">12/20 11時〜「超塑性変形」</a></div><span>SOLD OUT</span></div>
+      <div class="product_item"><div class="name"><a href="?pid=2">12/20 11時〜「超塑性変形」補助席</a></div><span>販売中</span></div>
+    </body></html>
+    """
+    jan_html = """
+    <html><body>
+      <div class="product_item"><div class="name"><a href="?pid=3">1/5 18時〜「おばあちゃんの秘密」</a></div><span>販売中</span></div>
+      <div class="product_item"><div class="name"><a href="?pid=4">1/10 15時45分〜江藤潤さんスペシャルトークショー</a></div><span>販売中</span></div>
+      <div class="product_item"><div class="name"><a href="?pid=5">1/10 15時45分〜江藤潤さんスペシャルトークショー新年会込</a></div><span>販売中</span></div>
+    </body></html>
+    """
+
+    class FakeDatetime:
+        @classmethod
+        def now(cls):
+            import datetime as dt
+            return dt.datetime(2026, 12, 13, 9, 0)
+
+    def fake_fetch(url, encoding="euc-jp"):
+        if "cbid=2996423" in url:
+            return BeautifulSoup(dec_html, "html.parser")
+        if "cbid=2996424" in url:
+            return BeautifulSoup(jan_html, "html.parser")
+        return BeautifulSoup(home_html, "html.parser")
+
+    monkeypatch.setattr(novo, "datetime", FakeDatetime)
+    monkeypatch.setattr(novo, "fetch_soup", fake_fetch)
+    rows = novo.scrape_cinema_novecento()
+    assert [(r["date_text"], r["showtime"], r["movie_title"]) for r in rows] == [
+        ("2026-12-20", "11:00", "超塑性変形"),
+        ("2027-01-05", "18:00", "おばあちゃんの秘密"),
+    ]
+    # Deduplicated 12/20 slot prefers the purchasable 補助席 ticket URL over SOLD OUT.
+    assert rows[0]["purchase_url"] == "https://cinema1900.shop-pro.jp/?pid=2"
+
+
+def test_theatre_shinjuku_decodes_utf8_js_and_falls_back_to_base_00_detail_page(monkeypatch):
+    import json
+    from cinema_modules import theatre_shinjuku_module as ts
+
+    utf8_payload = json.dumps({"movies": {"1373802": [{"name": "ﾎﾟｴﾄﾘｰｴﾝｼﾞｪﾙ[1215短編併映]"}]}}, ensure_ascii=False).encode("utf-8")
+    sjis_payload = '{"name": "南極料理人"}'.encode("cp932")
+
+    class FakeResp:
+        def __init__(self, raw):
+            self.content = raw
+            self.encoding = None
+
+        @property
+        def text(self):
+            return self.content.decode(self.encoding or "utf-8", errors="replace")
+
+        def raise_for_status(self):
+            pass
+
+    monkeypatch.setattr(ts.requests, "get", lambda *a, **kw: FakeResp(utf8_payload))
+    decoded_utf8 = ts._fetch_content("https://ttcg.jp/data/theatre_shinjuku.js", is_json=True)
+    assert "ﾎﾟｴﾄﾘｰｴﾝｼﾞｪﾙ[1215短編併映]" in decoded_utf8
+
+    monkeypatch.setattr(ts.requests, "get", lambda *a, **kw: FakeResp(sjis_payload))
+    decoded_sjis = ts._fetch_content("https://ttcg.jp/data/theatre_shinjuku.js", is_json=True)
+    assert "南極料理人" in decoded_sjis
+
+    # Regular ASCII spaces in valid titles must never be mistaken for U+FFFD mojibake.
+    assert not ts._looks_shiftjis_mojibake("劇場版 ブルーインパルスの空へ")
+    assert not ts._looks_shiftjis_mojibake("南極料理人 ４Kリマスター")
+    assert ts._looks_shiftjis_mojibake("broken\ufffdtitle")
+
+    schedule = {
+        "dates": [
+            {"date_year": "2026", "date_month": "12", "date_day": "15", "movie": ["1373802", "1381900", "1381901", "9999901", "8888800"]},
+        ],
+        "movies": {
+            "1373802": [{"name": "ﾎﾟｴﾄﾘｰｴﾝｼﾞｪﾙ[1215短編併映]", "running_time": 122}],
+            "1381900": [{"name": "ULTRAMAN【トークショー付特別上映会】", "running_time": 97}],
+            "1381901": [{"name": "ULTRAMAN【上映会のみ】", "running_time": 97}],
+            "9999901": [{"name": "無関係な作品[1215イベント]", "running_time": 90}],
+            "8888800": [{"name": "スペシャルトークショー", "running_time": 60}],
+        },
+        "screens": {
+            "1373802-2026-12-15": [{"time": [{"start_time_hour": 18, "start_time_minute": 20}]}],
+            "1381900-2026-12-15": [{"time": [{"start_time_hour": 18, "start_time_minute": 30}]}],
+            "1381901-2026-12-15": [{"time": [{"start_time_hour": 21, "start_time_minute": 20}]}],
+            "9999901-2026-12-15": [{"time": [{"start_time_hour": 12, "start_time_minute": 0}]}],
+            "8888800-2026-12-15": [{"time": [{"start_time_hour": 14, "start_time_minute": 0}]}],
+        },
+    }
+    detail_pages = {
+        "https://ttcg.jp/theatre_shinjuku/movie/1373800.html": {
+            "movie_title": "ポエトリーエンジェル",
+            "director": "飯塚俊光",
+            "year": "2017",
+            "country": "日本",
+            "synopsis": "synopsis",
+        },
+        "https://ttcg.jp/theatre_shinjuku/movie/1381900.html": {
+            "movie_title": "ULTRAMAN",
+            "director": "小中和哉",
+            "year": "2004",
+            "country": "日本",
+            "synopsis": "synopsis",
+        },
+        "https://ttcg.jp/theatre_shinjuku/movie/9999900.html": {
+            "movie_title": "全く別の映画",
+            "director": None,
+            "year": None,
+            "country": None,
+            "synopsis": None,
+        },
+    }
+
+    monkeypatch.setattr(ts, "_fetch_content", lambda *a, **kw: json.dumps(schedule, ensure_ascii=False))
+    monkeypatch.setattr(ts, "_parse_detail_page", lambda url, cache: dict(detail_pages.get(url, {})))
+
+    rows = ts.scrape_theatre_shinjuku(max_days=1)
+    by_time = {r["showtime"]: r for r in rows}
+    assert set(by_time.keys()) == {"12:00", "18:20", "18:30", "21:20"}
+    assert by_time["18:20"]["movie_title"] == "ポエトリーエンジェル"
+    assert by_time["18:20"]["detail_page_url"] == "https://ttcg.jp/theatre_shinjuku/movie/1373800.html"
+    assert by_time["18:30"]["movie_title"] == "ULTRAMAN"
+    assert by_time["21:20"]["movie_title"] == "ULTRAMAN"
+    assert by_time["21:20"]["detail_page_url"] == "https://ttcg.jp/theatre_shinjuku/movie/1381900.html"
+    assert by_time["12:00"]["movie_title"] == "無関係な作品"
+    assert by_time["12:00"]["detail_page_url"] == "https://ttcg.jp/theatre_shinjuku/"
+
+
+def test_tollywood_emits_official_site_fallback_for_program_without_eiga_movie_link(monkeypatch):
+    from cinema_modules import tollywood_module as tolly
+
+    html = """
+    <html><body>
+      <section data-title="《Oh Hey Doのビデオジャーニー vol.2 with Transfiguration：Aプログラム》">
+        <h2>《Oh Hey Doのビデオジャーニー vol.2 with Transfiguration：Aプログラム》</h2>
+        <div class="theater-wrapper">
+          <div class="movie-image">
+            <img src="https://media.eiga.com/images/movie/noimg/320.png" />
+          </div>
+          <div class="movie-schedule">
+            <table class="weekly-schedule">
+              <tr><td>12/18（金） 19:00</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+    </body></html>
+    """
+
+    class FakeResp:
+        text = html
+
+        def raise_for_status(self):
+            pass
+
+    monkeypatch.setattr(tolly.requests, "get", lambda *a, **kw: FakeResp())
+    rows = tolly.scrape_tollywood()
+    assert len(rows) == 1
+    assert rows[0]["movie_title"] == "《Oh Hey Doのビデオジャーニー vol.2 with Transfiguration：Aプログラム》"
+    assert rows[0]["showtime"] == "19:00"
+    assert rows[0]["detail_page_url"] == "https://tollywood.jp/"
+    assert rows[0]["cinema_site_url"] == "https://tollywood.jp/"
+

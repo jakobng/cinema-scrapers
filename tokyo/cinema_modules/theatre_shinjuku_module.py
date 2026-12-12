@@ -44,7 +44,10 @@ def _fetch_content(url: str, is_json: bool) -> Optional[str]:
         response.raise_for_status()
 
         if is_json:
-            return response.content.decode("cp932", errors="replace")
+            try:
+                return response.content.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                return response.content.decode("cp932", errors="replace")
         else:
             response.encoding = "utf-8"
             return response.text
@@ -106,7 +109,7 @@ MOJIBAKE_MARKERS = (
     "ﾔ", "ﾕ", "ﾖ",
     "ﾗ", "ﾘ", "ﾙ", "ﾚ", "ﾛ",
     "ﾜ", "ｦ", "ﾝ",
-    " ",  # replacement character
+    "\ufffd",  # replacement character
 )
 
 
@@ -315,8 +318,13 @@ def scrape_theatre_shinjuku(max_days: int = 7) -> List[Dict[str, Any]]:
             if not json_title or (runtime_min is not None and int(runtime_min) < 30):
                 continue
 
-            # Skip talk events etc. explicitly labelled as such.
-            if re.search(r"トーク|舞台挨拶|予告編", json_title):
+            stripped_json_title = re.sub(
+                r"[【\[［(（].*?[)）\]］】]", "", json_title
+            ).strip()
+
+            # Skip standalone talk/trailer events (but keep real films with
+            # bracketed annotations such as "ULTRAMAN【トークショー付特別上映会】").
+            if re.search(r"トーク|舞台挨拶|予告編", stripped_json_title):
                 print(f"INFO: Skipping likely event based on title: '{json_title}'")
                 continue
 
@@ -325,9 +333,35 @@ def scrape_theatre_shinjuku(max_days: int = 7) -> List[Dict[str, Any]]:
             )
             details = _parse_detail_page(detail_page_url, detail_cache)
 
+            # Event variants on TTCG use a non-"00" two-digit suffix whose own
+            # detail page 404s (e.g. 1373802 -> 1373800, 1381901 -> 1381900).
+            # Fall back to the base "00" page only when its title corroborates
+            # the stripped feed title.
+            if (
+                not details.get("movie_title")
+                and stripped_json_title
+                and len(movie_id_str) >= 5
+                and movie_id_str.isdigit()
+                and not movie_id_str.endswith("00")
+            ):
+                base_detail_url = urljoin(
+                    BASE_URL, f"theatre_shinjuku/movie/{movie_id_str[:-2]}00.html"
+                )
+                base_details = _parse_detail_page(base_detail_url, detail_cache)
+                base_title = base_details.get("movie_title") or ""
+                norm_stripped = unicodedata.normalize(
+                    "NFKC", stripped_json_title
+                ).casefold()
+                norm_base = unicodedata.normalize("NFKC", base_title).casefold()
+                if norm_stripped and norm_stripped in norm_base:
+                    details = base_details
+                    detail_page_url = base_detail_url
+
             clean_title = details.get("movie_title")
             if not clean_title:
-                clean_title = re.sub(r"[【\[(].*?[)\]】]", "", json_title).strip()
+                clean_title = stripped_json_title
+                if not details:
+                    detail_page_url = urljoin(BASE_URL, "theatre_shinjuku/")
 
             # Drop remaining mojibake festival blocks that cannot be repaired.
             if _looks_shiftjis_mojibake(clean_title):
