@@ -50,50 +50,67 @@ def fetch_soup(url: str, encoding: str = "euc-jp") -> Optional[BeautifulSoup]:
         return None
 
 
-def parse_item_title(title: str) -> Optional[Dict]:
+_NON_FILM_EVENT_RE = re.compile(
+    r"(?:トークショー|トークイベント|サイン会|撮影会|新年会|忘年会|懇親会|呑み会)"
+)
+_TICKET_TIER_SUFFIX_RE = re.compile(
+    r"(?:[\s　]*(?:新年会込|忘年会込|懇親会込|補助席|立ち見))+$"
+)
+
+
+def parse_item_title(title: str, year: Optional[int] = None) -> Optional[Dict]:
     """
     Parse title like '1/21 13時45分〜「帰ってきたあぶない刑事」応援上映'
-    Returns {month, day, time, title} or None
+    or '12/19 9時〜「超塑性変形」'.
+    Returns {date_iso, time, movie_title} or None.
     """
-    # Regex to match M/D HH:MM or M/D H:MM
-    # Handles spaces, wide characters etc.
-    # Updated regex to be more robust
-    match = re.search(r"(\d{1,2})/(\d{1,2})\s+(\d{1,2})時(\d{1,2})分", title)
+    # Regex to match M/D H時M分 or on-the-hour M/D H時
+    match = re.search(r"(\d{1,2})/(\d{1,2})\s+(\d{1,2})時(?:(\d{1,2})分)?", title)
     if not match:
         return None
-    
+
     month, day, hour, minute = match.groups()
-    
-    # Extract movie title - usually inside 「」 or after the time
-    title_match = re.search(r"「(.*?)」", title)
+    minute = minute or "00"
+
+    # Extract movie title - usually inside 「」/『』 or after the time
+    title_match = re.search(r"[「『](.*?)[」』]", title)
     if title_match:
-        movie_title = title_match.group(1)
+        movie_title = title_match.group(1).strip()
     else:
         # Fallback: take everything after the time part
-        # Removing the date/time prefix
-        movie_title = re.sub(r"^\d{1,2}/\d{1,2}\s+\d{1,2}時\d{1,2}分[〜~]?", "", title).strip()
-    
-    # Clean up common suffixes like 上映会, 応援上映 etc. if they are not part of the core title
-    # but for now we'll keep them as they are useful context
-    
-    current_year = datetime.now().year
-    # Handle year wrap
-    if int(month) < datetime.now().month and datetime.now().month > 10:
-        year = current_year + 1
+        movie_title = re.sub(
+            r"^\d{1,2}/\d{1,2}\s+\d{1,2}時(?:\d{1,2}分)?[〜~]?", "", title
+        ).strip()
+        # Skip standalone talk-show / party ticket SKUs that do not name a film.
+        if _NON_FILM_EVENT_RE.search(movie_title) and "上映" not in movie_title:
+            return None
+        movie_title = _TICKET_TIER_SUFFIX_RE.sub("", movie_title).strip()
+
+    if not movie_title:
+        return None
+
+    if year is None:
+        now = datetime.now()
+        current_year = now.year
+        # Handle year wrap
+        if int(month) < now.month and now.month > 10:
+            resolved_year = current_year + 1
+        else:
+            resolved_year = current_year
     else:
-        year = current_year
-        
-    date_iso = f"{year}-{int(month):02d}-{int(day):02d}"
+        resolved_year = year
+
+    date_iso = f"{resolved_year}-{int(month):02d}-{int(day):02d}"
     time_str = f"{int(hour):02d}:{int(minute):02d}"
-    
+
     return {
         "date_iso": date_iso,
         "time": time_str,
-        "movie_title": movie_title
+        "movie_title": movie_title,
     }
 
 
-def scrape_category(cbid: str) -> List[Dict]:
+def scrape_category(cbid: str, year: Optional[int] = None) -> List[Dict]:
     """Scrape all items in a category (month)."""
     showings = []
     page = 1
@@ -119,7 +136,7 @@ def scrape_category(cbid: str) -> List[Dict]:
             # Check if SOLD OUT
             sold_out = "SOLD OUT" in item.get_text()
             
-            parsed = parse_item_title(raw_title)
+            parsed = parse_item_title(raw_title, year=year)
             if parsed:
                 showings.append({
                     "cinema_name": CINEMA_NAME,
@@ -157,10 +174,11 @@ def scrape_cinema_novecento() -> List[Dict]:
         return []
         
     category_options = soup.select("select[name='cid'] option")
-    relevant_cbids = []
+    relevant_categories: List[tuple[str, int]] = []
     
-    current_year = datetime.now().year
-    current_month = datetime.now().month
+    now = datetime.now()
+    current_year = now.year
+    current_month = now.month
     
     # Months to look for: current and next
     months_to_look = [
@@ -168,7 +186,7 @@ def scrape_cinema_novecento() -> List[Dict]:
         (current_year if current_month < 12 else current_year + 1, (current_month % 12) + 1)
     ]
     
-    month_patterns = [f"{y}年{m}月上映" for y, m in months_to_look]
+    month_patterns = [(f"{y}年{m}月上映", y) for y, m in months_to_look]
     
     for opt in category_options:
         text = opt.get_text().strip()
@@ -179,21 +197,25 @@ def scrape_cinema_novecento() -> List[Dict]:
         cbid = val.split(",")[0]
         
         # Match "2026年1月上映" etc.
-        if any(p in text for p in month_patterns):
-            relevant_cbids.append(cbid)
+        for pattern, cat_year in month_patterns:
+            if pattern in text:
+                relevant_categories.append((cbid, cat_year))
+                break
             
     all_showings = []
-    for cbid in relevant_cbids:
-        all_showings.extend(scrape_category(cbid))
+    for cbid, cat_year in relevant_categories:
+        all_showings.extend(scrape_category(cbid, year=cat_year))
         
-    # Deduplicate
-    seen = set()
-    unique_showings = []
+    # Deduplicate by (movie_title, date_text, showtime), preferring a purchasable ticket SKU.
+    by_key: Dict[tuple[str, str, str], int] = {}
+    unique_showings: List[Dict] = []
     for s in all_showings:
         key = (s["movie_title"], s["date_text"], s["showtime"])
-        if key not in seen:
-            seen.add(key)
+        if key not in by_key:
+            by_key[key] = len(unique_showings)
             unique_showings.append(s)
+        elif not unique_showings[by_key[key]].get("purchase_url") and s.get("purchase_url"):
+            unique_showings[by_key[key]] = s
             
     return unique_showings
 

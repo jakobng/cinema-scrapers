@@ -374,7 +374,8 @@ def scrape_tollywood() -> List[Dict]:
                 "runtime_min": None,
                 "date_text": r.get("date_text"),
                 "showtime": r.get("showtime"),
-                "detail_page_url": r.get("detail_page_url"),
+                "detail_page_url": r.get("detail_page_url") or TOLLYWOOD_SCHEDULE_URL,
+                "cinema_site_url": TOLLYWOOD_SCHEDULE_URL,
                 "program_title": None,
                 "purchase_url": None,
             }
