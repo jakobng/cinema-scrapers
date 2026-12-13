@@ -141574,6 +141574,35 @@
     "status": "review",
     "updated_at": "2026-08-10T23:08:54.571332+00:00"
   },
+  "西陣の姉妹::1952::110::吉村公三郎": {
+    "candidate": {
+      "director": "吉村公三郎",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "110",
+      "score": 18,
+      "support": 2,
+      "title": "西陣の姉妹",
+      "url": "https://filmarks.com/movies/32555",
+      "year": ""
+    },
+    "candidate_count": 24,
+    "filmarks_url": "https://filmarks.com/movies/32555",
+    "query": "西陣の姉妹",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%A5%BF%E9%99%A3%E3%81%AE%E5%A7%89%E5%A6%B9",
+    "status": "accepted",
+    "updated_at": "2026-12-13T09:49:29.759552+00:00"
+  },
   "西鶴一代女::1952::136::溝口健二": {
     "candidate": {
       "director": "溝口健二",
@@ -151114,6 +151143,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E9%B6%B4%E3%81%AF%E7%BF%94%E3%82%93%E3%81%A7%E3%82%86%E3%81%8F",
     "status": "review",
     "updated_at": "2026-07-04T23:32:09.660106+00:00"
+  },
+  "鶴八鶴次郎::1938::88::成瀬巳喜男": {
+    "candidate": {
+      "director": "成瀬巳喜男",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "89",
+      "score": 16,
+      "support": 2,
+      "title": "鶴八鶴次郎",
+      "url": "https://filmarks.com/movies/27322",
+      "year": ""
+    },
+    "candidate_count": 2,
+    "filmarks_url": "https://filmarks.com/movies/27322",
+    "query": "鶴八鶴次郎",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E9%B6%B4%E5%85%AB%E9%B6%B4%E6%AC%A1%E9%83%8E",
+    "status": "accepted",
+    "updated_at": "2026-12-13T09:49:28.504279+00:00"
   },
   "鹿の国::2025::98::弘理子": {
     "candidate": {
