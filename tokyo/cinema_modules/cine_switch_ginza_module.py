@@ -9,6 +9,7 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 import unicodedata
 from typing import Dict, List, Optional
 from urllib.parse import urljoin
@@ -36,6 +37,9 @@ EIGALAND_BASE_URL = "https://schedule.eigaland.com/schedule?webKey=5c896e66-aaf7
 CINEMA_NAME = "シネスイッチ銀座"
 DEFAULT_SELENIUM_TIMEOUT = 20
 DAYS_TO_SCRAPE = 7
+HOMEPAGE_FETCH_ATTEMPTS = 3
+HOMEPAGE_RETRY_DELAY_SECONDS = 1.0
+CLOSURE_ARCHIVE_RE = re.compile(r"閉館(?:いた)?しました")
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -215,24 +219,42 @@ def scrape_eigaland_schedule() -> List[Dict]:
 
 # --- Refactored Main Functions ---
 
-def _fetch_homepage_soup() -> Optional[BeautifulSoup]:
-    try:
-        response = requests.get(CSG_BASE_URL, headers=HEADERS, timeout=15, verify=False)
-        response.raise_for_status()
-        return BeautifulSoup(response.content, "html.parser")
-    except requests.RequestException as e:
-        print(f"WARN [Cine Switch]: Could not fetch homepage {CSG_BASE_URL}: {e}", file=sys.stderr)
-        return None
+def _fetch_homepage_soup(
+    attempts: int = HOMEPAGE_FETCH_ATTEMPTS,
+    retry_delay: float = HOMEPAGE_RETRY_DELAY_SECONDS,
+) -> Optional[BeautifulSoup]:
+    total_attempts = max(1, attempts)
+    last_error: Optional[requests.RequestException] = None
+    for attempt in range(total_attempts):
+        try:
+            response = requests.get(CSG_BASE_URL, headers=HEADERS, timeout=15, verify=False)
+            response.raise_for_status()
+            return BeautifulSoup(response.content, "html.parser")
+        except requests.RequestException as e:
+            last_error = e
+            if attempt + 1 < total_attempts and retry_delay > 0:
+                time.sleep(retry_delay)
+    print(f"WARN [Cine Switch]: Could not fetch homepage {CSG_BASE_URL}: {last_error}", file=sys.stderr)
+    return None
 
 
 def current_closure_reason() -> Optional[str]:
-    """Recognise the official closure notice while no films are listed."""
+    """Recognise the official closure notice or memorial archive while no current films are listed."""
     soup = _fetch_homepage_soup()
     if not soup:
         return None
     text = soup.get_text(" ", strip=True)
     if "閉館のお知らせ" in text and "上映中の映画情報はありません" in text:
         return "The official homepage announces closure (閉館のお知らせ) and lists no current films."
+    has_now_showing_link = any(
+        "/movie_now" in (a.get("href") or "")
+        for a in soup.find_all("a", href=True)
+    )
+    if CLOSURE_ARCHIVE_RE.search(text) and "上映中" not in text and not has_now_showing_link:
+        return (
+            "The official homepage states the cinema closed (閉館いたしました) "
+            "and now serves a historical archive."
+        )
     return None
 
 
