@@ -1090,6 +1090,7 @@
     "country": null,
     "director": null,
     "english_title": "En Route",
+    "failed": true,
     "last_ai_attempt_at": "2026-12-15T16:18:25+00:00",
     "notes": "",
     "original_title": "ENROUTE",
@@ -10172,14 +10173,14 @@
   },
   "アベンジャーズ　ドゥームズデイ": {
     "ai_provider": "deepseek",
-    "confidence": 0.4,
+    "confidence": 0.9,
     "country": "アメリカ",
     "director": "アンソニー・ルッソ",
     "english_title": "Avengers: Doomsday",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-14T10:16:06+00:00",
+    "last_ai_attempt_at": "2026-12-15T23:57:44+00:00",
     "notes": "",
-    "original_title": "Avengers: Doomsday",
+    "original_title": "アベンジャーズ　ドゥームズデイ",
     "release_year": 2019
   },
   "アマゾン、精霊が宿る川": {
@@ -17738,6 +17739,7 @@
     "country": null,
     "director": null,
     "english_title": "Mark Brown",
+    "failed": true,
     "last_ai_attempt_at": "2026-12-15T16:18:30+00:00",
     "notes": "",
     "original_title": "マーク・ブラウン",
