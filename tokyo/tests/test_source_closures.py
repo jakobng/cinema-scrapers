@@ -55,6 +55,54 @@ def test_cine_switch_ginza_recognises_official_closure_notice(monkeypatch):
     assert cine_switch.current_closure_reason() is None
 
 
+def test_cine_switch_ginza_recognises_memorial_archive_homepage(monkeypatch):
+    def check(markup):
+        monkeypatch.setattr(cine_switch, "_fetch_homepage_soup", lambda: BeautifulSoup(markup, "html.parser"))
+        return cine_switch.current_closure_reason()
+
+    archive_html = (
+        '<div class="topCenterTxt"><p>'
+        "シネスイッチ銀座は2026年10月25日をもって閉館いたしました。<br>"
+        "これまで当館で上映した作品を、皆さまに観ていただいた記録として残します。"
+        "</p></div>"
+        '<form action="https://cineswitch.com/movie_past_year"><select><option>上映年代</option></select></form>'
+    )
+    assert check(archive_html)
+    # Fail closed if a current-showing section or /movie_now link reappears.
+    assert check(archive_html + '<p>上映中: テスト作品</p>') is None
+    assert check(archive_html + '<a href="https://cineswitch.com/movie_now">上映中の作品</a>') is None
+    assert check(archive_html + '<a href="/movie_now">Now Showing</a>') is None
+
+
+def test_cine_switch_ginza_homepage_fetch_retries_transient_error(monkeypatch):
+    import requests
+
+    class _OkResp:
+        content = b"<html><body><p>OK</p></body></html>"
+
+        def raise_for_status(self):
+            return None
+
+    calls = {"count": 0}
+
+    def fake_get(*args, **kwargs):
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise requests.HTTPError("500 Server Error")
+        return _OkResp()
+
+    monkeypatch.setattr(cine_switch.requests, "get", fake_get)
+    soup = cine_switch._fetch_homepage_soup(attempts=2, retry_delay=0)
+    assert soup is not None
+    assert calls["count"] == 2
+
+    def always_fail(*args, **kwargs):
+        raise requests.HTTPError("500 Server Error")
+
+    monkeypatch.setattr(cine_switch.requests, "get", always_fail)
+    assert cine_switch._fetch_homepage_soup(attempts=2, retry_delay=0) is None
+
+
 def test_cine_switch_registered_and_novecento_not_stale_dark():
     import main_scraper
 
