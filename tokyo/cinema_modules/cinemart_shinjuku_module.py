@@ -7,6 +7,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import urljoin
@@ -25,9 +26,16 @@ from webdriver_manager.chrome import ChromeDriverManager
 
 # --- Constants ---
 CINEMA_NAME = "シネマート新宿"
+CINEMA_SITE_URL = "https://www.cinemart.co.jp/theater/shinjuku/"
 SCHEDULE_URL = "https://cinemart.cineticket.jp/theater/shinjuku/schedule"
 MOVIE_LIST_URL = "https://www.cinemart.co.jp/theater/shinjuku/movie/"
 BASE_DETAIL_URL = "https://www.cinemart.co.jp/theater/shinjuku/movie/"
+HTTP_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    )
+}
 
 # --- Helper Functions ---
 
@@ -56,11 +64,10 @@ def _get_title_key(raw_title: str) -> str:
     if not raw_title:
         return ""
 
-    title = str(raw_title)
+    title = unicodedata.normalize("NFKC", str(raw_title))
 
-    # Normalise some punctuation and whitespace
-    title = title.replace("／", "/")  # full-width slash → ASCII
-    title = title.replace("　", " ")  # full-width space → normal space
+    # Normalise wave-dash variants alongside NFKC punctuation/width folding
+    title = title.replace("〜", "~")
 
     # Drop bracketed notes like 【4K上映】, 『…』, 《…》, （…）
     # (The content itself is almost never part of the "base" film title.)
@@ -91,15 +98,20 @@ def _get_title_key(raw_title: str) -> str:
     return _clean_text(title)
 
 
-def _fetch_soup(url: str) -> Optional[BeautifulSoup]:
+def _fetch_soup(url: str, attempts: int = 2) -> Optional[BeautifulSoup]:
     """Fetches a static URL and returns a BeautifulSoup object."""
-    try:
-        response = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
-        response.raise_for_status()
-        return BeautifulSoup(response.content, 'html.parser')
-    except requests.RequestException as e:
-        print(f"ERROR: [{CINEMA_NAME}] Could not fetch static page {url}: {e}", file=sys.stderr)
-        return None
+    last_err: Optional[Exception] = None
+    for attempt in range(max(1, attempts)):
+        try:
+            response = requests.get(url, headers=HTTP_HEADERS, timeout=20)
+            response.raise_for_status()
+            return BeautifulSoup(response.content, 'html.parser')
+        except requests.RequestException as e:
+            last_err = e
+            if attempt + 1 < attempts:
+                time.sleep(1.0)
+    print(f"ERROR: [{CINEMA_NAME}] Could not fetch static page {url}: {last_err}", file=sys.stderr)
+    return None
 
 # --- Scraping Logic ---
 
@@ -265,6 +277,8 @@ def _build_details_cache() -> Dict[str, Dict]:
             details = _parse_detail_page(detail_soup)
             details["detail_page_url"] = detail_url
             cache[title_key] = details
+        else:
+            cache[title_key] = {"detail_page_url": detail_url}
     
     print(f"INFO: [{CINEMA_NAME}] Built cache for {len(cache)} movies.", file=sys.stderr)
     return cache
@@ -307,11 +321,18 @@ def scrape_cinemart_shinjuku(max_days: int = 7) -> List[Dict]:
                 for schedule in panel.select("div.movie-schedule"):
                     showtime = _clean_text(schedule.select_one(".movie-schedule-begin").text)
                     screen = _clean_text(schedule.select_one(".screen-name").text)
-                    all_showings.append({
-                        "cinema_name": CINEMA_NAME, "movie_title": raw_title,
-                        "date_text": date_iso, "showtime": showtime,
-                        "screen_name": screen, **details
-                    })
+                    row = {
+                        "cinema_name": CINEMA_NAME,
+                        "cinema_site_url": CINEMA_SITE_URL,
+                        "movie_title": raw_title,
+                        "date_text": date_iso,
+                        "showtime": showtime,
+                        "screen_name": screen,
+                        **details,
+                    }
+                    if not row.get("detail_page_url"):
+                        row["detail_page_url"] = CINEMA_SITE_URL
+                    all_showings.append(row)
     except TimeoutException:
         print(f"ERROR: [{CINEMA_NAME}] A timeout occurred.", file=sys.stderr)
     except Exception as e:
