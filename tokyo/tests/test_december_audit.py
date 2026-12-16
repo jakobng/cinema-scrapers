@@ -509,3 +509,159 @@ def test_tollywood_emits_official_site_fallback_for_program_without_eiga_movie_l
     assert rows[0]["detail_page_url"] == "https://tollywood.jp/"
     assert rows[0]["cinema_site_url"] == "https://tollywood.jp/"
 
+
+def test_cinemart_title_key_normalizes_fullwidth_punctuation():
+    from cinema_modules import cinemart_shinjuku_module as cm
+
+    assert cm._get_title_key("ストレート・トゥ・ヘル：リターンズ") == cm._get_title_key(
+        "ストレート・トゥ・ヘル:リターンズ"
+    )
+    assert cm._get_title_key("LONDON CALLING／ ザ・ライフ・オブ・ジョー・ストラマー") == cm._get_title_key(
+        "LONDON CALLING/ ザ・ライフ・オブ・ジョー・ストラマー"
+    )
+
+
+def test_cinemart_details_cache_preserves_detail_url_when_detail_fetch_fails(monkeypatch):
+    from bs4 import BeautifulSoup
+    from cinema_modules import cinemart_shinjuku_module as cm
+
+    list_html = """
+    <html><body><ul>
+      <li class="lineupPost03_item">
+        <a href="002123.html">
+          <p class="lineupPost03_title">ストレート・トゥ・ヘル：リターンズ</p>
+        </a>
+      </li>
+    </ul></body></html>
+    """
+
+    def fake_fetch(url):
+        if url == cm.MOVIE_LIST_URL:
+            return BeautifulSoup(list_html, "html.parser")
+        return None
+
+    monkeypatch.setattr(cm, "_fetch_soup", fake_fetch)
+    cache = cm._build_details_cache()
+    key = cm._get_title_key("ストレート・トゥ・ヘル:リターンズ")
+    assert key in cache
+    assert cache[key]["detail_page_url"] == "https://www.cinemart.co.jp/theater/shinjuku/movie/002123.html"
+
+
+def test_cinemart_scrape_emits_cinema_site_url_and_detail_fallback(monkeypatch):
+    from cinema_modules import cinemart_shinjuku_module as cm
+
+    schedule_html = """
+    <html><body>
+      <div id="dateSlider20261219"></div>
+      <div id="dateJouei20261219">
+        <div class="movie-panel">
+          <div class="title-jp">ストレート・トゥ・ヘル:リターンズ</div>
+          <div class="movie-schedule">
+            <span class="movie-schedule-begin">16:50</span>
+            <span class="screen-name">スクリーン１</span>
+          </div>
+        </div>
+        <div class="movie-panel">
+          <div class="title-jp">未掲載イベント上映</div>
+          <div class="movie-schedule">
+            <span class="movie-schedule-begin">20:00</span>
+            <span class="screen-name">スクリーン２</span>
+          </div>
+        </div>
+      </div>
+    </body></html>
+    """
+
+    class FakeTab:
+        def get_attribute(self, name):
+            return "dateSlider20261219" if name == "id" else None
+
+    class FakeDriver:
+        page_source = schedule_html
+
+        def get(self, url):
+            pass
+
+        def find_elements(self, *args, **kwargs):
+            return [FakeTab()]
+
+        def quit(self):
+            pass
+
+    class FakeWait:
+        def __init__(self, driver, timeout):
+            pass
+
+        def until(self, condition):
+            return [FakeTab()]
+
+    monkeypatch.setattr(
+        cm,
+        "_build_details_cache",
+        lambda: {
+            cm._get_title_key("ストレート・トゥ・ヘル：リターンズ"): {
+                "director": "アレックス・コックス",
+                "detail_page_url": "https://www.cinemart.co.jp/theater/shinjuku/movie/002123.html",
+            }
+        },
+    )
+    monkeypatch.setattr(cm, "_init_driver", lambda: FakeDriver())
+    monkeypatch.setattr(cm, "WebDriverWait", FakeWait)
+    monkeypatch.setattr(cm.time, "sleep", lambda _s: None)
+
+    rows = cm.scrape_cinemart_shinjuku(max_days=1)
+    by_title = {r["movie_title"]: r for r in rows}
+    assert by_title["ストレート・トゥ・ヘル:リターンズ"]["detail_page_url"] == (
+        "https://www.cinemart.co.jp/theater/shinjuku/movie/002123.html"
+    )
+    assert by_title["ストレート・トゥ・ヘル:リターンズ"]["director"] == "アレックス・コックス"
+    assert by_title["ストレート・トゥ・ヘル:リターンズ"]["cinema_site_url"] == (
+        "https://www.cinemart.co.jp/theater/shinjuku/"
+    )
+    assert by_title["未掲載イベント上映"]["detail_page_url"] == (
+        "https://www.cinemart.co.jp/theater/shinjuku/"
+    )
+    assert by_title["未掲載イベント上映"]["cinema_site_url"] == (
+        "https://www.cinemart.co.jp/theater/shinjuku/"
+    )
+
+
+def test_laputa_asagaya_inherits_section_header_program_url_for_unlinked_cells(monkeypatch):
+    from bs4 import BeautifulSoup
+    import datetime as dt
+    from cinema_modules import laputa_asagaya_module as laputa
+
+    html = """
+    <html><body>
+    <table class="px12">
+      <tr><td>12/23</td><td>12/24</td><td>12/25</td></tr>
+      <tr>
+        <td colspan="3">
+          <p><font color="#FFFFFF"><b>午前10:30〜</b></font>
+          <a href="http://www.laputa-jp.com/laputa/program/yamamotosatsuo02/"><font color="#FFFFFF"><b>ヤマサツ流</b></font></a></p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1"><p>忍びの者</p><p>1962年／出演：市川雷蔵、他</p></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </table>
+    </body></html>
+    """
+    monkeypatch.setattr(laputa, "_fetch_soup", lambda _u: BeautifulSoup(html, "html.parser"))
+
+    class FakeDate(dt.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 17)
+
+    monkeypatch.setattr(laputa.dt, "date", FakeDate)
+    rows = laputa.scrape_laputa_asagaya()
+    shinobi = [r for r in rows if r["movie_title"] == "忍びの者"]
+    assert len(shinobi) == 1
+    assert shinobi[0]["showtime"] == "10:30"
+    assert shinobi[0]["detail_page_url"] == "https://www.laputa-jp.com/laputa/program/yamamotosatsuo02/"
+    assert shinobi[0]["cinema_site_url"] == laputa.BASE_URL
+
+

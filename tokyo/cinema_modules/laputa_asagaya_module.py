@@ -412,6 +412,7 @@ def scrape_laputa_asagaya() -> List[Dict]:
         except ValueError: iso_dates.append(None)
 
     active_showtime = ""
+    active_program_url = ""
     for tr, cells in _iter_rowspan(table):
         is_movie_row = True
         
@@ -422,12 +423,19 @@ def scrape_laputa_asagaya() -> List[Dict]:
                 is_movie_row = False  # This row contains a header, so don't process for movies
                 header_text = header_font.get_text(strip=True)
                 
-                # Reset time for new section (prevents stale time bleeding into program sections)
+                # Reset time and program link for new section (prevents stale state bleeding into program sections)
                 active_showtime = ""
+                active_program_url = ""
                 
                 parsed_time = _parse_time(header_text)
                 if parsed_time:
                     active_showtime = parsed_time # Update showtime
+                header_link = cell.find("a", href=True)
+                if header_link:
+                    program_url = urljoin(BASE_URL, header_link["href"])
+                    if program_url.startswith("http://www.laputa-jp.com/"):
+                        program_url = "https://" + program_url[len("http://"):]
+                    active_program_url = program_url
         
         if is_movie_row:
             for cell, col_start, colspan, _ in cells:
@@ -442,7 +450,7 @@ def scrape_laputa_asagaya() -> List[Dict]:
                 
                 # 2. Check for Direct Movie Detail Link (sakuhinXX.html)
                 link_sakuhin = cell.find("a", href=re.compile(r"sakuhin.*\.html"))
-                detail_url = ""
+                detail_url = active_program_url
                 meta = {}
                 if link_sakuhin:
                     detail_url = urljoin(BASE_URL, link_sakuhin["href"])
