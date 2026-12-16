@@ -9802,6 +9802,23 @@
     ],
     "vote_average": 7.4
   },
+  "Throwback: It's a Wonderful Life (80th Anniversary)": {
+    "tmdb_id": 1585,
+    "tmdb_title": "It's a Wonderful Life",
+    "tmdb_original_title": "It's a Wonderful Life",
+    "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
+    "poster_path": "/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
+    "backdrop_path": "/ch3lDc4xQ9MpsNEpnRhvR8PIxxK.jpg",
+    "release_date": "1946-12-20",
+    "director": "Frank Capra",
+    "runtime": 131,
+    "genres": [
+      "Drama",
+      "Family",
+      "Fantasy"
+    ],
+    "vote_average": 8.28
+  },
   "Make A Scene Xmas Special: 1985": {
     "tmdb_id": 502220,
     "tmdb_title": "1985",
@@ -9820,23 +9837,6 @@
   "INTERFERENCE: TERRIFIER 2 AND 3": null,
   "£1 Jingle All the Way": null,
   "Animated Christmas TV Classics: Charity Fundraiser": null,
-  "Throwback: It's a Wonderful Life (80th Anniversary)": {
-    "tmdb_id": 1585,
-    "tmdb_title": "It's a Wonderful Life",
-    "tmdb_original_title": "It's a Wonderful Life",
-    "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
-    "poster_path": "/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
-    "backdrop_path": "/ch3lDc4xQ9MpsNEpnRhvR8PIxxK.jpg",
-    "release_date": "1946-12-20",
-    "director": "Frank Capra",
-    "runtime": 131,
-    "genres": [
-      "Drama",
-      "Family",
-      "Fantasy"
-    ],
-    "vote_average": 8.28
-  },
   "It's a Wonderful Life (80th Anniversary)": {
     "tmdb_id": 1585,
     "tmdb_title": "It's a Wonderful Life",
@@ -9852,13 +9852,63 @@
       "Family",
       "Fantasy"
     ],
-    "vote_average": 8.28
+    "vote_average": 8.279
   },
-  "Baby & Carer/ It's a Wonderful Life (U)": null,
   "Family Film/ The Polar Express (U)": null,
+  "Persona": {
+    "tmdb_id": 797,
+    "tmdb_title": "Persona",
+    "tmdb_original_title": "Persona",
+    "overview": "A young nurse, Alma, is put in charge of Elisabeth Vogler: an actress who is seemingly healthy in all respects, but will not talk. As they spend time together, Alma speaks to Elisabeth constantly, never receiving any answer.",
+    "poster_path": "/cl0HEZT8UfzLqaMrYTvGNHOfPYj.jpg",
+    "backdrop_path": "/amr72SENYz7AM4Hq5WBXxFBJEY6.jpg",
+    "release_date": "1966-10-18",
+    "director": "Ingmar Bergman",
+    "runtime": 85,
+    "genres": [
+      "Drama"
+    ],
+    "vote_average": 8.118
+  },
+  "Pan’s Labyrinth": {
+    "tmdb_id": 1417,
+    "tmdb_title": "Pan's Labyrinth",
+    "tmdb_original_title": "El laberinto del fauno",
+    "overview": "In post–civil war Spain, 10-year-old Ofelia moves with her pregnant mother to live under the control of her cruel stepfather. Drawn into a mysterious labyrinth, she meets a faun who reveals that she may be a lost princess from an underground kingdom. To return to her true father, she must complete a series of surreal and perilous tasks that blur the line between reality and fantasy.",
+    "poster_path": "/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg",
+    "backdrop_path": "/6G6nqSW9S7EHA9HrYl0Z8uo2H7f.jpg",
+    "release_date": "2006-10-11",
+    "director": "Guillermo del Toro",
+    "runtime": 118,
+    "genres": [
+      "Fantasy",
+      "Drama",
+      "War"
+    ],
+    "vote_average": 7.769
+  },
   "Cult/ Black Christmas": null,
   "Family Film/ Paddington (PG)": null,
   "Family Film/ The Muppet Christmas Carol (U)": null,
   "Dog-friendly Screening/ It's a Wonderful Life (U)": null,
-  "Family Film/ Arthur Christmas (PG)": null
+  "Family Film/ Arthur Christmas (PG)": null,
+  "The Muppet Christmas Carol (U)": {
+    "tmdb_id": 10437,
+    "tmdb_title": "The Muppet Christmas Carol",
+    "tmdb_original_title": "The Muppet Christmas Carol",
+    "overview": "The Muppets' rendition of Charles Dickens' classic tale puts a unique twist on that fateful Christmas Eve, when Scrooge is visited by the Ghosts of Christmas Past, Present and Future. Together with kind, humble Bob Cratchit (Kermit the Frog) and his family, the Spirits open Scrooge's eyes --- and his heart --- to the true meaning of Christmas.",
+    "poster_path": "/ssrV29QSVVJuemBHho0Qx7pFYak.jpg",
+    "backdrop_path": "/vB72692xGSputU8Dv4pvZNrdUf5.jpg",
+    "release_date": "1992-12-11",
+    "director": "Brian Henson",
+    "runtime": 86,
+    "genres": [
+      "Music",
+      "Comedy",
+      "Family",
+      "Fantasy",
+      "Drama"
+    ],
+    "vote_average": 7.5
+  }
 }
