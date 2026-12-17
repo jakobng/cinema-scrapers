@@ -1,56 +1,7 @@
 {
-  "scraped_at": "2026-12-16T10:11:34+00:00",
-  "run_id": "49767184896",
-  "current_showings": 2854,
+  "scraped_at": "2026-12-17T00:06:33+00:00",
+  "run_id": "49934935614",
+  "current_showings": 3276,
   "current_cinemas": 53,
-  "source_issues": [
-    {
-      "cinema": "Shin-Bungeiza",
-      "status": "WARNING",
-      "count": 0,
-      "error": null
-    },
-    {
-      "cinema": "Shimotakaido Cinema",
-      "status": "WARNING",
-      "count": 0,
-      "error": null
-    },
-    {
-      "cinema": "Image Forum",
-      "status": "FAILURE",
-      "count": 0,
-      "error": "HTTPSConnectionPool(host='www.imageforum.co.jp', port=443): Max retries exceeded with url: /theatre/schedule/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.imageforum.co.jp', port=443) at 0x7882d67da550>, 'Connection to www.imageforum.co.jp timed out. (connect timeout=30)'))"
-    },
-    {
-      "cinema": "Shinjuku Musashino-kan",
-      "status": "WARNING",
-      "count": 0,
-      "error": null
-    },
-    {
-      "cinema": "Yebisu Garden Cinema",
-      "status": "WARNING",
-      "count": 0,
-      "error": null
-    },
-    {
-      "cinema": "Eurospace",
-      "status": "FAILURE",
-      "count": 0,
-      "error": "Failed to GET schedule page: HTTPConnectionPool(host='www.eurospace.co.jp', port=80): Max retries exceeded with url: /schedule/ (Caused by ConnectTimeoutError(<HTTPConnection(host='www.eurospace.co.jp', port=80) at 0x7882d5c5a850>, 'Connection to www.eurospace.co.jp timed out. (connect timeout=30)'))"
-    },
-    {
-      "cinema": "Jack and Betty Yokohama",
-      "status": "WARNING",
-      "count": 0,
-      "error": null
-    },
-    {
-      "cinema": "Cinema Neko Ome",
-      "status": "WARNING",
-      "count": 0,
-      "error": null
-    }
-  ]
+  "source_issues": []
 }
