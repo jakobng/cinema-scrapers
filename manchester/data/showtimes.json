@@ -491,39 +491,6 @@
   },
   {
     "cinema_name": "Everyman Manchester",
-    "movie_title": "The Muppet Christmas Carol",
-    "movie_title_en": "The Muppet Christmas Carol",
-    "date_text": "2026-12-19",
-    "showtime": "10:15",
-    "detail_page_url": "https://www.everymancinema.com/film-listing/8997",
-    "booking_url": "",
-    "director": "Brian Henson",
-    "year": "2022",
-    "country": "",
-    "runtime_min": "85",
-    "synopsis": "Yes, The Muppet Christmas Carol will be back in cinemas this festive season. A gem from the Disney catalogue with some great performances from your favourite Muppets.\n\nThe Muppets perform the classic Dickens holiday tale, with Kermit the Frog playing Bob Cratchit, the put-upon clerk of stingy Ebenezer Scrooge (Michael Caine). Other Muppets -- Miss Piggy, Gonzo, Fozzie Bear and Sam the Eagle -- weave in and out of the story, while Scrooge receives visits from spirits of three Christmases -- past, present and future. They show him the error of his self-serving ways, but the miserable old man seems to be past any hope of redemption and happiness.",
-    "format_tags": [
-      "Auditorium.Comfort.ReservedSeating",
-      "Format.Projection.Digital"
-    ],
-    "tmdb_id": 10437,
-    "tmdb_title": "The Muppet Christmas Carol",
-    "tmdb_original_title": "The Muppet Christmas Carol",
-    "tmdb_backdrop_path": "/vB72692xGSputU8Dv4pvZNrdUf5.jpg",
-    "tmdb_poster_path": "/ssrV29QSVVJuemBHho0Qx7pFYak.jpg",
-    "tmdb_overview": "'Tis the season for love, laughter, and one of the most cherished stories of all time! Join Kermit the Frog, Miss Piggy, and all the hilarious Muppets in this merry, magical version of Charles Dickens' classic tale of Ebenezer Scrooge, miser extraordinaire. One fateful Christmas Eve, Scrooge is visited by the Ghosts of Christmas Past, Present and Future. Together with kind, humble Bob Cratchit (Kermit the Frog) and his family, these Spirits open Scrooge's eyes --- and his heart --- to the true meaning of Christmas.",
-    "runtime": 86,
-    "genres": [
-      "Music",
-      "Comedy",
-      "Family",
-      "Fantasy",
-      "Drama"
-    ],
-    "vote_average": 7.467
-  },
-  {
-    "cinema_name": "Everyman Manchester",
     "movie_title": "Dune: Part Three",
     "movie_title_en": "Dune: Part Three",
     "date_text": "2026-12-19",
@@ -599,7 +566,8 @@
     "synopsis": "Emperor Paul Atreides faces the fallout from his ascent to power as political plots and a galaxy-wide holy war endanger the future only he can see.",
     "format_tags": [
       "Auditorium.Comfort.ReservedSeating",
-      "Format.Projection.Digital"
+      "Format.Projection.Digital",
+      "Internal.Data.AlmostSoldOut"
     ],
     "tmdb_id": 1170608,
     "tmdb_title": "Dune: Part Three",
@@ -4073,45 +4041,6 @@
       "Fantasy"
     ],
     "vote_average": 8.0
-  },
-  {
-    "cinema_name": "HOME Manchester",
-    "movie_title": "Family Film/ Paddington (PG)",
-    "movie_title_en": "Family Film/ Paddington (PG)",
-    "date_text": "2026-12-19",
-    "showtime": "12:30",
-    "detail_page_url": "https://homemcr.org/whats-on/family-film-paddington-pg-5ts6",
-    "director": "",
-    "year": "",
-    "country": "",
-    "runtime_min": "95",
-    "synopsis": "Please look after this bear. A family favourite returns for the festive season."
-  },
-  {
-    "cinema_name": "HOME Manchester",
-    "movie_title": "Minotaur",
-    "movie_title_en": "Minotaur",
-    "date_text": "2026-12-19",
-    "showtime": "13:00",
-    "detail_page_url": "https://homemcr.org/whats-on/minotaur-15-f1r1",
-    "director": "Andrei Zvyagintsev",
-    "year": "2026",
-    "country": "",
-    "runtime_min": "142",
-    "synopsis": "A magnificent political allegory from Andrey Zvyagintsev that dissects the mechanics of ego, violence and corruption.",
-    "tmdb_id": 848700,
-    "tmdb_title": "Minotaur",
-    "tmdb_original_title": "Minotaure",
-    "tmdb_backdrop_path": "/m992n3hkPkncKK2n2UDi5FJabRv.jpg",
-    "tmdb_poster_path": "/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
-    "tmdb_overview": "When Gleb, a successful company director, finds himself under siege from mounting corporate pressures, an increasingly unstable world, and the discovery of his wife's affair, the collapse of his carefully ordered life accelerates toward violence.",
-    "runtime": 142,
-    "genres": [
-      "Drama",
-      "Crime",
-      "Thriller"
-    ],
-    "vote_average": 7.397
   },
   {
     "cinema_name": "HOME Manchester",
