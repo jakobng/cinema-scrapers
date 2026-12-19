@@ -27,6 +27,11 @@ EIGALAND_CINEMA_IDS = {
     "tachikawa": "644",
     "minatomirai": "636",
 }
+EIGA_THEATER_URLS = {
+    "shinjuku": "https://eiga.com/theater/13/130201/3322/",
+    "tachikawa": "https://eiga.com/theater/13/130802/3290/",
+    "minatomirai": "https://eiga.com/theater/14/140102/3289/",
+}
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -191,12 +196,112 @@ def scrape_location_eigaland(location_slug: str, cinema_name_jp: str, max_days: 
     return all_rows
 
 
+def _normalize_hhmm(value: str) -> str:
+    m = re.match(r"^\s*(\d{1,2})\s*:\s*(\d{2})\s*$", value)
+    if not m:
+        return value.strip()
+    return f"{int(m.group(1)):02d}:{m.group(2)}"
+
+
+def _extract_eiga_cell_times(cell) -> List[str]:
+    times: List[str] = []
+    for span in cell.find_all("span"):
+        txt = clean_text(span.get_text())
+        if re.match(r"^\d{1,2}:\d{2}$", txt):
+            t = _normalize_hhmm(txt)
+            if t not in times:
+                times.append(t)
+    full_text = cell.get_text(" ", strip=True)
+    range_pat = re.compile(r"(\d{1,2}:\d{2})\s*[~\u301c\uff5e\-–—]\s*(\d{1,2}:\d{2})")
+    range_ends = {_normalize_hhmm(end) for _, end in range_pat.findall(full_text)}
+    for raw_t in re.findall(r"\b\d{1,2}:\d{2}\b", full_text):
+        t = _normalize_hhmm(raw_t)
+        if t in range_ends:
+            continue
+        if t not in times:
+            times.append(t)
+    return times
+
+
+def _parse_eiga_weekly_rows(
+    soup: BeautifulSoup,
+    cinema_name_jp: str,
+    cinema_site_url: str,
+    max_days: int = 7,
+) -> List[Dict]:
+    today = datetime.date.today()
+    raw_rows: List[Dict] = []
+    seen = set()
+    for section in soup.select('section[id^="m"]'):
+        title_tag = section.select_one("h2.title-xlarge a") or section.find(["h2", "h3"])
+        if not title_tag:
+            continue
+        movie_title = clean_text(title_tag.get_text())
+        if not movie_title:
+            continue
+        for cell in section.select("table.weekly-schedule td[data-date]"):
+            date_key = (cell.get("data-date") or "").strip()
+            if not re.match(r"^\d{8}$", date_key):
+                continue
+            try:
+                day = datetime.date(int(date_key[:4]), int(date_key[4:6]), int(date_key[6:8]))
+            except ValueError:
+                continue
+            if day < today:
+                continue
+            date_iso = day.isoformat()
+            for showtime in _extract_eiga_cell_times(cell):
+                key = (date_iso, showtime, movie_title)
+                if key in seen:
+                    continue
+                seen.add(key)
+                raw_rows.append({
+                    "cinema_name": cinema_name_jp,
+                    "cinema_site_url": cinema_site_url,
+                    "movie_title": movie_title,
+                    "movie_title_en": None,
+                    "date_text": date_iso,
+                    "showtime": showtime,
+                    "screen_name": "",
+                    "director": None,
+                    "year": None,
+                    "country": None,
+                    "runtime_min": None,
+                    "detail_page_url": cinema_site_url,
+                    "purchase_url": None,
+                })
+    allowed_dates = set(sorted({r["date_text"] for r in raw_rows})[:max_days])
+    rows = [r for r in raw_rows if r["date_text"] in allowed_dates]
+    rows.sort(key=lambda r: (r["date_text"], r["showtime"], r["movie_title"]))
+    return rows
+
+
+def scrape_location_eiga(location_slug: str, cinema_name_jp: str, max_days: int = 7) -> List[Dict]:
+    """Fallback to Eiga.com when both kinocinema.jp and Eigaland block CI IPs."""
+    eiga_url = EIGA_THEATER_URLS.get(location_slug)
+    if not eiga_url:
+        return []
+    cinema_site_url = f"{BASE_URL}/{location_slug}/"
+    print(f"INFO [Kino Cinema]: Falling back to Eiga.com for {cinema_name_jp} ({eiga_url})")
+    soup = fetch_soup(eiga_url)
+    if not soup:
+        return []
+    return _parse_eiga_weekly_rows(soup, cinema_name_jp, cinema_site_url, max_days=max_days)
+
+
+def _scrape_location_fallbacks(location_slug: str, cinema_name_jp: str, max_days: int = 7) -> List[Dict]:
+    rows = scrape_location_eigaland(location_slug, cinema_name_jp, max_days=max_days)
+    if rows:
+        return rows
+    return scrape_location_eiga(location_slug, cinema_name_jp, max_days=max_days)
+
+
 def scrape_location(location_slug: str, cinema_name_jp: str, max_days: int = 7) -> List[Dict]:
     url = f"{BASE_URL}/{location_slug}/"
     print(f"INFO [Kino Cinema]: Scraping {cinema_name_jp} ({url})")
     soup = fetch_soup(url)
     if not soup:
-        return scrape_location_eigaland(location_slug, cinema_name_jp, max_days=max_days)
+        return _scrape_location_fallbacks(location_slug, cinema_name_jp, max_days=max_days)
 
     # Get today's date
     today = datetime.date.today()
@@ -227,7 +332,7 @@ def scrape_location(location_slug: str, cinema_name_jp: str, max_days: int = 7) 
     
     if not target_item:
         print(f"WARN [Kino Cinema]: No schedule found on page for {location_slug}.")
-        return scrape_location_eigaland(location_slug, cinema_name_jp, max_days=max_days)
+        return _scrape_location_fallbacks(location_slug, cinema_name_jp, max_days=max_days)
 
     # Parse movies
     results = []
@@ -297,7 +402,7 @@ def scrape_location(location_slug: str, cinema_name_jp: str, max_days: int = 7) 
                 })
 
     if not results:
-        return scrape_location_eigaland(location_slug, cinema_name_jp, max_days=max_days)
+        return _scrape_location_fallbacks(location_slug, cinema_name_jp, max_days=max_days)
     return results
 
 def scrape_kino_cinema() -> List[Dict]:
