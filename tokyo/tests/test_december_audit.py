@@ -665,3 +665,104 @@ def test_laputa_asagaya_inherits_section_header_program_url_for_unlinked_cells(m
     assert shinobi[0]["cinema_site_url"] == laputa.BASE_URL
 
 
+EIGA_WEEKLY_HTML = """
+<html><body>
+  <section id="m1001">
+    <h2 class="title-xlarge"><a href="/movie/1001/">アメリ テ\u3099シ\u3099タルリマスター版</a></h2>
+    <table class="weekly-schedule">
+      <tr>
+        <td data-date="20261218"><span>09:00</span></td>
+        <td data-date="20261219"><span>10:10</span> 10:10〜12:00 <span>18:20</span></td>
+        <td data-date="20261220"><span>14:05</span></td>
+      </tr>
+    </table>
+  </section>
+</body></html>
+"""
+
+
+def test_kino_cinema_falls_back_to_eiga_when_direct_and_eigaland_are_blocked(monkeypatch):
+    import datetime as dt
+    from bs4 import BeautifulSoup
+
+    def fake_fetch(url):
+        if "kinocinema.jp" in url or "eigaland.com" in url:
+            return None
+        if "eiga.com/theater/" in url:
+            return BeautifulSoup(EIGA_WEEKLY_HTML, "html.parser")
+        return None
+
+    class FakeDate(dt.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 19)
+
+    monkeypatch.setattr(kino, "fetch_soup", fake_fetch)
+    monkeypatch.setattr(kino.datetime, "date", FakeDate)
+    rows = kino.scrape_location("shinjuku", "kino cinéma新宿")
+    assert [(r["date_text"], r["showtime"], r["movie_title"]) for r in rows] == [
+        ("2026-12-19", "10:10", "アメリ デジタルリマスター版"),
+        ("2026-12-19", "18:20", "アメリ デジタルリマスター版"),
+        ("2026-12-20", "14:05", "アメリ デジタルリマスター版"),
+    ]
+    assert rows[0]["cinema_name"] == "kino cinéma新宿"
+    assert rows[0]["cinema_site_url"] == "https://kinocinema.jp/shinjuku/"
+    assert rows[0]["detail_page_url"] == "https://kinocinema.jp/shinjuku/"
+    assert not audit_showtimes.is_blocked_detail_url(rows[0])
+
+
+def test_meguro_cinema_retries_transient_timeout_and_falls_back_to_eiga(monkeypatch):
+    import datetime as dt
+    import requests
+    from bs4 import BeautifulSoup
+    from cinema_modules import meguro_cinema_module as meguro
+
+    # 1. _fetch_soup retries transient ConnectTimeout before succeeding.
+    attempts = {"count": 0}
+
+    class FakeResp:
+        encoding = None
+        text = "<html><body><p>ok</p></body></html>"
+
+        def raise_for_status(self):
+            pass
+
+    def flaky_get(*args, **kwargs):
+        attempts["count"] += 1
+        if attempts["count"] < 2:
+            raise requests.ConnectTimeout("timed out")
+        return FakeResp()
+
+    monkeypatch.setattr(meguro.requests, "get", flaky_get)
+    monkeypatch.setattr(meguro.time, "sleep", lambda _s: None)
+    soup = meguro._fetch_soup(meguro.SCHEDULE_URL)
+    assert soup is not None
+    assert attempts["count"] == 2
+
+    # 2. When okura-movie.co.jp remains unreachable, fall back to eiga.com while
+    # preserving Meguro Cinema's official URLs and filtering past dates.
+    monkeypatch.setattr(meguro, "_fetch_soup", lambda _u: None)
+    monkeypatch.setattr(
+        meguro,
+        "_fetch_eiga_soup",
+        lambda _u: BeautifulSoup(EIGA_WEEKLY_HTML, "html.parser"),
+    )
+    monkeypatch.setattr(meguro, "_today_jst", lambda: dt.date(2026, 12, 19))
+    rows = meguro.scrape_meguro_cinema()
+    assert [(r["date_text"], r["showtime"], r["movie_title"]) for r in rows] == [
+        ("2026-12-19", "10:10", "アメリ デジタルリマスター版"),
+        ("2026-12-19", "18:20", "アメリ デジタルリマスター版"),
+        ("2026-12-20", "14:05", "アメリ デジタルリマスター版"),
+    ]
+    assert rows[0]["cinema_name"] == "目黒シネマ"
+    assert rows[0]["detail_page_url"] == meguro.SCHEDULE_URL
+    assert rows[0]["cinema_site_url"] == meguro.BASE_URL
+    assert not audit_showtimes.is_blocked_detail_url(rows[0])
+    assert not audit_showtimes.expected_host_mismatch(rows[0])
+
+    # 3. Year rollover in December parses January dates into next year.
+    monkeypatch.setattr(meguro, "CURRENT_YEAR", 2026)
+    assert meguro._parse_dates_from_text("1月4日(月)") == [dt.date(2027, 1, 4)]
+
+
+

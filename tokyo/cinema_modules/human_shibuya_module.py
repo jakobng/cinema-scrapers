@@ -140,6 +140,32 @@ _detail_cache: Dict[str, Dict] = {}
 
 
 _BOOKING_ANNOTATION = re.compile(r"[\[［][^\]］]*[\]］]\s*$")
+_BRACKETED_EVENT_SUFFIX = re.compile(r"【[^】]*】\s*$")
+
+
+def _base_title_corroborates(stripped: str, base_title: str) -> bool:
+    """Return True if a TTCG base '00' detail-page title matches a feed variant title.
+
+    TTCG's booking feed truncates event titles and converts katakana to half-width,
+    e.g. 'ｴｳﾞｪﾚｯﾄ/ﾛｽﾄ[1223ｲﾍﾞﾝﾄ]' for 'エヴェレットの恋文／ロスト・コード' or
+    'Y2K【VHSﾌﾟﾚﾐｱ先行上映会】' for 'Y2K'.
+    """
+    norm_base = unicodedata.normalize("NFKC", base_title or "").casefold().strip()
+    norm_stripped = unicodedata.normalize("NFKC", stripped or "").casefold().strip()
+    if not norm_base or not norm_stripped:
+        return False
+
+    candidate = _BRACKETED_EVENT_SUFFIX.sub("", norm_stripped).strip() or norm_stripped
+    if candidate in norm_base:
+        return True
+
+    cand_parts = [part.strip() for part in candidate.split("/") if part.strip()]
+    base_parts = [part.strip() for part in norm_base.split("/") if part.strip()]
+    if len(cand_parts) >= 2 and len(cand_parts) == len(base_parts):
+        if all(len(cp) >= 2 and cp in bp for cp, bp in zip(cand_parts, base_parts)):
+            return True
+
+    return False
 
 
 def _strip_booking_annotation(title: str | None) -> tuple[str | None, bool]:
@@ -295,7 +321,7 @@ def scrape_human_shibuya(max_days: int = 7) -> List[Dict]:
                         continue
 
                     p_url = parsed_purchase_url if purchasable_flag else None
-                    meta = _scrape_detail_page(mid)
+                    meta = dict(_scrape_detail_page(mid))
 
                     if not meta.get("movie_title"):
                         mv = movies_map.get(mid) if isinstance(movies_map, dict) else None
@@ -316,9 +342,7 @@ def scrape_human_shibuya(max_days: int = 7) -> List[Dict]:
                             if stripped and len(mid) >= 5 and mid.isdigit() and not mid.endswith("00"):
                                 base_meta = _scrape_detail_page(mid[:-2] + "00")
                                 base_title = base_meta.get("movie_title") or ""
-                                norm_stripped = unicodedata.normalize("NFKC", stripped).casefold()
-                                norm_base = unicodedata.normalize("NFKC", base_title).casefold()
-                                if norm_stripped and norm_stripped in norm_base:
+                                if _base_title_corroborates(stripped, base_title):
                                     meta = dict(base_meta)
                                     adopted_base = True
                             if not adopted_base:

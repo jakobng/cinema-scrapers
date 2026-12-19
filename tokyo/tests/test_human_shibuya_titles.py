@@ -125,6 +125,52 @@ class RepairTruncatedTitlesTest(unittest.TestCase):
         self.assertEqual(by_time["12:00"]["movie_title"], "無関係なイベント")
         self.assertIsNone(by_time["12:00"]["detail_page_url"])
 
+    def test_variant_movie_id_adopts_base_00_for_abbreviated_double_feature_and_bracketed_event(self):
+        from unittest.mock import patch
+        from cinema_modules import human_shibuya_module as hs
+
+        base_meta = {
+            "1383200": {
+                "movie_title": "エヴェレットの恋文／ロスト・コード",
+                "director": "テスト監督",
+                "detail_page_url": "https://ttcg.jp/human_shibuya/movie/1383200.html",
+            },
+            "1351400": {
+                "movie_title": "Y2K",
+                "director": "カイル・ムーニー",
+                "detail_page_url": "https://ttcg.jp/human_shibuya/movie/1351400.html",
+            },
+            "8888800": {
+                "movie_title": "全く別の前編／全く別の後編",
+                "detail_page_url": "https://ttcg.jp/human_shibuya/movie/8888800.html",
+            },
+        }
+        schedule_payload = {
+            "dates": [{"date_year": "2026", "date_month": "12", "date_day": "23", "movie": ["1383207", "1351407", "8888807"]}],
+            "movies": {
+                "1383207": [{"name": "ｴｳﾞｪﾚｯﾄ/ﾛｽﾄ[1223ｲﾍﾞﾝﾄ]"}],
+                "1351407": [{"name": "Y2K【VHSﾌﾟﾚﾐｱ先行上映会】"}],
+                "8888807": [{"name": "ｱﾙﾌｧ/ﾍﾞｰﾀ[1223ｲﾍﾞﾝﾄ]"}],
+            },
+            "screens": {
+                "1383207-2026-12-23": [{"name": "シアター1", "time": [{"start_time_hour": 19, "start_time_minute": 0}]}],
+                "1351407-2026-12-23": [{"name": "シアター1", "time": [{"start_time_hour": 12, "start_time_minute": 0}]}],
+                "8888807-2026-12-23": [{"name": "シアター2", "time": [{"start_time_hour": 15, "start_time_minute": 0}]}],
+            },
+        }
+        with patch.object(hs, "_fetch_json", side_effect=[schedule_payload, {}]), \
+             patch.object(hs, "_scrape_detail_page", side_effect=lambda mid: dict(base_meta.get(mid, {}))):
+            rows = hs.scrape_human_shibuya(max_days=1)
+
+        by_time = {r["showtime"]: r for r in rows}
+        self.assertEqual(by_time["19:00"]["movie_title"], "エヴェレットの恋文／ロスト・コード")
+        self.assertEqual(by_time["19:00"]["detail_page_url"], "https://ttcg.jp/human_shibuya/movie/1383200.html")
+        self.assertEqual(by_time["12:00"]["movie_title"], "Y2K")
+        self.assertEqual(by_time["12:00"]["detail_page_url"], "https://ttcg.jp/human_shibuya/movie/1351400.html")
+        # Unrelated double feature must never be adopted.
+        self.assertEqual(by_time["15:00"]["movie_title"], "ｱﾙﾌｧ/ﾍﾞｰﾀ")
+        self.assertIsNone(by_time["15:00"]["detail_page_url"])
+
 
 if __name__ == "__main__":
     unittest.main()

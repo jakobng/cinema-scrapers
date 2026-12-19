@@ -7,6 +7,8 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from itertools import accumulate
 from typing import Dict, List, Optional
@@ -19,29 +21,159 @@ from bs4 import BeautifulSoup
 CINEMA_NAME = "目黒シネマ"
 BASE_URL = "http://www.okura-movie.co.jp/meguro_cinema/"
 SCHEDULE_URL = urljoin(BASE_URL, "now_showing.html")
+EIGA_THEATER_URL = "https://eiga.com/theater/13/130609/3069/"
+JST = timezone(timedelta(hours=9))
 CURRENT_YEAR = date.today().year
+FETCH_ATTEMPTS = 3
+FETCH_RETRY_DELAY = 2.0
 
 # --- Helper Functions ---
 
-def _fetch_soup(url: str) -> Optional[BeautifulSoup]:
-    """Fetches a URL and returns a BeautifulSoup object, handling Shift_JIS encoding."""
+def _today_jst() -> date:
+    return datetime.now(JST).date()
+
+
+def _fetch_soup(
+    url: str,
+    attempts: int = FETCH_ATTEMPTS,
+    retry_delay: float = FETCH_RETRY_DELAY,
+) -> Optional[BeautifulSoup]:
+    """Fetches a URL and returns a BeautifulSoup object, handling Shift_JIS encoding with retries."""
+    headers = {'User-Agent': 'Mozilla/5.0'}
+    total_attempts = max(1, attempts)
+    for attempt in range(total_attempts):
+        try:
+            response = requests.get(url, headers=headers, timeout=20)
+            response.raise_for_status()
+            response.encoding = 'shift_jis'
+            return BeautifulSoup(response.text, 'html.parser')
+        except requests.RequestException as e:
+            print(
+                f"ERROR: [{CINEMA_NAME}] Could not fetch {url} "
+                f"(attempt {attempt + 1}/{total_attempts}): {e}",
+                file=sys.stderr,
+            )
+            if attempt + 1 < total_attempts and retry_delay > 0:
+                time.sleep(retry_delay * (attempt + 1))
+    return None
+
+
+def _fetch_eiga_soup(url: str) -> Optional[BeautifulSoup]:
+    """Fetches the UTF-8 Eiga.com theater page used when okura-movie.co.jp is unreachable."""
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/126.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+    }
     try:
-        headers = {'User-Agent': 'Mozilla/5.0'}
         response = requests.get(url, headers=headers, timeout=20)
         response.raise_for_status()
-        response.encoding = 'shift_jis'
-        return BeautifulSoup(response.text, 'html.parser')
+        return BeautifulSoup(response.content, "html.parser")
     except requests.RequestException as e:
-        print(f"ERROR: [{CINEMA_NAME}] Could not fetch {url}: {e}", file=sys.stderr)
+        print(f"ERROR: [{CINEMA_NAME}] Could not fetch fallback {url}: {e}", file=sys.stderr)
         return None
 
+
+def _normalize_hhmm(value: str) -> str:
+    m = re.match(r"^\s*(\d{1,2})\s*:\s*(\d{2})\s*$", value)
+    if not m:
+        return value.strip()
+    return f"{int(m.group(1)):02d}:{m.group(2)}"
+
+
+def _scrape_from_eiga_com(max_days: int = 7) -> List[Dict]:
+    """Fallback to Eiga.com when okura-movie.co.jp times out from CI."""
+    print(f"INFO: [{CINEMA_NAME}] Falling back to Eiga.com: {EIGA_THEATER_URL}")
+    soup = _fetch_eiga_soup(EIGA_THEATER_URL)
+    if not soup:
+        return []
+
+    today = _today_jst()
+    raw_rows: List[Dict] = []
+    seen = set()
+    range_pat = re.compile(r"(\d{1,2}:\d{2})\s*[~\u301c\uff5e\-–—]\s*(\d{1,2}:\d{2})")
+
+    for section in soup.select('section[id^="m"]'):
+        title_tag = section.select_one("h2.title-xlarge a") or section.find(["h2", "h3"])
+        if not title_tag:
+            continue
+        movie_title = re.sub(r"\s+", " ", unicodedata.normalize("NFC", title_tag.get_text())).strip()
+        if not movie_title:
+            continue
+        for cell in section.select("table.weekly-schedule td[data-date]"):
+            date_key = (cell.get("data-date") or "").strip()
+            if not re.match(r"^\d{8}$", date_key):
+                continue
+            try:
+                day = date(int(date_key[:4]), int(date_key[4:6]), int(date_key[6:8]))
+            except ValueError:
+                continue
+            if day < today:
+                continue
+            date_iso = day.isoformat()
+
+            cell_times: List[str] = []
+            for span in cell.find_all("span"):
+                txt = span.get_text(strip=True)
+                if re.match(r"^\d{1,2}:\d{2}$", txt):
+                    t = _normalize_hhmm(txt)
+                    if t not in cell_times:
+                        cell_times.append(t)
+            full_text = cell.get_text(" ", strip=True)
+            range_ends = {_normalize_hhmm(end) for _, end in range_pat.findall(full_text)}
+            for raw_t in re.findall(r"\b\d{1,2}:\d{2}\b", full_text):
+                t = _normalize_hhmm(raw_t)
+                if t in range_ends:
+                    continue
+                if t not in cell_times:
+                    cell_times.append(t)
+
+            for showtime in cell_times:
+                key = (date_iso, movie_title, showtime)
+                if key in seen:
+                    continue
+                seen.add(key)
+                raw_rows.append({
+                    "cinema_name":     CINEMA_NAME,
+                    "cinema_site_url": BASE_URL,
+                    "movie_title":     movie_title,
+                    "movie_title_en":  "",
+                    "date_text":       date_iso,
+                    "showtime":        showtime,
+                    "director":        "",
+                    "year":            "",
+                    "country":         "",
+                    "runtime_min":     "",
+                    "synopsis":        "",
+                    "detail_page_url": SCHEDULE_URL,
+                })
+
+    allowed_dates = set(sorted({r["date_text"] for r in raw_rows})[:max_days])
+    rows = [r for r in raw_rows if r["date_text"] in allowed_dates]
+    rows.sort(key=lambda x: (x.get("date_text", ""), x.get("showtime", ""), x.get("movie_title", "")))
+    print(f"INFO: [{CINEMA_NAME}] Collected {len(rows)} unique future showings from Eiga.com fallback.")
+    return rows
+
+
 def _parse_dates_from_text(text: str) -> List[date]:
-    """Parses multiple date formats from a given string."""
+    """Parses multiple date formats from a given string, handling Dec->Jan year rollover."""
     dates = []
+    today = _today_jst()
     matches = re.findall(r'(\d{1,2})(?:月|/)(\d{1,2})(?:日)?', text)
     for month_str, day_str in matches:
+        month, day_num = int(month_str), int(day_str)
+        year = CURRENT_YEAR
+        if CURRENT_YEAR == today.year:
+            if today.month >= 11 and month <= 2:
+                year = CURRENT_YEAR + 1
+            elif today.month <= 2 and month >= 11:
+                year = CURRENT_YEAR - 1
         try:
-            d = date(CURRENT_YEAR, int(month_str), int(day_str))
+            d = date(year, month, day_num)
             if d not in dates:
                 dates.append(d)
         except ValueError:
@@ -64,7 +196,7 @@ def scrape_meguro_cinema() -> List[Dict]:
     print(f"INFO: [{CINEMA_NAME}] Fetching schedule page: {SCHEDULE_URL}")
     soup = _fetch_soup(SCHEDULE_URL)
     if not soup:
-        return []
+        return _scrape_from_eiga_com()
 
     all_showings = []
 
@@ -98,7 +230,7 @@ def scrape_meguro_cinema() -> List[Dict]:
 
             try:
                 title_pattern = re.escape(title_text)
-                details_match = re.search(f"{title_pattern}.*?\((\d{{4}}).*?/(.*?)/(\d+)分", program_text, flags=re.DOTALL)
+                details_match = re.search(rf"{title_pattern}.*?\((\d{{4}}).*?/(.*?)/(\d+)分", program_text, flags=re.DOTALL)
                 if details_match:
                     details["year"] = details_match.group(1)
                     details["country"] = re.sub(r'年?/', '', details_match.group(2).replace('合作','').strip(), 1)
@@ -164,6 +296,7 @@ def scrape_meguro_cinema() -> List[Dict]:
                     for d in show_dates:
                         all_showings.append({
                             "cinema_name":     CINEMA_NAME,
+                            "cinema_site_url": BASE_URL,
                             "movie_title":     found_title,
                             "movie_title_en":  "",
                             "date_text":       (d + timedelta(days=day_offset)).isoformat(),
@@ -177,7 +310,7 @@ def scrape_meguro_cinema() -> List[Dict]:
                         })
 
     # --- FIX: Filter out past dates ---
-    today = datetime.now(timezone(timedelta(hours=9))).date()
+    today = _today_jst()
     future_showings = [s for s in all_showings if date.fromisoformat(s['date_text']) >= today]
 
     unique_showings = list({(s["date_text"], s["movie_title"], s["showtime"]): s for s in future_showings}.values())
