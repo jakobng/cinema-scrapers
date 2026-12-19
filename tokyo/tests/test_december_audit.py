@@ -765,4 +765,233 @@ def test_meguro_cinema_retries_transient_timeout_and_falls_back_to_eiga(monkeypa
     assert meguro._parse_dates_from_text("1月4日(月)") == [dt.date(2027, 1, 4)]
 
 
+def test_image_forum_extracts_quoted_and_lettered_retrospective_film_titles(monkeypatch):
+    from bs4 import BeautifulSoup
+    from cinema_modules import image_forum_module as imf
+
+    sched_html = """
+    <html><body>
+      <div class="schedule-day-box">
+        <h2 class="schedule-day-title2">12/20のスケジュール</h2>
+        <table class="schedule-table">
+          <tr>
+            <td class="schebox">
+              <a href="https://www.imageforum.co.jp/theatre/movies/10086/">
+                <div>10:50</div>
+                <p>〈特集上映〉タル・ベーラ 凝視せよ、抵抗せよ</p>
+                <span>〜18:40</span>
+                <span>『サタンタンゴ』／※予告３分／途中休憩２回</span>
+              </a>
+            </td>
+            <td class="schebox">
+              <a href="https://www.imageforum.co.jp/theatre/movies/10086/">
+                <div>13:20</div>
+                <p>〈特集上映〉タル・ベーラ 凝視せよ、抵抗せよ</p>
+                <span>〜15:25</span>
+                <span>『ダムネーション／天罰』／※予告３分</span>
+              </a>
+            </td>
+            <td class="schebox">
+              <a href="https://www.imageforum.co.jp/theatre/movies/8036/">
+                <div>21:00</div>
+                <p>〈特集上映〉CINEMA BAND WAGON vol.2　大河原恵 監督作品特集</p>
+                <span>〜22:55</span>
+                <span>A：夏の終わりの訪問者／※予告２分</span>
+              </a>
+            </td>
+            <td class="schebox">
+              <a href="https://www.imageforum.co.jp/theatre/movies/8036/">
+                <div>21:30</div>
+                <p>〈特集上映〉CINEMA BAND WAGON vol.2　大河原恵 監督作品特集</p>
+                <span>〜22:55</span>
+                <span>E：３監督短編集②＋幽明の虫／※予告２分</span>
+              </a>
+            </td>
+            <td class="schebox">
+              <a href="https://www.imageforum.co.jp/theatre/movies/8036/">
+                <div>22:00</div>
+                <p>〈特集上映〉CINEMA BAND WAGON vol.2　大河原恵 監督作品特集</p>
+                <span>〜23:15</span>
+                <span>特２：川添彩特集プラス／※予告２分／上映後トークイベントあり</span>
+              </a>
+            </td>
+            <td class="schebox">
+              <a href="https://www.imageforum.co.jp/theatre/movies/10086/">
+                <div>22:30</div>
+                <p>〈特集上映〉タル・ベーラ 凝視せよ、抵抗せよ</p>
+                <span>〜23:55</span>
+                <span>『朝の火』＋『幽明の虫』／※予告２分</span>
+              </a>
+            </td>
+            <td class="schebox">
+              <a href="https://www.imageforum.co.jp/theatre/movies/9980/">
+                <div>16:45</div>
+                <p>走馬灯</p>
+                <span>〜18:40</span>
+                <span>『別作品』／※ゲスト登壇</span>
+              </a>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </body></html>
+    """
+    monkeypatch.setattr(imf, "fetch", lambda _u: BeautifulSoup(sched_html, "html.parser"))
+    monkeypatch.setattr(
+        imf,
+        "parse_detail",
+        lambda _u: {"director": "監督名", "year": "2025", "country": None, "runtime_min": None, "synopsis": "prog"},
+    )
+    rows = imf.scrape()
+    by_time = {r["showtime"]: r for r in rows}
+    assert by_time["10:50"]["movie_title"] == "サタンタンゴ"
+    assert by_time["10:50"]["program_title"] == "〈特集上映〉タル・ベーラ 凝視せよ、抵抗せよ"
+    assert by_time["10:50"]["director"] is None
+    assert by_time["13:20"]["movie_title"] == "ダムネーション／天罰"
+    assert by_time["21:00"]["movie_title"] == "夏の終わりの訪問者"
+    assert by_time["21:00"]["program_title"].startswith("〈特集上映〉CINEMA BAND WAGON")
+    # Multi-film anthology slots and double bills stay under the program title.
+    assert by_time["21:30"]["movie_title"].startswith("〈特集上映〉CINEMA BAND WAGON")
+    assert by_time["22:00"]["movie_title"].startswith("〈特集上映〉CINEMA BAND WAGON")
+    assert by_time["22:30"]["movie_title"] == "〈特集上映〉タル・ベーラ 凝視せよ、抵抗せよ"
+    # Standalone non-program films must never be overridden by span notes.
+    assert by_time["16:45"]["movie_title"] == "走馬灯"
+
+
+def test_shimotakaido_parses_per_film_boxes_and_skips_daily_rotating_umbrellas(monkeypatch):
+    import datetime as dt
+    from bs4 import BeautifulSoup
+    from cinema_modules import shimotakaido_module as shimo
+
+    html = """
+    <html><body>
+      <table class="sche-table"><tbody>
+        <tr><td class="sche-td-2">12/19(土) - 12/25(金)</td></tr>
+        <tr><td class="sche-td"><a href="#gururi">ぐるりのこと。/<br/>ハッシュ！<br/>11:20・作品日替り</a></td></tr>
+        <tr><td class="sche-td"><a href="#hamaguchi">濱口竜介監督特集<br/>16:00・作品日替り</a></td></tr>
+      </tbody></table>
+
+      <div class="box">
+        <a id="hamaguchi"></a>
+        <div class="text">
+          <span class="title-s">濱口竜介監督特集上映 《突然、偶然、必然》</span>
+          <p class="day">12/12(土)～12/30(水) 時間変則・作品日替り</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <a id="gururi"></a>
+        <div class="text">
+          <span class="eiga-title">ぐるりのこと。【4Kリマスター版】</span>
+          <p class="stuff">2008年/日本/2h20<br/>監督：橋口亮輔</p>
+          <p class="note">法廷画家と妻の10年。</p>
+          <p class="day">12/19(土)、21(月)、23(水・祝)、25(金) 11：20<font size="-1">～(終13：45)</font></p>
+        </div>
+      </div>
+
+      <div class="box">
+        <a id="hash"></a>
+        <div class="text">
+          <span class="eiga-title">ハッシュ！【4Kリマスター版】</span>
+          <p class="stuff">2001年/日本/2h15<br/>監督：橋口亮輔</p>
+          <p class="day">12/20(日)、22(火)、24(木) 11：20<font size="-1">～(終13：40)</font></p>
+        </div>
+      </div>
+
+      <div class="box">
+        <a id="shinmitsusa"></a>
+        <div class="tokusyu-r">
+          <span class="eiga-title">親密さ<br/><font size="-1">英語字幕版での上映</font></span>
+          <span class="stuff">2012年/日本/4h15<br/>監督・脚本：濱口竜介</span>
+          <span class="note">演劇と映画の往復。</span>
+          <span class="day">12/20(日) 18:00<font size="-1">〜(終22:32)</font><br/>12/23(水) 16:00<font size="-1">〜(終20:32)</font></span>
+        </div>
+      </div>
+
+      <div class="box">
+        <a id="tomoko"></a>
+        <div class="tokusyu-r">
+          <span class="eiga-title">友子の場合<br/><font size="-1">🎥35mmフィルム上映</font></span>
+          <span class="stuff">1996年/日本/1h01<br/>監督：本広克行</span>
+          <span class="day">12/26(土) 19：40<font size="-1">～(終20：46)</font><br/></span>
+          <span class="day">12/29(火) 17：50<font size="-1">～(終18：56)</font></span>
+        </div>
+      </div>
+
+      <div class="box">
+        <a id="jeanne"></a>
+        <div class="text">
+          <span class="eiga-title">ジャンヌ・ディエルマン<br/>ブリュッセル1080</span>
+          <p class="day">12/20(日)、22(火)～24(木) 19：00<font size="-1">～(終22：26)</font></p>
+        </div>
+      </div>
+
+      <div class="box">
+        <a id="rollover"></a>
+        <div class="text">
+          <span class="eiga-title">年越しテスト</span>
+          <p class="day">12/30(水)～1/2(土) 9：30<font size="-1">～(終11：00)</font></p>
+        </div>
+      </div>
+    </body></html>
+    """
+
+    monkeypatch.setattr(shimo, "_fetch_soup", lambda _u: BeautifulSoup(html, "html.parser"))
+    monkeypatch.setattr(shimo, "_today_jst", lambda: dt.date(2026, 12, 20))
+    rows = shimo.scrape_shimotakaido(max_days=14)
+
+    titles = {r["movie_title"] for r in rows}
+    assert "濱口竜介監督特集" not in titles
+    assert "ぐるりのこと。/" not in titles
+
+    gururi_dates = sorted(r["date_text"] for r in rows if r["movie_title"] == "ぐるりのこと。【4Kリマスター版】")
+    hash_dates = sorted(r["date_text"] for r in rows if r["movie_title"] == "ハッシュ！【4Kリマスター版】")
+    assert gururi_dates == ["2026-12-21", "2026-12-23", "2026-12-25"]
+    assert hash_dates == ["2026-12-20", "2026-12-22", "2026-12-24"]
+
+    shin = sorted((r["date_text"], r["showtime"]) for r in rows if r["movie_title"] == "親密さ")
+    assert shin == [("2026-12-20", "18:00"), ("2026-12-23", "16:00")]
+    shin_row = next(r for r in rows if r["movie_title"] == "親密さ")
+    assert shin_row["director"] == "濱口竜介"
+    assert shin_row["year"] == "2012"
+    assert shin_row["runtime_min"] == "255"
+    assert shin_row["detail_page_url"] == "https://shimotakaidocinema.com/schedule/schedule.html#shinmitsusa"
+    assert shin_row["cinema_site_url"] == "https://shimotakaidocinema.com/"
+    assert not audit_showtimes.expected_host_mismatch(shin_row)
+
+    tomoko = sorted((r["date_text"], r["showtime"]) for r in rows if r["movie_title"] == "友子の場合")
+    assert tomoko == [("2026-12-26", "19:40"), ("2026-12-29", "17:50")]
+
+    jeanne_dates = sorted(r["date_text"] for r in rows if r["movie_title"] == "ジャンヌ・ディエルマン ブリュッセル1080")
+    assert jeanne_dates == ["2026-12-20", "2026-12-22", "2026-12-23", "2026-12-24"]
+
+    rollover = sorted((r["date_text"], r["showtime"]) for r in rows if r["movie_title"] == "年越しテスト")
+    assert rollover == [
+        ("2026-12-30", "09:30"),
+        ("2026-12-31", "09:30"),
+        ("2027-01-01", "09:30"),
+        ("2027-01-02", "09:30"),
+    ]
+
+    # Table fallback skips 作品日替り and 休館 cells when no per-film boxes exist.
+    fallback_html = """
+    <html><body>
+      <table class="sche-table"><tbody>
+        <tr><td class="sche-td-2">12/20(日) - 12/21(月)</td></tr>
+        <tr><td class="sche-td"><a href="#hindo">ヒンド・ラジャブの声<br/>9:30</a></td></tr>
+        <tr><td class="sche-td"><a href="#hamaguchi">濱口竜介監督特集<br/>16:00・作品日替り</a></td></tr>
+        <tr><td class="sche-td"><a href="#">休館<br/>12:00</a></td></tr>
+      </tbody></table>
+    </body></html>
+    """
+    monkeypatch.setattr(shimo, "_fetch_soup", lambda _u: BeautifulSoup(fallback_html, "html.parser"))
+    fb_rows = shimo.scrape_shimotakaido(max_days=14)
+    assert [(r["date_text"], r["showtime"], r["movie_title"]) for r in sorted(fb_rows, key=lambda x: x["date_text"])] == [
+        ("2026-12-20", "09:30", "ヒンド・ラジャブの声"),
+        ("2026-12-21", "09:30", "ヒンド・ラジャブの声"),
+    ]
+
+
+
+
 
