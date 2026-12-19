@@ -27,6 +27,16 @@ def iso_date(month_day: str) -> str:
 
 _JP_CHAR_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff〈〉【】「」『』＜＞《》]")
 _SINGLE_SCREENING_NOTE_RE = re.compile(r"^「([^「」]+)」を上映$")
+_PROGRAM_BANNER_RE = re.compile(
+    r"(?:特集|映画祭|レトロスペクティヴ|レトロスペクティブ|プログラム|傑作選)"
+)
+_QUOTED_SLOT_NOTE_RE = re.compile(
+    r"^『([^『』]+)』(?:\s*を上映|\s*[／/]\s*(?!『).*|\s*)$"
+)
+_LETTERED_SLOT_NOTE_RE = re.compile(
+    r"^[A-ZＡ-Ｚ][：:]\s*([^／/＋+]+?)(?:\s*[／/]\s*(?:※|予告|上映後|トーク|途中休憩|ゲスト|字幕|35mm|16mm|DCP|Q&A).*|\s*)$"
+)
+_MULTI_PROGRAM_MARKER_RE = re.compile(r"[＋+]|短編集|特集|プログラム|オムニバス|同時上映|併映|2本立て")
 
 
 def split_title(raw: str):
@@ -59,13 +69,36 @@ def split_title(raw: str):
     return cleaned, None
 
 
-def _extract_single_film_note(td) -> str | None:
-    """Return the individual film title from a span like '「夏の終わりの訪問者」を上映'."""
+def _extract_single_film_note(td, raw_title: str = "") -> str | None:
+    """Return the individual film title from retrospective slot spans."""
+    if not raw_title:
+        p_tag = td.select_one("p")
+        raw_title = p_tag.get_text(strip=True) if p_tag else ""
+    is_program = bool(_PROGRAM_BANNER_RE.search(raw_title))
+
     for sp in td.select("span"):
         txt = sp.get_text(" ", strip=True)
         match = _SINGLE_SCREENING_NOTE_RE.fullmatch(txt)
         if match:
             return match.group(1).strip()
+        if not is_program:
+            continue
+        q_match = _QUOTED_SLOT_NOTE_RE.fullmatch(txt)
+        if q_match:
+            candidate = q_match.group(1).strip()
+            tail = txt[q_match.end(1) + 1 :]
+            if (
+                candidate
+                and not _MULTI_PROGRAM_MARKER_RE.search(tail)
+                and "『" not in tail
+                and "「" not in tail
+            ):
+                return candidate
+        l_match = _LETTERED_SLOT_NOTE_RE.fullmatch(txt)
+        if l_match:
+            candidate = l_match.group(1).strip()
+            if candidate and not _MULTI_PROGRAM_MARKER_RE.search(candidate):
+                return candidate
     return None
 
 
@@ -182,7 +215,7 @@ def scrape():
                 href = full_url(a_tag["href"])
                 showtime = td.select_one("div").get_text(strip=True)
                 raw_title = td.select_one("p").get_text(strip=True)
-                single_film = _extract_single_film_note(td)
+                single_film = _extract_single_film_note(td, raw_title)
 
                 if single_film:
                     movie_title_jp, movie_title_en = single_film, None

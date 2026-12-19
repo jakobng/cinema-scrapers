@@ -76,6 +76,8 @@ SHOULD_CLEAN = {
     "祖父 ＜島んちゅぬ映画祭＞": "祖父",
     # Co-feature trailer annotation appended to the main feature title.
     "雷電／【同時併映】『Ovis Aries』（邦題『羊』）": "雷電",
+    # Presenter/organizer bracket (【主催:...】) after a restoration suffix must strip both.
+    "白痴デジタルリマスター版【主催:神奈川独立映画館】": "白痴",
 }
 
 # Titles that must pass through UNCHANGED (no over-stripping of real titles).
@@ -266,6 +268,52 @@ def test_normalize_and_merge_dedupes_dec12_variant_duplicates():
     assert len(by_slot[("ユーロスペース", "2026-12-17", "15:30")]) == 1
     assert len(by_slot[("ユーロスペース", "2026-12-15", "19:20")]) == 1
     assert len(by_slot[("テスト映画館", "2026-12-15", "10:00")]) == 2
+
+
+def test_normalize_and_merge_dedupes_organizer_and_leading_prefix_variants():
+    assert m._normalize_title_for_match("白痴デジタルリマスター版【主催:神奈川独立映画館】") == "白痴"
+
+    eiga = [
+        {"cinema_name": "横浜シネマ・ジャック＆ベティ", "date_text": "2026-12-20", "showtime": "13:00", "movie_title": "白痴", "detail_page_url": "https://eiga.com/movie/75783/"},
+        {"cinema_name": "シネマヴェーラ渋谷", "date_text": "2026-12-21", "showtime": "13:10", "movie_title": "青い指紋", "detail_page_url": "https://eiga.com/movie/71163/"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-21", "showtime": "14:00", "movie_title": "必殺仕掛人", "detail_page_url": "https://eiga.com/movie/101/"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-21", "showtime": "16:00", "movie_title": "ウルトラマン", "detail_page_url": "https://eiga.com/movie/102/"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-21", "showtime": "18:00", "movie_title": "ホーム", "detail_page_url": "https://eiga.com/movie/103/"},
+    ]
+    legacy = [
+        {
+            "cinema_name": "横浜シネマ・ジャック＆ベティ",
+            "date_text": "2026-12-20",
+            "showtime": "13:00",
+            "movie_title": "白痴デジタルリマスター版【主催:神奈川独立映画館】",
+            "detail_page_url": "https://www.jackandbetty.net/cinema/detail/41043/",
+            "purchase_url": "https://schedule.eigaland.com/schedule?webKey=f005657d",
+        },
+        {
+            "cinema_name": "シネマヴェーラ渋谷",
+            "date_text": "2026-12-21",
+            "showtime": "13:10",
+            "movie_title": "犯罪ドキューメタリー映画 青い指紋",
+            "detail_page_url": "http://www.cinemavera.com/schedule.html",
+        },
+        # Sequel prefixes and short (<4 char) suffixes must stay separate.
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-21", "showtime": "14:00", "movie_title": "続・必殺仕掛人", "detail_page_url": "https://example.test/s1"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-21", "showtime": "16:00", "movie_title": "シン・ウルトラマン", "detail_page_url": "https://example.test/s2"},
+        {"cinema_name": "テスト映画館", "date_text": "2026-12-21", "showtime": "18:00", "movie_title": "スパイダーマン ノー・ウェイ・ホーム", "detail_page_url": "https://example.test/s3"},
+    ]
+
+    merged = m._merge_eiga_with_legacy(eiga, legacy)
+    # 2 cross-source variants merge cleanly; 3 sequel/short-suffix rows stay separate -> 5 + 3 = 8.
+    assert len(merged) == 8
+    by_slot = {}
+    for r in merged:
+        by_slot.setdefault((r["cinema_name"], r["date_text"], r["showtime"]), []).append(r)
+    assert len(by_slot[("横浜シネマ・ジャック＆ベティ", "2026-12-20", "13:00")]) == 1
+    assert by_slot[("横浜シネマ・ジャック＆ベティ", "2026-12-20", "13:00")][0]["purchase_url"] == "https://schedule.eigaland.com/schedule?webKey=f005657d"
+    assert len(by_slot[("シネマヴェーラ渋谷", "2026-12-21", "13:10")]) == 1
+    assert len(by_slot[("テスト映画館", "2026-12-21", "14:00")]) == 2
+    assert len(by_slot[("テスト映画館", "2026-12-21", "16:00")]) == 2
+    assert len(by_slot[("テスト映画館", "2026-12-21", "18:00")]) == 2
 
 
 if __name__ == "__main__":

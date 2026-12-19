@@ -285,7 +285,7 @@ report = ScrapeReport()
 # could rescue previously-unmatched titles. On the next run the scraper drops the
 # cached "not found" (null) entries once so they are re-searched with the better
 # query (see reset_stale_tmdb_nulls). Confirmed matches are always preserved.
-CLEAN_TITLE_VERSION = 7
+CLEAN_TITLE_VERSION = 8
 
 
 def clean_title_for_tmdb(title: str) -> str:
@@ -303,7 +303,7 @@ def clean_title_for_tmdb(title: str) -> str:
     keyword_pattern = (
         r"(?:上映|字幕|吹替|舞台挨拶|イベント|ｲﾍﾞﾝﾄ|特集|映画祭|記念|公開|"
         r"オールナイト|未体験|復刻|再上映|先行|限定|特別|"
-        r"ライブ|生中継|応援上映|4K|2K|リマスター|レストア|修復|デジタル|"
+        r"ライブ|生中継|応援上映|主催|4K|2K|リマスター|レストア|修復|デジタル|"
         r"ver\.?|アップデート|バリアフリー)"
     )
     patterns = [
@@ -1342,6 +1342,10 @@ _CROSS_SOURCE_SEQUEL_RE = re.compile(
     r"^(?:part|vol|episode|ep|chapter|season|ii|iii|iv|v|2|3|4|5|続|新|後編|下巻|完結編|第[2-9])",
     re.IGNORECASE,
 )
+_CROSS_SOURCE_LEADING_SEQUEL_RE = re.compile(
+    r"(?:^|\s)(?:続|新|シン|帰ってきた|さらば|さよなら|第[2-9]|part\s*[2-9]|vol\s*[2-9]|episode\s*[2-9]|return(?:\s+of)?)$",
+    re.IGNORECASE,
+)
 _LEGACY_ACTION_FIELDS = ("purchase_url", "booking_url", "cinema_site_url", "screen_name")
 
 
@@ -1364,6 +1368,10 @@ def _is_same_slot_prefix_variant(
         if len(sn) >= 3 and ln.startswith(sn + " "):
             remainder = ln[len(sn) + 1:].strip()
             if remainder and not _CROSS_SOURCE_SEQUEL_RE.match(remainder):
+                return True
+        if len(sn) >= 4 and ln.endswith(" " + sn):
+            prefix = ln[: -(len(sn) + 1)].strip()
+            if prefix and not _CROSS_SOURCE_LEADING_SEQUEL_RE.search(prefix):
                 return True
     return False
 
