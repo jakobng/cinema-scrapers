@@ -1,7 +1,56 @@
 {
-  "scraped_at": "2026-12-20T00:01:08+00:00",
-  "run_id": "50555251336",
-  "current_showings": 2644,
+  "scraped_at": "2026-12-20T01:00:35+00:00",
+  "run_id": "50560592151",
+  "current_showings": 2531,
   "current_cinemas": 52,
-  "source_issues": []
+  "source_issues": [
+    {
+      "cinema": "Bunkamura",
+      "status": "FAILURE",
+      "count": 0,
+      "error": "HTTPSConnectionPool(host='www.bunkamura.co.jp', port=443): Max retries exceeded with url: /data/json/pickup/movie.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bunkamura.co.jp', port=443) at 0x7f60c0998f50>, 'Connection to www.bunkamura.co.jp timed out. (connect timeout=20)'))"
+    },
+    {
+      "cinema": "Laputa Asagaya",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Waseda Shochiku",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Yebisu Garden Cinema",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Morc Asagaya",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Cinema Vera Shibuya",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Institut Francais Tokyo",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Athenee Francais",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    }
+  ]
 }
