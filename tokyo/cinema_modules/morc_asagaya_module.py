@@ -1,13 +1,24 @@
 import requests
 import json
 import re
+import time
 from bs4 import BeautifulSoup, NavigableString
 from urllib.parse import urljoin
 from datetime import date, timedelta, datetime
 from typing import List, Dict, Optional, Tuple
 
+try:
+    from cinema_modules.eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+except ImportError:
+    from eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+
+CINEMA_NAME = "Morc阿佐ヶ谷"
 BASE_URL = "https://www.morc-asagaya.com"
+CINEMA_SITE_URL = f"{BASE_URL}/"
 LIST_URL = f"{BASE_URL}/film_date/film_now/"
+EIGA_THEATER_URL = "https://eiga.com/theater/13/130610/3315/"
+FETCH_ATTEMPTS = 2
+FETCH_RETRY_DELAY = 1.5
 
 HEADERS = {
     "User-Agent": (
@@ -17,14 +28,28 @@ HEADERS = {
     )
 }
 
-def fetch_soup(url: str) -> Optional[BeautifulSoup]:
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-        return BeautifulSoup(resp.text, "html.parser")
-    except Exception as e:
-        print(f"[Morc阿佐ヶ谷] Error fetching {url}: {e}")
-        return None
+def fetch_soup(
+    url: str,
+    *,
+    attempts: int = FETCH_ATTEMPTS,
+    retry_delay: float = FETCH_RETRY_DELAY,
+) -> Optional[BeautifulSoup]:
+    total_attempts = max(1, attempts)
+    for attempt in range(total_attempts):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            resp.raise_for_status()
+            return BeautifulSoup(resp.text, "html.parser")
+        except requests.RequestException as e:
+            print(f"[{CINEMA_NAME}] Error fetching {url} (attempt {attempt + 1}/{total_attempts}): {e}")
+            if not is_retryable_request_error(e) or attempt + 1 >= total_attempts:
+                return None
+            if retry_delay > 0:
+                time.sleep(retry_delay * (attempt + 1))
+        except Exception as e:
+            print(f"[{CINEMA_NAME}] Error fetching {url}: {e}")
+            return None
+    return None
 
 def clean_title(text: str) -> str:
     """
@@ -220,7 +245,13 @@ def fetch_morc_asagaya_showings() -> List[Dict]:
     """
     soup = fetch_soup(LIST_URL)
     if not soup:
-        return []
+        return scrape_eiga_theater_fallback(
+            EIGA_THEATER_URL,
+            cinema_name=CINEMA_NAME,
+            cinema_site_url=CINEMA_SITE_URL,
+            detail_page_url=LIST_URL,
+            max_days=7,
+        )
 
     all_showings = []
     today = date.today()

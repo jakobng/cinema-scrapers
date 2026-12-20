@@ -40,16 +40,23 @@ import datetime as _dt
 import json
 import re
 import sys
+import time
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
 
+try:
+    from cinema_modules.eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+except ImportError:
+    from eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+
 # ───────────────────── constants ───────────────────────────────
 CINEMA_NAME = "早稲田松竹"
 BASE_URL = "http://www.wasedashochiku.co.jp/"
+EIGA_THEATER_URL = "https://eiga.com/theater/13/130611/3071/"
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -58,6 +65,8 @@ HEADERS = {
     )
 }
 TIMEOUT = 20
+FETCH_ATTEMPTS = 2
+FETCH_RETRY_DELAY = 1.5
 _YEAR_RE = re.compile(r"(\d{4})年")
 _TIME_RE = re.compile(r"\b\d{1,2}:\d{2}\b")
 _RUNTIME_RE = re.compile(r"(\d+)分")
@@ -121,15 +130,42 @@ def _parse_film_details(detail_soup: BeautifulSoup, schedule_page_url: str) -> D
 
 # ─────────────────────── schedule scraping ─────────────────────
 
+def _fetch_soup(
+    url: str,
+    *,
+    attempts: int = FETCH_ATTEMPTS,
+    retry_delay: float = FETCH_RETRY_DELAY,
+) -> Optional[BeautifulSoup]:
+    total_attempts = max(1, attempts)
+    for attempt in range(total_attempts):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            resp.raise_for_status()
+            return BeautifulSoup(resp.content, "html.parser")
+        except requests.RequestException as e:
+            print(
+                f"ERROR: [{CINEMA_NAME}] Could not fetch {url} "
+                f"(attempt {attempt + 1}/{total_attempts}): {e}",
+                file=sys.stderr,
+            )
+            if not is_retryable_request_error(e) or attempt + 1 >= total_attempts:
+                return None
+            if retry_delay > 0:
+                time.sleep(retry_delay * (attempt + 1))
+    return None
+
+
 def scrape_waseda_shochiku(max_days: int = 21) -> List[Dict[str, str]]:
     """Return a list of showing-records covering *max_days* ahead."""
-    try:
-        resp = requests.get(BASE_URL, headers=HEADERS, timeout=TIMEOUT)
-        resp.raise_for_status()
-        soup = BeautifulSoup(resp.content, "html.parser")
-    except requests.RequestException as e:
-        print(f"ERROR: Could not fetch the main page at {BASE_URL}: {e}", file=sys.stderr)
-        return []
+    soup = _fetch_soup(BASE_URL)
+    if soup is None:
+        return scrape_eiga_theater_fallback(
+            EIGA_THEATER_URL,
+            cinema_name=CINEMA_NAME,
+            cinema_site_url=BASE_URL,
+            detail_page_url=BASE_URL,
+            max_days=min(max_days, 7),
+        )
 
     # Crawl schedule detail pages to build a cache of film metadata.
     details_cache: Dict[str, Dict] = {}

@@ -2,14 +2,32 @@ from __future__ import annotations
 
 import re
 import sys
+import time
 from datetime import datetime
 from typing import Dict, List, Optional
 
 import requests
 from bs4 import BeautifulSoup
 
+try:
+    from cinema_modules.eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+except ImportError:
+    from eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+
 BASE_URL = "http://www.cinemavera.com/schedule.html"
+CINEMA_SITE_URL = "http://www.cinemavera.com/"
+EIGA_THEATER_URL = "https://eiga.com/theater/13/130301/3298/"
 CINEMA_NAME = "シネマヴェーラ渋谷"
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/126.0 Safari/537.36"
+    )
+}
+TIMEOUT = 15
+FETCH_ATTEMPTS = 2
+FETCH_RETRY_DELAY = 1.5
 
 
 def clean_text(text: str) -> str:
@@ -17,18 +35,32 @@ def clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def fetch_soup(url: str) -> Optional[BeautifulSoup]:
+def fetch_soup(
+    url: str,
+    *,
+    attempts: int = FETCH_ATTEMPTS,
+    retry_delay: float = FETCH_RETRY_DELAY,
+) -> Optional[BeautifulSoup]:
     """Fetch a URL and return a BeautifulSoup object, or None on error."""
-    try:
-        resp = requests.get(url, timeout=10)
-        resp.raise_for_status()
-        # The site uses UTF-8 usually, but let's be safe
-        resp.encoding = resp.apparent_encoding
-    except requests.RequestException as e:
-        print(f"ERROR: [{CINEMA_NAME}] Could not fetch {url}: {e}", file=sys.stderr)
-        return None
-
-    return BeautifulSoup(resp.text, "html.parser")
+    total_attempts = max(1, attempts)
+    for attempt in range(total_attempts):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            resp.raise_for_status()
+            # The site uses UTF-8 usually, but let's be safe
+            resp.encoding = resp.apparent_encoding
+            return BeautifulSoup(resp.text, "html.parser")
+        except requests.RequestException as e:
+            print(
+                f"ERROR: [{CINEMA_NAME}] Could not fetch {url} "
+                f"(attempt {attempt + 1}/{total_attempts}): {e}",
+                file=sys.stderr,
+            )
+            if not is_retryable_request_error(e) or attempt + 1 >= total_attempts:
+                return None
+            if retry_delay > 0:
+                time.sleep(retry_delay * (attempt + 1))
+    return None
 
 
 def scrape_cinema_vera() -> List[Dict]:
@@ -38,7 +70,13 @@ def scrape_cinema_vera() -> List[Dict]:
     results: List[Dict] = []
     soup = fetch_soup(BASE_URL)
     if soup is None:
-        return results
+        return scrape_eiga_theater_fallback(
+            EIGA_THEATER_URL,
+            cinema_name=CINEMA_NAME,
+            cinema_site_url=CINEMA_SITE_URL,
+            detail_page_url=BASE_URL,
+            max_days=7,
+        )
 
     # Get the current program title and period if possible
     program_title = ""
