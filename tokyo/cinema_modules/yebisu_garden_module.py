@@ -11,7 +11,7 @@ from typing import Dict, List
 
 from bs4 import BeautifulSoup
 from selenium import webdriver
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import TimeoutException, WebDriverException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
@@ -19,9 +19,16 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+try:
+    from cinema_modules.eiga_fallback import scrape_eiga_theater_fallback
+except ImportError:
+    from eiga_fallback import scrape_eiga_theater_fallback
+
 # ──────────────────────────────────────────────────────────────
 CINEMA_NAME = "YEBISU GARDEN CINEMA"
 BASE_URL = "https://www.unitedcinemas.jp/ygc"
+CINEMA_SITE_URL = f"{BASE_URL}/index.html"
+EIGA_THEATER_URL = "https://eiga.com/theater/13/130608/3261/"
 DAILY_URL = BASE_URL + "/daily.php?date={}"
 DAYS_AHEAD = 5
 
@@ -157,49 +164,73 @@ def scrape_yebisu_garden_cinema(days_ahead: int = DAYS_AHEAD) -> List[Dict]:
     film_details_cache: Dict[str, Dict] = {}
     today = _dt.date.today()
     driver = None
+    fetch_failed = False
+    consecutive_timeouts = 0
 
     try:
-        driver = _init_driver()
-        for offset in range(days_ahead):
-            date_obj = today + _dt.timedelta(days=offset)
-            url = DAILY_URL.format(date_obj.isoformat())
-            print(f"INFO   : GET {url} for {CINEMA_NAME}")
+        try:
+            driver = _init_driver()
+        except WebDriverException as exc:
+            print(f"WARNING: Could not initialize Chrome driver for {CINEMA_NAME}: {exc}")
+            fetch_failed = True
+            driver = None
 
-            try:
-                driver.get(url)
-                _wait_for_schedule(driver)
-            except TimeoutException:
-                print(f"WARNING: Schedule not found or page timed out for {date_obj} at {CINEMA_NAME} – skipping day")
-                continue
+        if driver is not None:
+            for offset in range(days_ahead):
+                date_obj = today + _dt.timedelta(days=offset)
+                url = DAILY_URL.format(date_obj.isoformat())
+                print(f"INFO   : GET {url} for {CINEMA_NAME}")
 
-            daily_showings = _parse_daily_showtimes(driver.page_source, date_obj)
-
-            urls_to_scrape = {s['detail_page_url'] for s in daily_showings if s.get('detail_page_url') and s['detail_page_url'] not in film_details_cache}
-
-            if urls_to_scrape:
-                print(f"INFO   : Found {len(urls_to_scrape)} new movie(s) to get details for.")
-            for film_url in urls_to_scrape:
-                print(f"INFO   : Scraping details from: {film_url}")
                 try:
-                    driver.get(film_url)
-                    WebDriverWait(driver, 15).until(EC.presence_of_element_located((By.ID, "detailBox")))
-                    details = _parse_film_details(driver.page_source)
-                    film_details_cache[film_url] = details
-                except TimeoutException:
-                    print(f"WARNING: Could not load detail page {film_url} in time.")
-                    film_details_cache[film_url] = {} # Cache failure to avoid retries
-                time.sleep(0.5)
+                    driver.get(url)
+                    _wait_for_schedule(driver)
+                    consecutive_timeouts = 0
+                except (TimeoutException, WebDriverException):
+                    print(f"WARNING: Schedule not found or page timed out for {date_obj} at {CINEMA_NAME} – skipping day")
+                    fetch_failed = True
+                    consecutive_timeouts += 1
+                    if not all_showings and consecutive_timeouts >= 2:
+                        print(f"WARNING: Consecutive timeouts at {CINEMA_NAME}; stopping Selenium loop early.")
+                        break
+                    continue
 
-            for showing in daily_showings:
-                if showing.get('detail_page_url') in film_details_cache:
-                    showing.update(film_details_cache[showing['detail_page_url']])
-                showing['cinema_name'] = CINEMA_NAME
+                daily_showings = _parse_daily_showtimes(driver.page_source, date_obj)
 
-            all_showings.extend(daily_showings)
-            time.sleep(0.7)
+                urls_to_scrape = {s['detail_page_url'] for s in daily_showings if s.get('detail_page_url') and s['detail_page_url'] not in film_details_cache}
+
+                if urls_to_scrape:
+                    print(f"INFO   : Found {len(urls_to_scrape)} new movie(s) to get details for.")
+                for film_url in urls_to_scrape:
+                    print(f"INFO   : Scraping details from: {film_url}")
+                    try:
+                        driver.get(film_url)
+                        WebDriverWait(driver, 15).until(EC.presence_of_element_located((By.ID, "detailBox")))
+                        details = _parse_film_details(driver.page_source)
+                        film_details_cache[film_url] = details
+                    except (TimeoutException, WebDriverException):
+                        print(f"WARNING: Could not load detail page {film_url} in time.")
+                        film_details_cache[film_url] = {} # Cache failure to avoid retries
+                    time.sleep(0.5)
+
+                for showing in daily_showings:
+                    if showing.get('detail_page_url') in film_details_cache:
+                        showing.update(film_details_cache[showing['detail_page_url']])
+                    showing['cinema_name'] = CINEMA_NAME
+
+                all_showings.extend(daily_showings)
+                time.sleep(0.7)
     finally:
         if driver:
             driver.quit()
+
+    if not all_showings and fetch_failed:
+        return scrape_eiga_theater_fallback(
+            EIGA_THEATER_URL,
+            cinema_name=CINEMA_NAME,
+            cinema_site_url=CINEMA_SITE_URL,
+            detail_page_url=CINEMA_SITE_URL,
+            max_days=days_ahead,
+        )
 
     print(f"INFO   : Collected {len(all_showings)} showings total from {CINEMA_NAME}.")
     return all_showings

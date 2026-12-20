@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
 from datetime import date, timedelta
 from typing import Dict, List
 from urllib.parse import urljoin
@@ -27,12 +28,19 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+try:
+    from cinema_modules.eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+except ImportError:
+    from eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+
 # ---------------------------------------------------------------------------
 #  Config
 # ---------------------------------------------------------------------------
 
 BASE           = "https://www.bunkamura.co.jp"
 CINEMA_NAME    = "Bunkamura ル・シネマ 渋谷宮下"
+CINEMA_SITE_URL = "https://www.bunkamura.co.jp/cinema_miyashita/"
+EIGA_THEATER_URL = "https://eiga.com/theater/13/130301/3321/"
 JSON_FEED      = f"{BASE}/data/json/pickup/movie.json"
 HEADERS        = {
     "User-Agent": (
@@ -42,6 +50,8 @@ HEADERS        = {
     )
 }
 TIMEOUT        = 20
+FETCH_ATTEMPTS = 2
+FETCH_RETRY_DELAY = 1.5
 
 # regex helpers -------------------------------------------------------------
 _TIME_RE       = re.compile(r"(\d{1,2}:\d{2})")
@@ -58,19 +68,41 @@ _TITLE_SUFFIX_RE = re.compile(r'\s*(?:[24２４]K|レストア).*$', re.IGNORECA
 #  HTTP helpers
 # ---------------------------------------------------------------------------
 
-def _fetch(url: str, *, binary: bool = False) -> str | bytes:
+def _fetch(
+    url: str,
+    *,
+    binary: bool = False,
+    attempts: int = FETCH_ATTEMPTS,
+    retry_delay: float = FETCH_RETRY_DELAY,
+) -> str | bytes:
     """
-    Fetches content from a URL.
-    This version has been fixed to explicitly set the text encoding to UTF-8
-    to prevent character garbling in the output.
+    Fetches content from a URL with bounded retries on transient network errors.
+    Explicitly sets UTF-8 encoding to prevent character garbling in the output.
     """
-    resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-    resp.raise_for_status()
-    if not binary:
-        # Force the encoding to UTF-8. The server sometimes fails to specify
-        # this in the response headers, causing `requests` to guess incorrectly.
-        resp.encoding = "utf-8"
-    return resp.content if binary else resp.text
+    total_attempts = max(1, attempts)
+    last_exc: Exception | None = None
+    for attempt in range(total_attempts):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            resp.raise_for_status()
+            if not binary:
+                # Force the encoding to UTF-8. The server sometimes fails to specify
+                # this in the response headers, causing `requests` to guess incorrectly.
+                resp.encoding = "utf-8"
+            return resp.content if binary else resp.text
+        except requests.RequestException as exc:
+            last_exc = exc
+            if not is_retryable_request_error(exc) or attempt + 1 >= total_attempts:
+                raise
+            print(
+                f"WARNING: [{CINEMA_NAME}] Fetch error for {url} "
+                f"(attempt {attempt + 1}/{total_attempts}): {exc}",
+                file=sys.stderr,
+            )
+            if retry_delay > 0:
+                time.sleep(retry_delay * (attempt + 1))
+    assert last_exc is not None
+    raise last_exc
 
 
 def _soup(html: str | bytes) -> BeautifulSoup:
@@ -170,7 +202,17 @@ def _grab_times(snippet_rel: str) -> List[str]:
 # ---------------------------------------------------------------------------
 
 def scrape_bunkamura(days_ahead: int = 7) -> List[Dict[str, str]]:
-    feed = json.loads(_fetch(JSON_FEED))
+    try:
+        feed = json.loads(_fetch(JSON_FEED))
+    except requests.RequestException as exc:
+        print(f"ERROR: [{CINEMA_NAME}] Could not fetch {JSON_FEED}: {exc}", file=sys.stderr)
+        return scrape_eiga_theater_fallback(
+            EIGA_THEATER_URL,
+            cinema_name=CINEMA_NAME,
+            cinema_site_url=CINEMA_SITE_URL,
+            detail_page_url=CINEMA_SITE_URL,
+            max_days=days_ahead,
+        )
     today = date.today()
     wanted = {(today + timedelta(days=i)).isoformat() for i in range(days_ahead)}
 
@@ -212,6 +254,7 @@ def scrape_bunkamura(days_ahead: int = 7) -> List[Dict[str, str]]:
                 # Assemble the record, now using the cleaned data from `meta`
                 record = {
                     "cinema_name":    CINEMA_NAME,
+                    "cinema_site_url": CINEMA_SITE_URL,
                     "movie_title":    item["title"],
                     "movie_title_en": item.get("title_en", ""),
                     "date_text":      ymd,

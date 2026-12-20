@@ -12,11 +12,17 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urljoin, urldefrag
 
 import requests
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, FeatureNotFound, Tag
+
+try:
+    from cinema_modules.eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+except ImportError:
+    from eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
 
 # ──────────────────────────────────────────────────────────
 # Constants
@@ -24,12 +30,15 @@ from bs4 import BeautifulSoup, Tag
 CINEMA_NAME    = "ラピュタ阿佐ヶ谷"
 SCHEDULE_URL   = "https://www.laputa-jp.com/laputa/main/index.html"
 BASE_URL       = "https://www.laputa-jp.com/"
+EIGA_THEATER_URL = "https://eiga.com/theater/13/130610/3070/"
 LOOKAHEAD_DAYS = 7
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 }
 TIMEOUT = 20
+FETCH_ATTEMPTS = 2
+FETCH_RETRY_DELAY = 1.5
 JUNK_KEYWORDS = ["スケジュール", "会場", "特集", "休映"]
 
 _soup_cache: Dict[str, BeautifulSoup] = {}
@@ -38,19 +47,36 @@ _soup_cache: Dict[str, BeautifulSoup] = {}
 # Generic Helpers
 # ──────────────────────────────────────────────────────────
 
-def _fetch_soup(url: str) -> Optional[BeautifulSoup]:
+def _fetch_soup(
+    url: str,
+    *,
+    attempts: int = FETCH_ATTEMPTS,
+    retry_delay: float = FETCH_RETRY_DELAY,
+) -> Optional[BeautifulSoup]:
     base_url = urldefrag(url).url
     if base_url in _soup_cache:
         return _soup_cache[base_url]
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-        r.raise_for_status()
-        soup = BeautifulSoup(r.content, "html5lib")
-        _soup_cache[base_url] = soup
-        return soup
-    except requests.RequestException as exc:
-        print(f"ERROR fetching {base_url}: {exc}", file=sys.stderr)
-        return None
+    total_attempts = max(1, attempts)
+    for attempt in range(total_attempts):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            r.raise_for_status()
+            try:
+                soup = BeautifulSoup(r.content, "html5lib")
+            except FeatureNotFound:
+                soup = BeautifulSoup(r.content, "html.parser")
+            _soup_cache[base_url] = soup
+            return soup
+        except requests.RequestException as exc:
+            print(
+                f"ERROR fetching {base_url} (attempt {attempt + 1}/{total_attempts}): {exc}",
+                file=sys.stderr,
+            )
+            if not is_retryable_request_error(exc) or attempt + 1 >= total_attempts:
+                return None
+            if retry_delay > 0:
+                time.sleep(retry_delay * (attempt + 1))
+    return None
 
 def _is_junk(text: str) -> bool:
     if not text or len(text) < 2:
@@ -376,7 +402,14 @@ def _scrape_program_schedule_page(url: str, today: dt.date) -> List[Dict]:
 # ──────────────────────────────────────────────────────────
 def scrape_laputa_asagaya() -> List[Dict]:
     main_soup = _fetch_soup(SCHEDULE_URL)
-    if not main_soup: return []
+    if not main_soup:
+        return scrape_eiga_theater_fallback(
+            EIGA_THEATER_URL,
+            cinema_name=CINEMA_NAME,
+            cinema_site_url=BASE_URL,
+            detail_page_url=SCHEDULE_URL,
+            max_days=LOOKAHEAD_DAYS,
+        )
 
     all_shows = []
     program_urls_to_visit = set()
