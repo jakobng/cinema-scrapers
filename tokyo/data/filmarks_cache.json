@@ -17510,6 +17510,35 @@
     "status": "review",
     "updated_at": "2026-12-18T01:38:51.972210+00:00"
   },
+  "metライブビューイング202627ヴェルディ《マクベス》::2026::203::×トムハーディ主演モブランドシーズン2、27年1月8日からjcom": {
+    "candidate": {
+      "director": "",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime_mismatch"
+      ],
+      "runtime": "210",
+      "score": 9,
+      "support": 1,
+      "title": "METライブビューイング 2026-27 ヴェルディ《マクベス》",
+      "url": "https://filmarks.com/movies/129227",
+      "year": "2026"
+    },
+    "candidate_count": 21,
+    "filmarks_url": "",
+    "query": "METライブビューイング2026-27 ヴェルディ《マクベス》",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime_mismatch"
+    ],
+    "score": 9,
+    "search_url": "https://filmarks.com/search/movies?q=MET%E3%83%A9%E3%82%A4%E3%83%96%E3%83%93%E3%83%A5%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B02026-27%20%E3%83%B4%E3%82%A7%E3%83%AB%E3%83%87%E3%82%A3%E3%80%8A%E3%83%9E%E3%82%AF%E3%83%99%E3%82%B9%E3%80%8B",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:29.409714+00:00"
+  },
   "metライブビューイング202627ヴェルディ《マクベス》::2026::203::×映画": {
     "candidate": {
       "director": "",
@@ -24886,6 +24915,35 @@
     "status": "review",
     "updated_at": "2026-07-04T23:31:50.263164+00:00"
   },
+  "thatsカンニング!史上最大の作戦?::1996::98::菅原浩志": {
+    "candidate": {
+      "director": "菅原浩志",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "99",
+      "score": -4,
+      "support": 2,
+      "title": "That’s カンニング！ 史上最大の作戦?",
+      "url": "https://filmarks.com/movies/6309",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "",
+    "query": "That's カンニング! 史上最大の作戦?",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director"
+    ],
+    "score": -4,
+    "search_url": "https://filmarks.com/search/movies?q=That%27s%20%E3%82%AB%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%21%20%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%A4%A7%E3%81%AE%E4%BD%9C%E6%88%A6%3F",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:42.318816+00:00"
+  },
   "thebeldhamベルダム::2023::85::アンジェラガルナー": {
     "candidate": {
       "director": "アンジェラ・ガルナー",
@@ -28222,6 +28280,35 @@
     "status": "review",
     "updated_at": "2026-12-08T15:52:40.991146+00:00"
   },
+  "walden::2022::2::bojenahorackova": {
+    "candidate": {
+      "director": "Kai Stänicke",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "3",
+      "score": -14,
+      "support": 1,
+      "title": "Golden（原題）",
+      "url": "https://filmarks.com/movies/106465",
+      "year": ""
+    },
+    "candidate_count": 30,
+    "filmarks_url": "",
+    "query": "Walden",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": -14,
+    "search_url": "https://filmarks.com/search/movies?q=Walden",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:40.996140+00:00"
+  },
   "warウォー!!::2019::151::シッダールトアーナンド": {
     "candidate": {
       "director": "シッダールト・アーナンド",
@@ -28859,6 +28946,37 @@
     "search_url": "https://filmarks.com/search/movies?q=Zi",
     "status": "accepted",
     "updated_at": "2026-11-23T02:47:07.230595+00:00"
+  },
+  "zoo1985::1985::116::ピーターグリーナウェイ": {
+    "candidate": {
+      "director": "ピーター・グリーナウェイ",
+      "reasons": [
+        "title_partial",
+        "year_mismatch",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "115",
+      "score": 5,
+      "support": 2,
+      "title": "ZOO",
+      "url": "https://filmarks.com/movies/14712",
+      "year": "1987"
+    },
+    "candidate_count": 26,
+    "filmarks_url": "",
+    "query": "ZOO（1985）",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "year_mismatch",
+      "runtime_near",
+      "director"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=ZOO%EF%BC%881985%EF%BC%89",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:33.333459+00:00"
   },
   "z風暴::::::": {
     "candidate": {
@@ -39647,6 +39765,31 @@
     "status": "review",
     "updated_at": "2026-06-12T00:04:47.316972+00:00"
   },
+  "なみのおと::2012::142::酒井耕、濱口竜介": {
+    "candidate": {
+      "director": "",
+      "reasons": [
+        "title_miss"
+      ],
+      "runtime": "",
+      "score": -10,
+      "support": 0,
+      "title": "君の男になるために",
+      "url": "https://filmarks.com/movies/63443",
+      "year": ""
+    },
+    "candidate_count": 25,
+    "filmarks_url": "",
+    "query": "なみのおと",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss"
+    ],
+    "score": -10,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%AA%E3%81%BF%E3%81%AE%E3%81%8A%E3%81%A8",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:36.963534+00:00"
+  },
   "なみのおと濱⼝⻯介監督特集上映突然、偶然、必然::::::ドキュメンタリー": {
     "candidate": {
       "director": "アンソニー・ルフレズニ",
@@ -39732,6 +39875,35 @@
     "status": "review",
     "updated_at": "2026-06-07T05:11:56.286819+00:00"
   },
+  "なみのこえ新地町::2013::103::酒井耕、濱口竜介実景": {
+    "candidate": {
+      "director": "コニー・ヴァルター",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "102",
+      "score": -14,
+      "support": 1,
+      "title": "ネレ&キャプテン-壁をこえて",
+      "url": "https://filmarks.com/movies/2612",
+      "year": ""
+    },
+    "candidate_count": 24,
+    "filmarks_url": "",
+    "query": "なみのこえ 新地町",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": -14,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%AA%E3%81%BF%E3%81%AE%E3%81%93%E3%81%88%20%E6%96%B0%E5%9C%B0%E7%94%BA",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:38.081368+00:00"
+  },
   "なみのこえ新地町濱⼝⻯介監督特集上映突然、偶然、必然::::::介": {
     "candidate": {
       "director": "山田徹",
@@ -39812,6 +39984,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%81%AA%E3%81%BF%E3%81%AE%E3%81%93%E3%81%88%20%E6%B0%97%E4%BB%99%E6%B2%BC",
     "status": "review",
     "updated_at": "2026-06-07T05:11:54.986579+00:00"
+  },
+  "なみのこえ気仙沼::2013::109::酒井耕、濱口竜介実景": {
+    "candidate": {
+      "director": "北村潤伍",
+      "reasons": [
+        "title_miss",
+        "director_mismatch"
+      ],
+      "runtime": "",
+      "score": -15,
+      "support": 0,
+      "title": "せみのこえ",
+      "url": "https://filmarks.com/movies/93326",
+      "year": ""
+    },
+    "candidate_count": 23,
+    "filmarks_url": "",
+    "query": "なみのこえ 気仙沼",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "director_mismatch"
+    ],
+    "score": -15,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%AA%E3%81%BF%E3%81%AE%E3%81%93%E3%81%88%20%E6%B0%97%E4%BB%99%E6%B2%BC",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:39.745409+00:00"
   },
   "なみのこえ気仙沼濱⼝⻯介監督特集上映突然、偶然、必然::::::介": {
     "candidate": {
@@ -59179,6 +59378,33 @@
     "status": "accepted",
     "updated_at": "2026-12-18T01:38:53.029207+00:00"
   },
+  "シネマ歌舞伎野田版研辰の討たれ::2007::97::×トムハーディ主演モブランドシーズン2、27年1月8日からjcom": {
+    "candidate": {
+      "director": "",
+      "reasons": [
+        "title_exact",
+        "runtime"
+      ],
+      "runtime": "97",
+      "score": 13,
+      "support": 1,
+      "title": "シネマ歌舞伎 野田版 研辰の討たれ",
+      "url": "https://filmarks.com/movies/56978",
+      "year": ""
+    },
+    "candidate_count": 35,
+    "filmarks_url": "https://filmarks.com/movies/56978",
+    "query": "シネマ歌舞伎 野田版 研辰の討たれ",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime"
+    ],
+    "score": 13,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B7%E3%83%8D%E3%83%9E%E6%AD%8C%E8%88%9E%E4%BC%8E%20%E9%87%8E%E7%94%B0%E7%89%88%20%E7%A0%94%E8%BE%B0%E3%81%AE%E8%A8%8E%E3%81%9F%E3%82%8C",
+    "status": "accepted",
+    "updated_at": "2026-12-20T00:00:30.757597+00:00"
+  },
   "シネマ歌舞伎野田版研辰の討たれ::2007::97::×ブラピ主演。絶対imaxで観るべし!!": {
     "candidate": {
       "director": "",
@@ -71872,6 +72098,35 @@
     "status": "review",
     "updated_at": "2026-08-03T23:32:53.127088+00:00"
   },
+  "バックダンサーズ！::2006::117::永山耕三": {
+    "candidate": {
+      "director": "永山耕三",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "117",
+      "score": 18,
+      "support": 2,
+      "title": "バックダンサーズ！",
+      "url": "https://filmarks.com/movies/37375",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "https://filmarks.com/movies/37375",
+    "query": "バックダンサーズ！",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%90%E3%83%83%E3%82%AF%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC%E3%82%BA%EF%BC%81",
+    "status": "accepted",
+    "updated_at": "2026-12-20T00:00:46.288847+00:00"
+  },
   "バックルームズ::2026::110::ケインパーソンズ": {
     "candidate": {
       "director": "ケイン・パーソンズ",
@@ -74469,6 +74724,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%BB%E3%83%8D%E3%82%B9%E3%83%88",
     "status": "accepted",
     "updated_at": "2026-12-18T01:38:41.023096+00:00"
+  },
+  "ファンタスティックプラネット::1973::72::ルネラルー": {
+    "candidate": {
+      "director": "ローラン・トポール",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "72",
+      "score": 2,
+      "support": 1,
+      "title": "ファンタスティック・プラネット",
+      "url": "https://filmarks.com/movies/10347",
+      "year": "1985"
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "ファンタスティック・プラネット",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 2,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B9%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%E3%83%BB%E3%83%97%E3%83%A9%E3%83%8D%E3%83%83%E3%83%88",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:34.957209+00:00"
   },
   "ファーゴ::1996::98::ジョエルコーエン": {
     "candidate": {
@@ -79834,6 +80120,35 @@
     "status": "accepted",
     "updated_at": "2026-06-07T05:08:18.330855+00:00"
   },
+  "マドンナのスーザンを探して::1985::103::スーザンシーデルマン": {
+    "candidate": {
+      "director": "スーザン・シーデルマン",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "103",
+      "score": 18,
+      "support": 2,
+      "title": "マドンナのスーザンを探して",
+      "url": "https://filmarks.com/movies/25556",
+      "year": ""
+    },
+    "candidate_count": 26,
+    "filmarks_url": "https://filmarks.com/movies/25556",
+    "query": "マドンナのスーザンを探して",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%9E%E3%83%89%E3%83%B3%E3%83%8A%E3%81%AE%E3%82%B9%E3%83%BC%E3%82%B6%E3%83%B3%E3%82%92%E6%8E%A2%E3%81%97%E3%81%A6",
+    "status": "accepted",
+    "updated_at": "2026-12-20T00:00:47.644086+00:00"
+  },
   "マナス::2024::104::マリアンナブレナンドフォルテス": {
     "candidate": {
       "director": "マリアンナ・ブレナンド・フォルテス",
@@ -81763,6 +82078,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%9F%E3%83%AA%E3%82%BF%E3%83%B3%E3%83%88%E3%83%AD%E3%83%9D%E3%82%B9",
     "status": "review",
     "updated_at": "2026-12-18T01:38:54.356089+00:00"
+  },
+  "ミリタントロポス::2025::117::×トムハーディ主演モブランドシーズン2、27年1月8日からjcom": {
+    "candidate": {
+      "director": "ジーン・ファレーズ",
+      "reasons": [
+        "title_miss",
+        "director_mismatch"
+      ],
+      "runtime": "",
+      "score": -15,
+      "support": 0,
+      "title": "Control（原題）",
+      "url": "https://filmarks.com/movies/112776",
+      "year": ""
+    },
+    "candidate_count": 28,
+    "filmarks_url": "",
+    "query": "ミリタントロポス",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss",
+      "director_mismatch"
+    ],
+    "score": -15,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%9F%E3%83%AA%E3%82%BF%E3%83%B3%E3%83%88%E3%83%AD%E3%83%9D%E3%82%B9",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:32.234124+00:00"
   },
   "ミリタントロポス::2025::117::×映画": {
     "candidate": {
@@ -84704,6 +85046,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%A9%E3%82%B9%E3%83%88%E3%83%BB%E3%82%B5%E3%83%90%E3%82%A4%E3%83%90%E3%83%BC",
     "status": "accepted",
     "updated_at": "2026-08-28T06:25:25.285879+00:00"
+  },
+  "ラストソング::1994::119::杉田成道": {
+    "candidate": {
+      "director": "杉田成道",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "119",
+      "score": 18,
+      "support": 2,
+      "title": "ラストソング",
+      "url": "https://filmarks.com/movies/34149",
+      "year": ""
+    },
+    "candidate_count": 30,
+    "filmarks_url": "https://filmarks.com/movies/34149",
+    "query": "ラストソング",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A9%E3%82%B9%E3%83%88%E3%82%BD%E3%83%B3%E3%82%B0",
+    "status": "accepted",
+    "updated_at": "2026-12-20T00:00:44.838866+00:00"
   },
   "ラストソングフォーユー邂逅の浜辺::2024::106::ジルリョン": {
     "candidate": {
@@ -92915,6 +93286,35 @@
     "status": "review",
     "updated_at": "2026-07-29T23:25:21.401173+00:00"
   },
+  "人間の街－大阪被差別部落::1986::80::小池征人": {
+    "candidate": {
+      "director": "新藤兼人",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "116",
+      "score": -4,
+      "support": 0,
+      "title": "人間",
+      "url": "https://filmarks.com/movies/24171",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "人間の街－大阪・被差別部落",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": -4,
+    "search_url": "https://filmarks.com/search/movies?q=%E4%BA%BA%E9%96%93%E3%81%AE%E8%A1%97%EF%BC%8D%E5%A4%A7%E9%98%AA%E3%83%BB%E8%A2%AB%E5%B7%AE%E5%88%A5%E9%83%A8%E8%90%BD",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:52.937747+00:00"
+  },
   "人間の証明::1977::132::佐藤純彌": {
     "candidate": {
       "director": "佐藤純彌",
@@ -99579,6 +99979,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%8F%8B%E3%82%88%E3%80%81%E9%9D%99%E3%81%8B%E3%81%AB%E7%9E%91%E3%82%8C",
     "status": "accepted",
     "updated_at": "2026-08-04T23:33:21.681027+00:00"
+  },
+  "友子の場合::1996::61::本広克行": {
+    "candidate": {
+      "director": "本広克行",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "61",
+      "score": 18,
+      "support": 2,
+      "title": "友子の場合",
+      "url": "https://filmarks.com/movies/31880",
+      "year": ""
+    },
+    "candidate_count": 23,
+    "filmarks_url": "https://filmarks.com/movies/31880",
+    "query": "友子の場合",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8F%8B%E5%AD%90%E3%81%AE%E5%A0%B4%E5%90%88",
+    "status": "accepted",
+    "updated_at": "2026-12-20T00:00:43.683413+00:00"
   },
   "叛逆のサウンドトラック::2024::156::johangrimonprez": {
     "candidate": {
@@ -120692,6 +121121,37 @@
     "status": "review",
     "updated_at": "2026-12-08T07:52:52.739772+00:00"
   },
+  "映画◯月◯日、区長になる女。::2024::110::ペヤンヌマキ": {
+    "candidate": {
+      "director": "ペヤンヌマキ",
+      "reasons": [
+        "title_miss",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "110",
+      "score": 1,
+      "support": 3,
+      "title": "映画 ○月○日、区長になる女。",
+      "url": "https://filmarks.com/movies/113520",
+      "year": "2024"
+    },
+    "candidate_count": 27,
+    "filmarks_url": "",
+    "query": "映画 ◯月◯日、区長になる女。",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%98%A0%E7%94%BB%20%E2%97%AF%E6%9C%88%E2%97%AF%E6%97%A5%E3%80%81%E5%8C%BA%E9%95%B7%E3%81%AB%E3%81%AA%E3%82%8B%E5%A5%B3%E3%80%82",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:50.226324+00:00"
+  },
   "映画えんとつ町のプペル〜約束の時計台〜::2026::59::廣田裕介": {
     "candidate": {
       "director": "廣田裕介",
@@ -121805,6 +122265,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%98%A8%E5%A4%9C%E3%81%AF%E6%AE%BA%E3%82%8C%E3%81%9F%E3%81%8B%E3%82%82",
     "status": "accepted",
     "updated_at": "2026-10-23T01:08:04.156895+00:00"
+  },
+  "昭和枯れすすき::1975::87::新藤兼人": {
+    "candidate": {
+      "director": "野村芳太郎",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "87",
+      "score": 8,
+      "support": 1,
+      "title": "昭和枯れすすき",
+      "url": "https://filmarks.com/movies/16126",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "昭和枯れすすき",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%98%AD%E5%92%8C%E6%9E%AF%E3%82%8C%E3%81%99%E3%81%99%E3%81%8D",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:51.451390+00:00"
   },
   "是枝裕和初期tvドキュメンタリー作品集::::96::": {
     "candidate": {
@@ -123363,6 +123852,35 @@
     "status": "accepted",
     "updated_at": "2026-08-07T01:55:23.519292+00:00"
   },
+  "月影のゴールデン街::2026::103::shinjinishiki": {
+    "candidate": {
+      "director": "錦信次",
+      "reasons": [
+        "title_exact",
+        "year",
+        "director_mismatch"
+      ],
+      "runtime": "",
+      "score": 8,
+      "support": 1,
+      "title": "月影のゴールデン街",
+      "url": "https://filmarks.com/movies/129313",
+      "year": "2026"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "月影のゴールデン街",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%9C%88%E5%BD%B1%E3%81%AE%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E8%A1%97",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:54.236607+00:00"
+  },
   "月影のゴールデン街::2026::103::錦信次": {
     "candidate": {
       "director": "錦信次",
@@ -124209,6 +124727,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%9D%B1%E4%BA%AC%E3%83%A9%E3%83%B3%E3%83%89%E3%83%9E%E3%83%BC%E3%82%AF",
     "status": "accepted",
     "updated_at": "2026-12-15T16:19:51.203425+00:00"
+  },
+  "東京上空300メートル::2026::110::": {
+    "candidate": {
+      "director": "大墻敦",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime"
+      ],
+      "runtime": "110",
+      "score": 16,
+      "support": 2,
+      "title": "東京上空300メートル",
+      "url": "https://filmarks.com/movies/130016",
+      "year": "2026"
+    },
+    "candidate_count": 33,
+    "filmarks_url": "https://filmarks.com/movies/130016",
+    "query": "東京上空300メートル",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%9D%B1%E4%BA%AC%E4%B8%8A%E7%A9%BA300%E3%83%A1%E3%83%BC%E3%83%88%E3%83%AB",
+    "status": "accepted",
+    "updated_at": "2026-12-20T00:00:48.855857+00:00"
   },
   "東京上空300メートル::2026::110::大墻敦": {
     "candidate": {
@@ -127518,6 +128065,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%AE%BF%E6%A7%98%E3%83%9B%E3%83%86%E3%83%AB",
     "status": "review",
     "updated_at": "2026-12-18T01:38:42.257593+00:00"
+  },
+  "殿様ホテル::1949::93::×トムハーディ主演モブランドシーズン2、27年1月8日からjcom": {
+    "candidate": {
+      "director": "倉田文人",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "93",
+      "score": 8,
+      "support": 1,
+      "title": "殿様ホテル",
+      "url": "https://filmarks.com/movies/65884",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "殿様ホテル",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%AE%BF%E6%A7%98%E3%83%9B%E3%83%86%E3%83%AB",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:26.385867+00:00"
   },
   "殿様ホテル::1949::93::ら数多の名匠を輩出した世界有数の国際映画祭": {
     "candidate": {
@@ -131883,6 +132459,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E7%82%8E%E4%B8%8A",
     "status": "accepted",
     "updated_at": "2026-06-07T05:12:11.509092+00:00"
+  },
+  "炎上::2026::99::長久允": {
+    "candidate": {
+      "director": "長久允",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "103",
+      "score": 14,
+      "support": 2,
+      "title": "炎上",
+      "url": "https://filmarks.com/movies/123791",
+      "year": "2026"
+    },
+    "candidate_count": 13,
+    "filmarks_url": "https://filmarks.com/movies/123791",
+    "query": "炎上",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 14,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%82%8E%E4%B8%8A",
+    "status": "accepted",
+    "updated_at": "2026-12-20T00:00:55.551450+00:00"
   },
   "炭鉱奇譚＋木々が揺れ、心騒ぐ::::::": {
     "candidate": {
@@ -146230,6 +146837,37 @@
     "status": "accepted",
     "updated_at": "2026-06-11T07:52:06.240153+00:00"
   },
+  "親密さ::2013::255::濱口竜介舞台演出平野鈴": {
+    "candidate": {
+      "director": "濱口竜介",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "255",
+      "score": 11,
+      "support": 2,
+      "title": "親密さ",
+      "url": "https://filmarks.com/movies/54658",
+      "year": "2013"
+    },
+    "candidate_count": 1,
+    "filmarks_url": "",
+    "query": "親密さ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%A6%AA%E5%AF%86%E3%81%95",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:36.096619+00:00"
+  },
   "親密さ::2013::265::濱口竜介": {
     "candidate": {
       "director": "濱口竜介",
@@ -152629,6 +153267,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E9%9D%92%E3%81%84%E6%8C%87%E7%B4%8B",
     "status": "review",
     "updated_at": "2026-12-18T01:38:43.654794+00:00"
+  },
+  "青い指紋::1952::64::×トムハーディ主演モブランドシーズン2、27年1月8日からjcom": {
+    "candidate": {
+      "director": "鈴江誉志",
+      "reasons": [
+        "title_partial",
+        "year_mismatch",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "48",
+      "score": -10,
+      "support": 0,
+      "title": "青い",
+      "url": "https://filmarks.com/movies/86316",
+      "year": "2020"
+    },
+    "candidate_count": 25,
+    "filmarks_url": "",
+    "query": "青い指紋",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "year_mismatch",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": -10,
+    "search_url": "https://filmarks.com/search/movies?q=%E9%9D%92%E3%81%84%E6%8C%87%E7%B4%8B",
+    "status": "review",
+    "updated_at": "2026-12-20T00:00:28.176046+00:00"
   },
   "青い指紋::1952::64::ら数多の名匠を輩出した世界有数の国際映画祭": {
     "candidate": {
