@@ -9989,6 +9989,36 @@
     "vote_average": 8.078
   },
   "Withnail &amp; I": null,
+  "The Producers": {
+    "tmdb_id": 30197,
+    "tmdb_title": "The Producers",
+    "tmdb_original_title": "The Producers",
+    "overview": "A conniving Broadway producer and his meek accountant plan to profit from charming wealthy old biddies to invest in an overbudget production, and then put on a sure-fire disaster, so nobody will ask for their money back — and what's more disastrous than a tasteless musical celebrating Adolf Hitler.",
+    "poster_path": "/9qCIkNWGuRj5lMyeOXwJs8z9nRz.jpg",
+    "backdrop_path": "/hQPDNRs6Zvt1pwss7DSu5Cihtim.jpg",
+    "release_date": "1968-03-18",
+    "director": "Mel Brooks",
+    "runtime": 89,
+    "genres": [
+      "Comedy"
+    ],
+    "vote_average": 7.053
+  },
+  "Movie Church: Sunset Boulevard": {
+    "tmdb_id": 599,
+    "tmdb_title": "Sunset Boulevard",
+    "tmdb_original_title": "Sunset Boulevard",
+    "overview": "A hack screenwriter writes a screenplay for a former silent film star who has faded into Hollywood obscurity.",
+    "poster_path": "/zt8aQ6ksqK6p1AopC5zVTDS9pKT.jpg",
+    "backdrop_path": "/p47ihFj4A7EpBjmPHdTj4ipyq1S.jpg",
+    "release_date": "1950-08-10",
+    "director": "Billy Wilder",
+    "runtime": 110,
+    "genres": [
+      "Drama"
+    ],
+    "vote_average": 8.271
+  },
   "It's a Wonderful Life (80th Anniversary)": {
     "tmdb_id": 1585,
     "tmdb_title": "It's a Wonderful Life",
@@ -10004,7 +10034,7 @@
       "Family",
       "Fantasy"
     ],
-    "vote_average": 8.3
+    "vote_average": 8.28
   },
   "Members' Preview: Club Kid": {
     "tmdb_id": 1585239,
@@ -10020,9 +10050,27 @@
       "Comedy",
       "Drama"
     ],
-    "vote_average": 7.977
+    "vote_average": 8.0
   },
-  "Dog-friendly Screening/ It's a Wonderful Life (U)": null,
   "Family Film/ Arthur Christmas (PG)": null,
-  "Family Film/ The Muppet Christmas Carol (U)": null
+  "Family Film/ The Muppet Christmas Carol (U)": null,
+  "The Cat in the Hat (PG)": {
+    "tmdb_id": 1117898,
+    "tmdb_title": "The Cat in the Hat",
+    "tmdb_original_title": "The Cat in the Hat",
+    "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+    "poster_path": "/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+    "backdrop_path": "/9y9o686DsQg0KzPtERzcW7Cf8IE.jpg",
+    "release_date": "2026-10-31",
+    "director": "Erica Rivinoja",
+    "runtime": 108,
+    "genres": [
+      "Animation",
+      "Fantasy",
+      "Adventure",
+      "Family",
+      "Comedy"
+    ],
+    "vote_average": 7.0
+  }
 }
