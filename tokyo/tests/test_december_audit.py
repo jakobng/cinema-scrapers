@@ -992,6 +992,229 @@ def test_shimotakaido_parses_per_film_boxes_and_skips_daily_rotating_umbrellas(m
     ]
 
 
+def test_athenee_fetches_next_quarter_across_year_rollover_and_parses_double_bills(monkeypatch):
+    from datetime import date
+    from bs4 import BeautifulSoup
+    from cinema_modules import athenee_francais_module as athenee
+
+    index_html = """
+    <html><body>
+      <div id="year"><h1>2027</h1>
+        <ul>
+          <li><a href="2027/schedule0102032027.html">1月.2月.3月</a></li>
+        </ul>
+      </div>
+      <div id="year"><h1>2026</h1>
+        <ul>
+          <li><a href="2026/schedule1011122026.html">10月.11月.12月</a></li>
+        </ul>
+      </div>
+    </body></html>
+    """
+    q4_2026_html = """
+    <div id="headline"><div id="article"><a href="../program/do/past2026.html">過去</a></div></div>
+    """
+    q1_2027_html = """
+    <div id="headline"><div id="article"><a href="../program/ga/garrel2027.html">ガレル</a></div></div>
+    """
+    past_prog_html = """
+    <h2>2026年12月15日（火）―19日（土）</h2>
+    <p><span class="date">12月19日（土）</span></p>
+    <table class="schedule"><tr><td>15:00</td><td><span class="futo">『過去の作品』</span></td></tr></table>
+    """
+    garrel_html = """
+    <h2>2027年1月26日（火）〜1月30日（土）［5日間］</h2>
+    <p><span class="date">1月26日（火）</span></p>
+    <table class="schedule">
+      <tr>
+        <td>17:10</td>
+        <td><span class="futo">『内なる傷痕』</span>［60分］+<span class="futo">『アタノール』</span>［20分］</td>
+      </tr>
+      <tr>
+        <td>19:00</td>
+        <td><span class="futo">『孤高』</span>［82分］</td>
+      </tr>
+    </table>
+    <p><span class="date">1月30日（土）</span></p>
+    <table class="schedule">
+      <tr>
+        <td>18:00</td>
+        <td>
+          <span class="futo">『内なる傷痕』</span>［60分］<br>
+          <span class="futo">フィリップ・ガレル監督マスタークラス</span>（オンライン）<br>
+          フランス語―日本語逐次通訳
+        </td>
+      </tr>
+    </table>
+    """
+
+    def fake_fetch(url):
+        if url.endswith("schedule.html"):
+            return BeautifulSoup(index_html, "html.parser")
+        if "schedule1011122026" in url:
+            return BeautifulSoup(q4_2026_html, "html.parser")
+        if "schedule0102032027" in url:
+            return BeautifulSoup(q1_2027_html, "html.parser")
+        if "past2026" in url:
+            return BeautifulSoup(past_prog_html, "html.parser")
+        if "garrel2027" in url:
+            return BeautifulSoup(garrel_html, "html.parser")
+        return None
+
+    monkeypatch.setattr(athenee, "_fetch_soup", fake_fetch)
+    all_rows = athenee._collect_all_showings(date(2026, 12, 23))
+    future_rows = sorted(
+        (r["date_text"], r["showtime"], r["movie_title"])
+        for r in all_rows
+        if r["date_text"] >= "2026-12-23"
+    )
+    assert future_rows == [
+        ("2027-01-26", "17:10", "アタノール"),
+        ("2027-01-26", "17:10", "内なる傷痕"),
+        ("2027-01-26", "19:00", "孤高"),
+        ("2027-01-30", "18:00", "内なる傷痕"),
+    ]
+    # Must NOT claim the cinema is dark when next quarter's screenings are already posted.
+    assert athenee.current_closure_reason(today=date(2026, 12, 23)) is None
+
+
+def test_jinbocho_feature_page_recovers_transposed_month_typo_and_strips_letter_prefix(monkeypatch):
+    from bs4 import BeautifulSoup
+    from cinema_modules import jinbocho_theatre_module as jinbocho
+
+    assert jinbocho._extract_film_number_and_title("A.『学生ロマンス 若き日』") == (None, "『学生ロマンス 若き日』")
+    assert jinbocho._extract_film_number_and_title("B.『和製喧嘩友達』") == (None, "『和製喧嘩友達』")
+    assert jinbocho._extract_film_number_and_title("E.T.") == (None, "E.T.")
+
+    feature_html = """
+    <html><body>
+      <header class="featureHead">
+        <p>次回上映 2027/01/04(月)～01/15(金)</p>
+        <h1>新春特番 泣いて笑って！ あっぱれ新春喜劇2027</h1>
+      </header>
+      <article class="filmBlock">
+        <h3 class="filmBlock__title">A.『学生ロマンス 若き日』</h3>
+        <p class="filmBlock__sub"><span>1929(S4)年</span> / <span>1時間43分</span></p>
+        <ul class="filmTimes__list">
+          <li>01/09（土）13:30　演奏：神﨑／活弁：坂本</li>
+          <li>01/10（日）13:15　演奏：神﨑</li>
+          <li>10/11（祝）13:30　 演奏：神﨑／活弁：坂本</li>
+          <li>08/25（水）14:00　 範囲外エラー</li>
+        </ul>
+      </article>
+      <article class="filmBlock">
+        <h3 class="filmBlock__title">B.『和製喧嘩友達』</h3>
+        <ul class="filmTimes__list">
+          <li>01/09（土）13:30</li>
+          <li>01/11（祝）13:30</li>
+        </ul>
+      </article>
+    </body></html>
+    """
+    monkeypatch.setattr(jinbocho, "fetch_soup", lambda _u: BeautifulSoup(feature_html, "html.parser"))
+    rows = jinbocho._parse_feature_page(
+        "https://www.shogakukan.co.jp/jinbocho-theater/features/2027-01-04_shinshun_kigeki.html"
+    )
+    by_title = {}
+    for r in rows:
+        by_title.setdefault(r["movie_title"], []).append((r["date_text"], r["showtime"]))
+    assert sorted(by_title["『学生ロマンス 若き日』"]) == [
+        ("2027-01-09", "13:30"),
+        ("2027-01-10", "13:15"),
+        ("2027-01-11", "13:30"),
+    ]
+    assert sorted(by_title["『和製喧嘩友達』"]) == [
+        ("2027-01-09", "13:30"),
+        ("2027-01-11", "13:30"),
+    ]
+
+    # Year-crossing feature window assigns next year to January slots.
+    cross_html = """
+    <html><body>
+      <header class="featureHead">
+        <p>2026/12/26(土)～01/08(金)</p>
+        <h1>年末年始特集</h1>
+      </header>
+      <article class="filmBlock">
+        <h3 class="filmBlock__title">1.『年越し映画』</h3>
+        <ul class="filmTimes__list">
+          <li>12/28（月）12:00</li>
+          <li>01/05（火）14:00</li>
+        </ul>
+      </article>
+    </body></html>
+    """
+    monkeypatch.setattr(jinbocho, "fetch_soup", lambda _u: BeautifulSoup(cross_html, "html.parser"))
+    cross_rows = jinbocho._parse_feature_page(
+        "https://www.shogakukan.co.jp/jinbocho-theater/features/2026-12-26_newyear.html"
+    )
+    assert sorted((r["date_text"], r["showtime"]) for r in cross_rows) == [
+        ("2026-12-28", "12:00"),
+        ("2027-01-05", "14:00"),
+    ]
+
+
+def test_eiga_detail_director_ignores_sidebar_ads_when_staff_lacks_director(monkeypatch):
+    from bs4 import BeautifulSoup
+    from cinema_modules import eiga_prefecture_module as eiga_pref
+
+    no_director_html = """
+    <html><body>
+      <main>
+        <article>
+          <div class="movie-details">
+            <p class="data">1952年製作／88分／日本配給：東宝</p>
+            <section id="staff-cast">
+              <dl class="movie-staff">
+                <dt>演出</dt><dd>小田基義</dd>
+                <dt>脚本</dt><dd>八住利雄</dd>
+              </dl>
+            </section>
+          </div>
+        </article>
+        <aside>
+          <div class="special-box">
+            <p class="txt">タランティーノ脚本×フィンチャー監督×ブラピ主演の事件作</p>
+          </div>
+        </aside>
+      </main>
+    </body></html>
+    """
+    with_director_html = """
+    <html><body>
+      <main>
+        <article>
+          <div class="movie-details">
+            <section id="staff-cast">
+              <dl class="movie-staff">
+                <dt>監督</dt><dd>坂上香</dd>
+              </dl>
+            </section>
+          </div>
+        </article>
+        <aside>
+          <div class="special-box">
+            <p class="txt">タランティーノ脚本×フィンチャー監督×ブラピ主演の事件作</p>
+          </div>
+        </aside>
+      </main>
+    </body></html>
+    """
+    monkeypatch.setattr(eiga_pref, "REQUEST_DELAY_SEC", 0)
+    monkeypatch.setattr(eiga_pref, "_get_soup", lambda _u, _s: BeautifulSoup(no_director_html, "html.parser"))
+    details_no_dir = eiga_pref._extract_movie_details(
+        object(), "https://eiga.com/movie/73717/", "73717", {}, "Eiga.com Tokyo"
+    )
+    assert details_no_dir["director"] == ""
+
+    monkeypatch.setattr(eiga_pref, "_get_soup", lambda _u, _s: BeautifulSoup(with_director_html, "html.parser"))
+    details_with_dir = eiga_pref._extract_movie_details(
+        object(), "https://eiga.com/movie/106804/", "106804", {}, "Eiga.com Tokyo"
+    )
+    assert details_with_dir["director"] == "坂上香"
+
+
+
 
 
 

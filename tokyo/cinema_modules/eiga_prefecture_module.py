@@ -183,23 +183,39 @@ def _extract_movie_details(
         if country_match:
             details["country"] = country_match.group(1)
 
-    director = ""
-    for dt in soup.find_all("dt"):
-        if "監督" in dt.get_text(strip=True):
-            dd = dt.find_next_sibling("dd")
-            if dd:
-                director = dd.get_text(" ", strip=True)
-                break
-    if not director:
-        text = soup.get_text(" ", strip=True)
-        match = re.search(r"監督\s*([^\s/]+)", text)
-        if match:
-            director = match.group(1)
+    director = _extract_director_from_soup(soup)
     details["director"] = director
 
     cache[movie_id] = details
     time.sleep(REQUEST_DELAY_SEC)
     return details
+
+
+def _extract_director_from_soup(soup: BeautifulSoup) -> str:
+    """Extract the film director from the movie's own credit section, ignoring sidebar ads/news."""
+    scope = (
+        soup.select_one("#staff-cast")
+        or soup.select_one(".movie-staff")
+        or soup.select_one(".movie-details")
+        or soup.select_one("article")
+    )
+    dt_root = scope or soup
+    for dt in dt_root.find_all("dt"):
+        if "監督" in dt.get_text(strip=True):
+            dd = dt.find_next_sibling("dd")
+            if dd:
+                return dd.get_text(" ", strip=True)
+
+    if scope is None:
+        return ""
+    text = scope.get_text(" ", strip=True)
+    match = re.search(r"(?:^|[\s／/:：])監督[:：\s]+([^\s/×]+)", text)
+    if not match:
+        return ""
+    candidate = match.group(1).strip()
+    if any(marker in candidate for marker in ("×", "主演", "脚本", "公開", "配信", "最新作")):
+        return ""
+    return candidate
 
 
 def discover_prefecture_theaters(pref_id: str, session: requests.Session) -> List[Dict[str, str]]:

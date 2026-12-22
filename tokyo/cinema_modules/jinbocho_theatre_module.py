@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+from datetime import date, timedelta
 import re
 import sys
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 from urllib.parse import urljoin
 
 import requests
@@ -82,6 +83,12 @@ def _extract_film_number_and_title(raw_title: str) -> tuple[Optional[int], str]:
         number = _normalize_number_token(m.group(1))
         cleaned = m.group(2).strip()
         return number, cleaned
+
+    # Strip single-letter feature label prefixes like "A.『...』" / "B.『...』"
+    # without touching real titles such as "E.T." or "L.A. Confidential".
+    alpha_m = re.match(r"^\s*[A-Za-zＡ-Ｚａ-ｚ][\.．)）]\s*([『「].*)$", title)
+    if alpha_m:
+        return None, alpha_m.group(1).strip()
 
     return None, title
 
@@ -609,7 +616,113 @@ def _parse_program_page(program_slug: str = "fujimura") -> List[Dict]:
     return results
 
 
-def _extract_showings_from_feature_text(text: str, default_year: Optional[int]) -> List[Dict[str, str]]:
+def _extract_feature_date_range(
+    soup: BeautifulSoup, default_year: Optional[int]
+) -> Optional[Tuple[date, date]]:
+    """Parse the declared feature screening window from .featureHead (e.g. '2027/01/04(月)～01/15(金)')."""
+    head = soup.select_one(".featureHead, .featurePeriod, header")
+    if not head:
+        return None
+    text = clean_text(_normalize_schedule_line(head.get_text(" ", strip=True)))
+    if not text:
+        return None
+
+    m = re.search(
+        r"(?:(?P<y1>(?:19|20)\d{2})\s*[/.年]\s*)?"
+        r"(?P<m1>\d{1,2})\s*[/.月]\s*(?P<d1>\d{1,2})\s*日?"
+        r"(?:\s*[（(][^）)]*[）)])?"
+        r"\s*[～〜~\-－―–—]\s*"
+        r"(?:(?P<y2>(?:19|20)\d{2})\s*[/.年]\s*)?"
+        r"(?:(?P<m2>\d{1,2})\s*[/.月]\s*)?"
+        r"(?P<d2>\d{1,2})\s*日?",
+        text,
+    )
+    if not m:
+        return None
+
+    y1 = int(m.group("y1")) if m.group("y1") else default_year
+    if not y1:
+        return None
+    m1 = int(m.group("m1"))
+    d1 = int(m.group("d1"))
+    m2 = int(m.group("m2")) if m.group("m2") else m1
+    d2 = int(m.group("d2"))
+    y2 = int(m.group("y2")) if m.group("y2") else y1
+
+    try:
+        start_dt = date(y1, m1, d1)
+        end_dt = date(y2, m2, d2)
+    except ValueError:
+        return None
+
+    if end_dt < start_dt and not m.group("y2"):
+        try:
+            end_dt = date(y1 + 1, m2, d2)
+        except ValueError:
+            return None
+
+    if end_dt < start_dt:
+        return None
+    return start_dt, end_dt
+
+
+def _resolve_feature_slot_date(
+    month: int,
+    day: int,
+    default_year: Optional[int],
+    feature_range: Optional[Tuple[date, date]] = None,
+) -> Optional[str]:
+    """Resolve a feature slot's M/D against the feature window, recovering transposed month typos."""
+    if not default_year and not feature_range:
+        return _format_iso_date(None, month, day)
+
+    if feature_range:
+        start_dt, end_dt = feature_range
+        candidate_years = list(dict.fromkeys([start_dt.year, end_dt.year]))
+        for yr in candidate_years:
+            try:
+                cand = date(yr, month, day)
+            except ValueError:
+                continue
+            if start_dt <= cand <= end_dt:
+                return cand.isoformat()
+
+        # Recover obvious transposed two-digit month typos (e.g. "10/11" for "01/11")
+        # when the swapped month lands squarely inside the declared feature window.
+        swapped_month = int(f"{month:02d}"[::-1])
+        if swapped_month != month and 1 <= swapped_month <= 12:
+            for yr in candidate_years:
+                try:
+                    swapped = date(yr, swapped_month, day)
+                except ValueError:
+                    continue
+                if start_dt <= swapped <= end_dt:
+                    return swapped.isoformat()
+
+        # Reject dates far outside the feature's own screening window so source typos
+        # cannot publish bogus screenings months in the future.
+        padded_start = start_dt - timedelta(days=7)
+        padded_end = end_dt + timedelta(days=7)
+        for yr in candidate_years:
+            try:
+                cand = date(yr, month, day)
+            except ValueError:
+                continue
+            if padded_start <= cand <= padded_end:
+                return cand.isoformat()
+        return None
+
+    try:
+        return date(default_year, month, day).isoformat()
+    except ValueError:
+        return None
+
+
+def _extract_showings_from_feature_text(
+    text: str,
+    default_year: Optional[int],
+    feature_range: Optional[Tuple[date, date]] = None,
+) -> List[Dict[str, str]]:
     entries: List[Dict[str, str]] = []
     line = clean_text(_normalize_schedule_line(text))
     if not line:
@@ -619,9 +732,12 @@ def _extract_showings_from_feature_text(text: str, default_year: Optional[int]) 
         month = int(m.group(1))
         day = int(m.group(2))
         showtime = m.group(3)
+        date_text = _resolve_feature_slot_date(month, day, default_year, feature_range)
+        if not date_text:
+            continue
         entries.append(
             {
-                "date_text": _format_iso_date(default_year, month, day),
+                "date_text": date_text,
                 "showtime": showtime,
             }
         )
@@ -636,6 +752,7 @@ def _parse_feature_page(feature_url: str) -> List[Dict]:
 
     page_text = soup.get_text(" ", strip=True)
     default_year = _extract_program_year(feature_url) or _extract_program_year(page_text)
+    feature_range = _extract_feature_date_range(soup, default_year)
 
     h1 = soup.select_one("h1")
     program_title = clean_text(h1.get_text(" ", strip=True)) if h1 else ""
@@ -679,7 +796,7 @@ def _parse_feature_page(feature_url: str) -> List[Dict]:
         slot_lines = [li.get_text(" ", strip=True) for li in film.select(".filmTimes__list li")]
         showings: List[Dict[str, str]] = []
         for slot in slot_lines:
-            showings.extend(_extract_showings_from_feature_text(slot, default_year))
+            showings.extend(_extract_showings_from_feature_text(slot, default_year, feature_range))
 
         if not showings:
             continue
