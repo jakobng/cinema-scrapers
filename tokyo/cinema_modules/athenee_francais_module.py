@@ -162,112 +162,145 @@ def _parse_program_page(url: str, year_context: int) -> List[Dict]:
                 if re.search(r'トーク|対談|講演|講義|オンライントーク|シンポジウム', col_text):
                     continue
                 
-                # Title is often in span.futo or just text
-                futo = title_col.find('span', class_='futo')
-                if futo:
-                    movie_title = _clean_text(futo.get_text())
+                # Title is often in span.futo or just text.
+                # Double bills list multiple quoted titles (<span class="futo">『A』</span>+<span class="futo">『B』</span>),
+                # while post-screening masterclasses use an unquoted <span class="futo"> after the quoted film title.
+                futos = title_col.find_all('span', class_='futo')
+                quoted_titles: List[str] = []
+                for futo_tag in futos:
+                    futo_text = _clean_text(futo_tag.get_text())
+                    q_match = re.fullmatch(r'『([^『』]+)』', futo_text)
+                    if q_match:
+                        cleaned_q = _clean_text(q_match.group(1))
+                        if cleaned_q:
+                            quoted_titles.append(cleaned_q)
+
+                if quoted_titles:
+                    movie_titles = quoted_titles
                 else:
-                    movie_title = col_text
-                
-                # Strip brackets if present: 『タイトル』 -> タイトル
-                movie_title = re.sub(r'^『(.*?)』$', r'\1', movie_title)
-                
-                # Additional metadata might be in div#informationad
-                # For simplicity, we just take the title and basic info
-                
-                showings.append({
-                    "cinema_name": CINEMA_NAME,
-                    "movie_title": movie_title,
-                    "date_text": date_obj.isoformat(),
-                    "showtime": time_str,
-                    "detail_page_url": url,
-                    "director": "", # Optional enrichment
-                    "year": "",
-                    "country": "",
-                    "runtime_min": "",
-                    "synopsis": "",
-                    "movie_title_en": ""
-                })
+                    if futos:
+                        movie_title = _clean_text(futos[0].get_text())
+                    else:
+                        movie_title = col_text
+                    # Strip brackets if present: 『タイトル』 -> タイトル
+                    movie_title = re.sub(r'^『(.*?)』$', r'\1', movie_title)
+                    movie_titles = [movie_title] if movie_title else []
+
+                for movie_title in movie_titles:
+                    showings.append({
+                        "cinema_name": CINEMA_NAME,
+                        "movie_title": movie_title,
+                        "date_text": date_obj.isoformat(),
+                        "showtime": time_str,
+                        "detail_page_url": url,
+                        "director": "",  # Optional enrichment
+                        "year": "",
+                        "country": "",
+                        "runtime_min": "",
+                        "synopsis": "",
+                        "movie_title_en": ""
+                    })
 
     return showings
 
+QUARTER_PATTERNS = (
+    "1月.2月.3月",
+    "4月.5月.6月",
+    "7月.8月.9月",
+    "10月.11月.12月",
+)
+
+
+def _quarter_targets(today: date) -> List[tuple[int, str]]:
+    """Return (year, label) pairs for the current quarter and the next quarter."""
+    q_idx = (today.month - 1) // 3
+    next_q_idx = (q_idx + 1) % 4
+    next_year = today.year + (1 if q_idx == 3 else 0)
+    return [
+        (today.year, QUARTER_PATTERNS[q_idx]),
+        (next_year, QUARTER_PATTERNS[next_q_idx]),
+    ]
+
+
 def _collect_all_showings(today: date) -> Optional[List[Dict]]:
-    """Collect all parsed showings (past and future) from the current quarter index."""
+    """Collect all parsed showings (past and future) from the current and next quarter indexes."""
     print(f"INFO: [{CINEMA_NAME}] Fetching index: {SCHEDULE_INDEX_URL}")
     soup = _fetch_soup(SCHEDULE_INDEX_URL)
     if not soup:
         return None
 
     all_showings: List[Dict] = []
-    current_year = today.year
-    current_month = today.month
-    
-    # Find links to quarterly schedules
-    # They are in div#year blocks
+
+    # Find links to quarterly schedules in div#year blocks.
     year_divs = soup.find_all('div', id='year')
-    target_quarter_link = None
-    target_year = current_year
-    
-    # Quarterly labels: "1月.2月.3月", "4月.5月.6月", "7月.8月.9月", "10月.11月.12月"
-    if 1 <= current_month <= 3: quarter_pattern = "1月.2月.3月"
-    elif 4 <= current_month <= 6: quarter_pattern = "4月.5月.6月"
-    elif 7 <= current_month <= 9: quarter_pattern = "7月.8月.9月"
-    else: quarter_pattern = "10月.11月.12月"
+    quarter_links: List[tuple[str, int]] = []
+    seen_quarters: set[str] = set()
 
-    for ydiv in year_divs:
-        h1 = ydiv.find('h1')
-        if not h1: continue
-        year_text = _clean_text(h1.get_text())
-        if str(current_year) in year_text:
-            links = ydiv.find_all('a')
-            for a in links:
-                if quarter_pattern in _clean_text(a.get_text()):
-                    target_quarter_link = urljoin(SCHEDULE_INDEX_URL, a['href'])
-                    target_year = current_year
-                    break
-        if target_quarter_link: break
+    for q_year, quarter_pattern in _quarter_targets(today):
+        for ydiv in year_divs:
+            h1 = ydiv.find('h1')
+            if not h1:
+                continue
+            year_text = _clean_text(h1.get_text())
+            if str(q_year) in year_text:
+                for a in ydiv.find_all('a', href=True):
+                    if quarter_pattern in _clean_text(a.get_text()):
+                        q_url = urljoin(SCHEDULE_INDEX_URL, a['href'])
+                        if q_url not in seen_quarters:
+                            seen_quarters.add(q_url)
+                            quarter_links.append((q_url, q_year))
+                        break
 
-    if not target_quarter_link and year_divs:
-        first_a = year_divs[0].find('a')
+    if not quarter_links and year_divs:
+        first_a = year_divs[0].find('a', href=True)
         if first_a:
-            target_quarter_link = urljoin(SCHEDULE_INDEX_URL, first_a['href'])
+            fallback_year = today.year
             year_h1 = year_divs[0].find('h1')
             if year_h1:
                 m = re.search(r'(\d{4})', year_h1.get_text())
-                if m: target_year = int(m.group(1))
+                if m:
+                    fallback_year = int(m.group(1))
+            quarter_links.append((urljoin(SCHEDULE_INDEX_URL, first_a['href']), fallback_year))
 
-    if not target_quarter_link:
+    if not quarter_links:
         print(f"WARN: [{CINEMA_NAME}] No quarterly schedule link found.")
         return None
 
-    print(f"INFO: [{CINEMA_NAME}] Fetching quarter: {target_quarter_link}")
-    q_soup = _fetch_soup(target_quarter_link)
-    if not q_soup:
-        return None
+    # Map program_url -> quarter year context while preserving discovery order.
+    program_links: Dict[str, int] = {}
+    fetched_any_quarter = False
 
-    # Program pages are linked in div#headline div#article
-    program_links = []
-    headline = q_soup.find('div', id='headline')
-    if headline:
-        articles = headline.find_all('div', id='article')
-        for art in articles:
-            a = art.find('a', href=re.compile(r'/program/'))
-            if a:
-                program_links.append(urljoin(target_quarter_link, a['href']))
+    for q_url, q_year in quarter_links:
+        print(f"INFO: [{CINEMA_NAME}] Fetching quarter: {q_url}")
+        q_soup = _fetch_soup(q_url)
+        if not q_soup:
+            continue
+        fetched_any_quarter = True
+
+        # Program pages are linked in div#headline div#article
+        headline = q_soup.find('div', id='headline')
+        if headline:
+            articles = headline.find_all('div', id='article')
+            for art in articles:
+                a = art.find('a', href=re.compile(r'/program/'))
+                if a:
+                    p_url = urljoin(q_url, a['href'])
+                    program_links.setdefault(p_url, q_year)
+
+    if not fetched_any_quarter:
+        return None
 
     # Also check the schedule.html page itself as it sometimes lists upcoming events
     articles_index = soup.find_all('div', id='article')
     for art in articles_index:
         a = art.find('a', href=re.compile(r'/program/'))
         if a:
-            program_links.append(urljoin(SCHEDULE_INDEX_URL, a['href']))
+            p_url = urljoin(SCHEDULE_INDEX_URL, a['href'])
+            program_links.setdefault(p_url, today.year)
 
-    # Deduplicate program links
-    program_links = list(set(program_links))
-    
-    for p_url in program_links:
+    for p_url, p_year in program_links.items():
         print(f"INFO: [{CINEMA_NAME}] Scoping program: {p_url}")
-        showings = _parse_program_page(p_url, target_year)
+        showings = _parse_program_page(p_url, p_year)
         all_showings.extend(showings)
 
     return all_showings
