@@ -84178,6 +84178,35 @@
     "status": "accepted",
     "updated_at": "2026-07-14T23:21:51.340211+00:00"
   },
+  "メモリードア::::96::yoshiokato": {
+    "candidate": {
+      "director": "加藤悦生",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "93",
+      "score": 1,
+      "support": 0,
+      "title": "メモリードア",
+      "url": "https://filmarks.com/movies/126476",
+      "year": "2026"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "メモリードア",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A1%E3%83%A2%E3%83%AA%E3%83%BC%E3%83%89%E3%82%A2",
+    "status": "review",
+    "updated_at": "2026-12-23T02:20:18.194273+00:00"
+  },
   "メリリーウィーロールアロング::2025::145::こだわりの実物大トロイの木馬も！オデュッセイア新場面写真一挙公開": {
     "candidate": {
       "director": "マリア・フリードマン",
