@@ -1214,6 +1214,86 @@ def test_eiga_detail_director_ignores_sidebar_ads_when_staff_lacks_director(monk
     assert details_with_dir["director"] == "坂上香"
 
 
+def test_cinemart_matches_event_screening_and_quoted_lineup_details():
+    from cinema_modules import cinemart_shinjuku_module as cm
+
+    assert cm._get_title_key("ヘヴィ･トリップ 応援上映！") == "ヘヴィ・トリップ"
+    assert cm._get_title_key("極悪レミー 1日限定上映") == cm._get_title_key("極悪レミー ※１日限定追悼上映")
+    assert cm._get_title_key("妖怪、化物をひろう 上映前舞台挨拶") == cm._get_title_key("妖怪、化物をひろう")
+    assert cm._get_title_key("BEGOTTEN 日本最速先行《暗闇反復上映》") == cm._get_title_key(
+        "『BEGOTTEN（原題）』 日本最速先行 ≪暗闇反復上映≫"
+    )
+
+    cache = {
+        cm._get_title_key("ヘヴィ・トリップ／俺たち崖っぷち北欧メタル！【応援上映！】"): {
+            "director": "ユッカ・ヴィドゥグレン",
+            "detail_page_url": "https://www.cinemart.co.jp/theater/shinjuku/movie/002221.html",
+        },
+        cm._get_title_key("別の映画／パート1"): {"detail_page_url": "https://example.test/1"},
+        cm._get_title_key("別の映画／パート2"): {"detail_page_url": "https://example.test/2"},
+    }
+    matched = cm._lookup_details(cm._get_title_key("ヘヴィ･トリップ 応援上映！"), cache)
+    assert matched["detail_page_url"] == "https://www.cinemart.co.jp/theater/shinjuku/movie/002221.html"
+    assert matched["director"] == "ユッカ・ヴィドゥグレン"
+    # Ambiguous prefix match must return empty dict rather than guessing.
+    assert cm._lookup_details(cm._get_title_key("別の映画"), cache) == {}
+
+
+def test_eiga_tokyo_and_kanagawa_director_ignore_sidebar_ads(monkeypatch):
+    from bs4 import BeautifulSoup
+    from cinema_modules import eiga_kanagawa_module as eiga_kana
+    from cinema_modules import eiga_tokyo_module as eiga_tokyo
+
+    no_director_html = """
+    <html><body>
+      <main>
+        <article>
+          <div class="movie-details">
+            <p class="data">1949年製作／93分／日本配給：東宝</p>
+            <section id="staff-cast">
+              <dl class="movie-staff">
+                <dt>演出</dt><dd>倉田文人</dd>
+              </dl>
+            </section>
+          </div>
+        </article>
+        <aside>
+          <div class="special-box">
+            <p class="txt">タランティーノ脚本×フィンチャー監督×ブラピ主演の事件作</p>
+          </div>
+        </aside>
+      </main>
+    </body></html>
+    """
+    with_director_html = """
+    <html><body>
+      <main>
+        <article>
+          <div class="movie-details">
+            <section id="staff-cast">
+              <dl class="movie-staff">
+                <dt>監督</dt><dd>野村芳太郎</dd>
+              </dl>
+            </section>
+          </div>
+        </article>
+        <aside>
+          <div class="special-box">
+            <p class="txt">タランティーノ脚本×フィンチャー監督×ブラピ主演の事件作</p>
+          </div>
+        </aside>
+      </main>
+    </body></html>
+    """
+    for mod in (eiga_tokyo, eiga_kana):
+        monkeypatch.setattr(mod, "REQUEST_DELAY_SEC", 0)
+        monkeypatch.setattr(mod, "_get_soup", lambda _u, _s: BeautifulSoup(no_director_html, "html.parser"))
+        assert mod._extract_movie_details(object(), "https://eiga.com/movie/73717/", "73717", {})["director"] == ""
+        monkeypatch.setattr(mod, "_get_soup", lambda _u, _s: BeautifulSoup(with_director_html, "html.parser"))
+        assert mod._extract_movie_details(object(), "https://eiga.com/movie/790716/", "790716", {})["director"] == "野村芳太郎"
+
+
+
 
 
 
