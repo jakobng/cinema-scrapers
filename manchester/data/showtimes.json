@@ -446,37 +446,6 @@
   },
   {
     "cinema_name": "Everyman Manchester",
-    "movie_title": "Avengers: Doomsday",
-    "movie_title_en": "Avengers: Doomsday",
-    "date_text": "2026-12-23",
-    "showtime": "10:00",
-    "detail_page_url": "https://www.everymancinema.com/film-listing/269068",
-    "booking_url": "",
-    "director": "Joe Russo, Anthony Russo",
-    "year": "2026",
-    "country": "",
-    "runtime_min": "151",
-    "synopsis": "Beloved heroes from three distinct universes as they’re set on a deadly collision course and face an existential threat unlike anything they’ve ever encountered.\n\nPSE Warning: Avengers: Doomsday contains several sequences with flashing lights that may affect those who are susceptible to photosensitive epilepsy or have other photosensitivities.",
-    "format_tags": [
-      "Auditorium.Comfort.ReservedSeating",
-      "Format.Projection.Digital"
-    ],
-    "tmdb_id": 1003596,
-    "tmdb_title": "Avengers: Doomsday",
-    "tmdb_original_title": "Avengers: Doomsday",
-    "tmdb_backdrop_path": "/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
-    "tmdb_poster_path": "/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg",
-    "tmdb_overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-    "runtime": 151,
-    "genres": [
-      "Science Fiction",
-      "Action",
-      "Adventure"
-    ],
-    "vote_average": 0.0
-  },
-  {
-    "cinema_name": "Everyman Manchester",
     "movie_title": "Dune: Part Three",
     "movie_title_en": "Dune: Part Three",
     "date_text": "2026-12-23",
@@ -581,7 +550,8 @@
     "synopsis": "",
     "format_tags": [
       "Auditorium.Comfort.ReservedSeating",
-      "Format.Projection.Digital"
+      "Format.Projection.Digital",
+      "Internal.Data.AlmostSoldOut"
     ],
     "tmdb_id": 1567605,
     "tmdb_title": "Ebenezer",
@@ -5116,31 +5086,6 @@
       "Fantasy"
     ],
     "vote_average": 8.0
-  },
-  {
-    "cinema_name": "HOME Manchester",
-    "movie_title": "La Bola Negra",
-    "movie_title_en": "La Bola Negra",
-    "date_text": "2026-12-23",
-    "showtime": "14:45",
-    "detail_page_url": "https://homemcr.org/whats-on/la-bola-negra-15-4kvw",
-    "director": "Javier Ambrossi",
-    "year": "2026",
-    "country": "",
-    "runtime_min": "159",
-    "synopsis": "A genre-defying queer epic, rooted in the legacy of beloved writer Federico García Lorca, this is majestic and original filmmaking.",
-    "tmdb_id": 1422041,
-    "tmdb_title": "LA BOLA NEGRA",
-    "tmdb_original_title": "La bola negra",
-    "tmdb_backdrop_path": "/bDsmYvrzto7xrEwqDpLC3SPhn9A.jpg",
-    "tmdb_poster_path": "/jT5SR5qc9KvVg7HUEmjMWEUYMce.jpg",
-    "tmdb_overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
-    "runtime": 159,
-    "genres": [
-      "Drama",
-      "War"
-    ],
-    "vote_average": 8.1
   },
   {
     "cinema_name": "HOME Manchester",
