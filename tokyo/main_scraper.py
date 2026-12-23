@@ -285,7 +285,7 @@ report = ScrapeReport()
 # could rescue previously-unmatched titles. On the next run the scraper drops the
 # cached "not found" (null) entries once so they are re-searched with the better
 # query (see reset_stale_tmdb_nulls). Confirmed matches are always preserved.
-CLEAN_TITLE_VERSION = 8
+CLEAN_TITLE_VERSION = 9
 
 
 def clean_title_for_tmdb(title: str) -> str:
@@ -333,14 +333,16 @@ def clean_title_for_tmdb(title: str) -> str:
         r"\s*(?:完全版|ディレクターズ・?カット(?:版)?|Director's Cut|DC版)\s*$",
         r"\s*(?:上映[前後]?)?舞台挨拶(?:付き?|あり)?(?:先行上映|上映)?\s*$",
         r"\s*バリアフリー上映\s*$",
+        r"\s*(?:発声可能|無発声)?(?:応援|絶叫|爆音|先行|特別|追悼)上映[！!]*\s*$",
+        r"\s*(?:[※＊*]\s*)?(?:[0-9０-９]+日|クリスマス)?限定(?:追悼|記念)?上映[！!]*\s*$",
         # Trailing version annotations, e.g. "（long version）" / "（オリジナル版）".
         r"\s*[（(]\s*(?:long|short|full|original|theatrical|extended|uncut|remastered|restored)\s*(?:version|ver\.?|cut|edition)?\s*[)）]\s*$",
         r"\s*[（(](?:ロング|ショート|オリジナル|劇場|完全)?(?:バージョン|ヴァージョン|版)[)）]\s*$",
         # Trailing re-release year annotation, e.g. "サムライ（1967）" / "罠(1949)".
         r"\s*[（(]\s*(?:19|20)\d{2}\s*[)）]\s*$",
         r"\s*(?:字幕|吹替)\s*$",
-        # Anniversary suffixes: "25周年特別版", "公開20周年記念", "10周年記念上映".
-        r"\s*(?:公開)?\d+周年(?:記念|特別)*(?:版|上映|上映版)?\s*$",
+        # Anniversary suffixes: "25周年特別版", "公開20周年記念", "劇場公開10周年記念上映".
+        r"\s*(?:劇場公開|公開)?\d+周年(?:記念|特別)*(?:版|上映|上映版)?\s*$",
         r"\s*(?:公開\d+周年記念版|\d+周年記念版|\d+周年記念)\s*$",
         r"\s*(?:復刻版|再上映)\s*$",
         # Require whitespace before single-letter "G" so English words like "Leg" are untouched.

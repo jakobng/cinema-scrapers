@@ -69,9 +69,17 @@ def _get_title_key(raw_title: str) -> str:
     # Normalise wave-dash variants alongside NFKC punctuation/width folding
     title = title.replace("〜", "~")
 
-    # Drop bracketed notes like 【4K上映】, 『…』, 《…》, （…）
-    # (The content itself is almost never part of the "base" film title.)
-    title = re.sub(r'[【《「『〈(（][^】》」』〉)）]*[】》」』〉)）]', '', title)
+    # Drop annotation brackets like 【4K上映】, 《暗闇反復上映》, ≪…≫, （原題）
+    # while preserving film titles wrapped in quotation brackets 『…』 / 「…」.
+    for bracket_pat in (
+        r"【[^】]*】",
+        r"《[^》]*》",
+        r"≪[^≫]*≫",
+        r"〈[^〉]*〉",
+        r"\([^()]*\)",
+    ):
+        title = re.sub(bracket_pat, "", title)
+    title = title.replace("『", "").replace("』", "").replace("「", "").replace("」", "")
 
     # Remove common suffix-style annotations (formats, events, etc.)
     suffix_patterns = [
@@ -80,7 +88,9 @@ def _get_title_key(raw_title: str) -> str:
         r"(レストア版)$",
         r"(字幕版|吹替版|日本語吹替版)$",
         r"(上映後トークショー.*)$",
-        r"(舞台挨拶.*)$",
+        r"(?:上映[前後])?(舞台挨拶.*)$",
+        r"(?:発声可能|無発声)?(?:応援|絶叫)上映.*$",
+        r"(?:※\s*)?(?:\d+日)?限定(?:追悼|記念)?上映.*$",
         r"(特別上映.*)$",
         r"(先行上映.*)$",
     ]
@@ -96,6 +106,28 @@ def _get_title_key(raw_title: str) -> str:
         title = title.replace(suffix, "")
 
     return _clean_text(title)
+
+
+def _lookup_details(title_key: str, details_cache: Dict[str, Dict]) -> Dict:
+    """Looks up movie details by exact key or unique separator-delimited prefix."""
+    if not title_key:
+        return {}
+    if title_key in details_cache:
+        return details_cache[title_key]
+    if len(title_key) < 4:
+        return {}
+    matches = []
+    for key, value in details_cache.items():
+        if len(key) < 4:
+            continue
+        if (
+            key.startswith(title_key + "/")
+            or key.startswith(title_key + " ")
+            or title_key.startswith(key + "/")
+            or title_key.startswith(key + " ")
+        ):
+            matches.append(value)
+    return matches[0] if len(matches) == 1 else {}
 
 
 def _fetch_soup(url: str, attempts: int = 2) -> Optional[BeautifulSoup]:
@@ -316,7 +348,7 @@ def scrape_cinemart_shinjuku(max_days: int = 7) -> List[Dict]:
                 
                 raw_title = _clean_text(title_jp_tag.text)
                 title_key = _get_title_key(raw_title)
-                details = details_cache.get(title_key, {})
+                details = _lookup_details(title_key, details_cache)
 
                 for schedule in panel.select("div.movie-schedule"):
                     showtime = _clean_text(schedule.select_one(".movie-schedule-begin").text)

@@ -78,6 +78,12 @@ SHOULD_CLEAN = {
     "雷電／【同時併映】『Ovis Aries』（邦題『羊』）": "雷電",
     # Presenter/organizer bracket (【主催:...】) after a restoration suffix must strip both.
     "白痴デジタルリマスター版【主催:神奈川独立映画館】": "白痴",
+    # Unbracketed trailing event/limited screening suffixes and theatrical-release anniversaries.
+    "ヘヴィ･トリップ 応援上映！": "ヘヴィ･トリップ",
+    "『老人Z』4Kリマスター 先行上映": "老人Z",
+    "極悪レミー 1日限定上映": "極悪レミー",
+    "ラブ・アクチュアリー\u30004Kデジタルリマスター\u3000クリスマス限定上映": "ラブ・アクチュアリー",
+    "人生フルーツ 劇場公開10周年記念上映": "人生フルーツ",
 }
 
 # Titles that must pass through UNCHANGED (no over-stripping of real titles).
@@ -314,6 +320,76 @@ def test_normalize_and_merge_dedupes_organizer_and_leading_prefix_variants():
     assert len(by_slot[("テスト映画館", "2026-12-21", "14:00")]) == 2
     assert len(by_slot[("テスト映画館", "2026-12-21", "16:00")]) == 2
     assert len(by_slot[("テスト映画館", "2026-12-21", "18:00")]) == 2
+
+
+def test_normalize_and_merge_dedupes_unbracketed_event_screening_variants():
+    assert m._normalize_title_for_match("ヘヴィ･トリップ 応援上映！") == "ヘヴィ トリップ"
+    assert m._normalize_title_for_match("極悪レミー 1日限定上映") == "極悪レミー"
+
+    eiga = [
+        {
+            "cinema_name": "シネマート新宿",
+            "date_text": "2026-12-27",
+            "showtime": "16:15",
+            "movie_title": "ヘヴィ・トリップ\u3000俺たち崖っぷち北欧メタル！",
+            "detail_page_url": "https://eiga.com/movie/89997/",
+        },
+        {
+            "cinema_name": "シネマート新宿",
+            "date_text": "2026-12-28",
+            "showtime": "20:50",
+            "movie_title": "極悪レミー",
+            "detail_page_url": "https://eiga.com/movie/55590/",
+        },
+        {
+            "cinema_name": "テスト映画館",
+            "date_text": "2026-12-27",
+            "showtime": "19:00",
+            "movie_title": "ヘヴィ・トリップ",
+            "detail_page_url": "https://eiga.com/movie/89997/",
+        },
+    ]
+    legacy = [
+        {
+            "cinema_name": "シネマート新宿",
+            "date_text": "2026-12-27",
+            "showtime": "16:15",
+            "movie_title": "ヘヴィ･トリップ 応援上映！",
+            "screen_name": "スクリーン1",
+            "cinema_site_url": "https://www.cinemart.co.jp/theater/shinjuku/",
+            "detail_page_url": "https://www.cinemart.co.jp/theater/shinjuku/movie/002221.html",
+        },
+        {
+            "cinema_name": "シネマート新宿",
+            "date_text": "2026-12-28",
+            "showtime": "20:50",
+            "movie_title": "極悪レミー 1日限定上映",
+            "screen_name": "スクリーン2",
+            "cinema_site_url": "https://www.cinemart.co.jp/theater/shinjuku/",
+        },
+        # Sequel must stay separate.
+        {
+            "cinema_name": "テスト映画館",
+            "date_text": "2026-12-27",
+            "showtime": "19:00",
+            "movie_title": "ヘヴィ・トリップ2 応援上映！",
+            "cinema_site_url": "https://example.test/",
+        },
+    ]
+
+    merged = m._merge_eiga_with_legacy(eiga, legacy)
+    assert len(merged) == 4
+    by_slot = {}
+    for r in merged:
+        by_slot.setdefault((r["cinema_name"], r["date_text"], r["showtime"]), []).append(r)
+    heavy = by_slot[("シネマート新宿", "2026-12-27", "16:15")]
+    assert len(heavy) == 1
+    assert heavy[0]["screen_name"] == "スクリーン1"
+    assert heavy[0]["cinema_site_url"] == "https://www.cinemart.co.jp/theater/shinjuku/"
+    lemmy = by_slot[("シネマート新宿", "2026-12-28", "20:50")]
+    assert len(lemmy) == 1
+    assert lemmy[0]["screen_name"] == "スクリーン2"
+    assert len(by_slot[("テスト映画館", "2026-12-27", "19:00")]) == 2
 
 
 if __name__ == "__main__":

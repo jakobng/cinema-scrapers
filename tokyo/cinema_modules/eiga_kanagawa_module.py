@@ -10,6 +10,11 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+try:
+    from cinema_modules.eiga_prefecture_module import _extract_director_from_soup
+except ModuleNotFoundError:
+    from eiga_prefecture_module import _extract_director_from_soup
+
 BASE_URL = "https://eiga.com"
 KANAGAWA_PREF_ID = "14"
 THEATER_LIST_URL = f"{BASE_URL}/theater/{KANAGAWA_PREF_ID}/"
@@ -179,19 +184,7 @@ def _extract_movie_details(
         if country_match:
             details["country"] = country_match.group(1)
 
-    director = ""
-    for dt in soup.find_all("dt"):
-        if "監督" in dt.get_text(strip=True):
-            dd = dt.find_next_sibling("dd")
-            if dd:
-                director = dd.get_text(" ", strip=True)
-                break
-    if not director:
-        text = soup.get_text(" ", strip=True)
-        match = re.search(r"監督\s*([^\s/]+)", text)
-        if match:
-            director = match.group(1)
-    details["director"] = director
+    details["director"] = _extract_director_from_soup(soup)
 
     cache[movie_id] = details
     time.sleep(REQUEST_DELAY_SEC)
