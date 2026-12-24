@@ -1293,6 +1293,86 @@ def test_eiga_tokyo_and_kanagawa_director_ignore_sidebar_ads(monkeypatch):
         assert mod._extract_movie_details(object(), "https://eiga.com/movie/790716/", "790716", {})["director"] == "野村芳太郎"
 
 
+def test_laputa_sc_html_skips_closure_and_responsive_date_cells(monkeypatch):
+    import datetime as dt
+    from bs4 import BeautifulSoup
+    from cinema_modules import laputa_asagaya_module as laputa
+
+    sc_html = """
+    <html><body>
+      <table class="sc_table">
+        <tr>
+          <td class="item2 m-display" rowspan="3">12<br>月</td>
+          <td class="item1">27<span class="px10">(日)</span> ～30<span class="px10">(水)</span></td>
+          <td>13:00-14:27<br><a href="sakuhin5.html#46"><span class="futoji">昭和枯れすすき</span></a><br><span class="px10">（87分）</span></td>
+          <td class="blnk">&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="item1 lastBlock" rowspan="2">31<span class="px10">(木)</span> ～1<span class="px10">(金)</span></td>
+          <td class="item1 lastBlockS" rowspan="2">31<span class="px10">(木)</span> ～1.1<span class="px10">(金)</span></td>
+          <td rowspan="2" colspan="5" class="lastCell">休館日</td>
+        </tr>
+        <tr class="lastMonth">
+          <td class="item2 m-display">1月</td>
+        </tr>
+      </table>
+    </body></html>
+    """
+    monkeypatch.setattr(laputa, "_fetch_soup", lambda _u: BeautifulSoup(sc_html, "html.parser"))
+    monkeypatch.setattr(laputa, "_fetch_rich_metadata", lambda _u: {"movie_title": "昭和枯れすすき", "runtime_min": 87})
+
+    rows = laputa._scrape_program_schedule_page(
+        "http://www.laputa-jp.com/laputa/program/nomurayoshitaro/sc.html",
+        dt.date(2026, 12, 25),
+    )
+    titles = {r["movie_title"] for r in rows}
+    assert titles == {"昭和枯れすすき"}
+    assert {r["date_text"] for r in rows} == {"2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30"}
+    assert all(r["showtime"] == "13:00" for r in rows)
+
+
+def test_laputa_sc_html_keeps_real_screening_after_duplicate_responsive_date_cell(monkeypatch):
+    import datetime as dt
+    from bs4 import BeautifulSoup
+    from cinema_modules import laputa_asagaya_module as laputa
+
+    sc_html = """
+    <html><body>
+      <table class="sc_table">
+        <tr>
+          <td class="item2 m-display" rowspan="2">12<br>月</td>
+          <td class="item1 lastBlock" rowspan="2">31<span class="px10">(木)</span> ～2<span class="px10">(土)</span></td>
+          <td class="item1 lastBlockS" rowspan="2">31<span class="px10">(木)</span> ～1.2<span class="px10">(土)</span></td>
+          <td rowspan="2">13:00-14:27<br><span class="futoji">昭和枯れすすき</span><br><span class="px10">（87分）</span></td>
+        </tr>
+        <tr class="lastMonth">
+          <td class="item2 m-display">1月</td>
+        </tr>
+      </table>
+    </body></html>
+    """
+    monkeypatch.setattr(laputa, "_fetch_soup", lambda _u: BeautifulSoup(sc_html, "html.parser"))
+    rows = laputa._scrape_program_schedule_page(
+        "http://www.laputa-jp.com/laputa/program/nomurayoshitaro/sc.html",
+        dt.date(2026, 12, 25),
+    )
+    assert {(r["date_text"], r["showtime"], r["movie_title"]) for r in rows} == {
+        ("2026-12-31", "13:00", "昭和枯れすすき"),
+        ("2027-01-01", "13:00", "昭和枯れすすき"),
+        ("2027-01-02", "13:00", "昭和枯れすすき"),
+    }
+
+
+def test_laputa_is_junk_rejects_closure_and_date_range_labels_but_keeps_numeric_titles():
+    from cinema_modules import laputa_asagaya_module as laputa
+
+    for junk in ("休館日", "休館", "臨時休館", "年末年始休館", "休館いたします", "31(木)～1.1(金)", "12/31(木)〜1/1(金)", "12月31日(木)"):
+        assert laputa._is_junk(junk), junk
+    for valid in ("昭和枯れすすき", "12人の怒れる男", "2001年宇宙の旅", "8 1/2", "2/デュオ"):
+        assert not laputa._is_junk(valid), valid
+
+
+
 
 
 
