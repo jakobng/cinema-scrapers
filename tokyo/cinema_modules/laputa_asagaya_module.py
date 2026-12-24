@@ -40,6 +40,16 @@ TIMEOUT = 20
 FETCH_ATTEMPTS = 2
 FETCH_RETRY_DELAY = 1.5
 JUNK_KEYWORDS = ["スケジュール", "会場", "特集", "休映"]
+_CLOSURE_NOTICE_RE = re.compile(r"休館|臨時休業|年末年始休業|休業日|メンテナンス(?:のため|中)?$")
+_DATE_TOKEN = (
+    r"(?:(?:1[0-2]|0?[1-9])[./／月])?(?:3[01]|[12]\d|0?[1-9])日?"
+    r"(?:\s*[（(][月火水木金土日祝][）)])?"
+)
+_DATE_RANGE_LABEL_RE = re.compile(
+    rf"^(?:{_DATE_TOKEN}\s*[～〜~・]\s*{_DATE_TOKEN}"
+    rf"|(?:1[0-2]|0?[1-9])月(?:(?:3[01]|[12]\d|0?[1-9])日?)?(?:\s*[（(][月火水木金土日祝][）)])?"
+    rf"|(?:(?:1[0-2]|0?[1-9])[./／])?(?:3[01]|[12]\d|0?[1-9])\s*[（(][月火水木金土日祝][）)])$"
+)
 
 _soup_cache: Dict[str, BeautifulSoup] = {}
 
@@ -81,9 +91,16 @@ def _fetch_soup(
 def _is_junk(text: str) -> bool:
     if not text or len(text) < 2:
         return True
-    if any(keyword in text for keyword in JUNK_KEYWORDS):
+    compact = _clean_text(text)
+    if not compact or len(compact) < 2:
         return True
-    if text.startswith("＜") or text.endswith("＞"):
+    if any(keyword in compact for keyword in JUNK_KEYWORDS):
+        return True
+    if _CLOSURE_NOTICE_RE.search(compact):
+        return True
+    if _DATE_RANGE_LABEL_RE.fullmatch(compact):
+        return True
+    if compact.startswith("＜") or compact.endswith("＞"):
         return True
     return False
 
@@ -346,12 +363,17 @@ def _scrape_program_schedule_page(url: str, today: dt.date) -> List[Dict]:
         
         for cell_info in cells[1:]:
             td = cell_info[0]
+            td_classes = set(td.get("class") or [])
+            if td_classes & {"item1", "item2", "blnk"}:
+                continue
             if not td.get_text(strip=True): continue
             
             time_raw, *_ = td.get_text("\n", strip=True).split("\n")
             showtime = _parse_time(time_raw)
             
             link_tag = td.find("a", href=re.compile(r"sakuhin\d+\.html"))
+            if not link_tag and not showtime:
+                continue
             
             movie_data = {}
             detail_url = ""
@@ -370,7 +392,7 @@ def _scrape_program_schedule_page(url: str, today: dt.date) -> List[Dict]:
                 clean_text = re.sub(r'[(（]\d+分[)）]?', '', clean_text)
                 
                 title = _clean_text(clean_text)
-                if not title: continue
+                if not title or _is_junk(title): continue
                 
                 movie_data = {"movie_title": title}
                 
@@ -379,15 +401,16 @@ def _scrape_program_schedule_page(url: str, today: dt.date) -> List[Dict]:
                 if rt_match:
                     movie_data["runtime_min"] = int(rt_match.group(1))
 
-            if not movie_data.get("movie_title"): continue
+            resolved_title = movie_data.get("movie_title") or ""
+            if not resolved_title or _is_junk(resolved_title): continue
 
             for d in dates:
                 shows.append({
-                    "movie_title": movie_data.get("movie_title"), "date_text": d.isoformat(),
+                    "movie_title": resolved_title, "date_text": d.isoformat(),
                     "showtime": showtime, "director": movie_data.get("director", ""),
                     "year": movie_data.get("year", ""), "country": None,
                     "runtime_min": movie_data.get("runtime_min"), "synopsis": None,
-                    "detail_page_url": detail_url,
+                    "detail_page_url": detail_url or url,
                 })
     if shows:
         return shows
