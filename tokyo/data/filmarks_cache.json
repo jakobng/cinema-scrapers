@@ -71956,6 +71956,35 @@
     "status": "review",
     "updated_at": "2026-10-16T16:22:35.058655+00:00"
   },
+  "ノートルダムのせむし男::1956::115::ジャンドラノワ": {
+    "candidate": {
+      "director": "ジャン・ドラノワ",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "120",
+      "score": 6,
+      "support": 1,
+      "title": "ノートルダムのせむし男／ノートルダム・ド・パリ",
+      "url": "https://filmarks.com/movies/22832",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "",
+    "query": "ノートルダムのせむし男",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%8E%E3%83%BC%E3%83%88%E3%83%AB%E3%83%80%E3%83%A0%E3%81%AE%E3%81%9B%E3%82%80%E3%81%97%E7%94%B7",
+    "status": "review",
+    "updated_at": "2026-12-26T13:07:09.925456+00:00"
+  },
   "ノーホームムーヴィー::2016::112::シャンタルアケルマン": {
     "candidate": {
       "director": "Sevinaz Evdike",
@@ -85084,6 +85113,31 @@
     "status": "review",
     "updated_at": "2026-06-30T23:38:18.333519+00:00"
   },
+  "メルヘンハニー::::::": {
+    "candidate": {
+      "director": "ゴルダン・ミヒッチ",
+      "reasons": [
+        "title_partial"
+      ],
+      "runtime": "",
+      "score": 5,
+      "support": 0,
+      "title": "メルヘン",
+      "url": "https://filmarks.com/movies/5660",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "メルヘン・ハニー",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A1%E3%83%AB%E3%83%98%E3%83%B3%E3%83%BB%E3%83%8F%E3%83%8B%E3%83%BC",
+    "status": "review",
+    "updated_at": "2026-12-26T13:07:08.009899+00:00"
+  },
   "メルヘン村探検２メルヘンハニー2本立て::2021::66::サイレントムービー": {
     "candidate": {
       "director": "ゴルダン・ミヒッチ",
@@ -90769,6 +90823,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%BB%E3%82%A2%E3%83%9D%E3%83%B3%E3%83%BB%E3%82%A2%E3%83%BB%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%81%E3%82%B7%E3%83%8D%E3%83%9E",
     "status": "review",
     "updated_at": "2026-11-13T02:54:14.964622+00:00"
+  },
+  "ワンスアポンアタイムインハリウッド::2019::162::クエンティンタランティーノ": {
+    "candidate": {
+      "director": "クエンティン・タランティーノ",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "159",
+      "score": 14,
+      "support": 2,
+      "title": "ワンス・アポン・ア・タイム・イン・ハリウッド",
+      "url": "https://filmarks.com/movies/77968",
+      "year": "2019"
+    },
+    "candidate_count": 29,
+    "filmarks_url": "https://filmarks.com/movies/77968",
+    "query": "ワンス・アポン・ア・タイム・イン・ハリウッド",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 14,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%BB%E3%82%A2%E3%83%9D%E3%83%B3%E3%83%BB%E3%82%A2%E3%83%BB%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%BB%E3%83%8F%E3%83%AA%E3%82%A6%E3%83%83%E3%83%89",
+    "status": "accepted",
+    "updated_at": "2026-12-26T13:07:06.598955+00:00"
   },
   "ワンスアポンアタイムインハーレム::2026::100::ウィリアムグリーブス": {
     "candidate": {
@@ -141932,6 +142017,31 @@
     "search_url": "https://filmarks.com/search/movies?q=%E7%A5%AD%E3%82%8A%E3%81%AE%E6%BA%96%E5%82%99",
     "status": "accepted",
     "updated_at": "2026-12-01T11:02:06.032396+00:00"
+  },
+  "福寿草::::::": {
+    "candidate": {
+      "director": "川手二郎",
+      "reasons": [
+        "title_exact"
+      ],
+      "runtime": "67",
+      "score": 10,
+      "support": 0,
+      "title": "福寿草",
+      "url": "https://filmarks.com/movies/129116",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "",
+    "query": "福寿草",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%A6%8F%E5%AF%BF%E8%8D%89",
+    "status": "review",
+    "updated_at": "2026-12-26T13:07:09.201318+00:00"
   },
   "福山市に帰ってみた::2026::58::ナカモトユウ": {
     "candidate": {
