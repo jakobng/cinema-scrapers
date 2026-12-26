@@ -248,3 +248,122 @@ def test_current_closure_reason_falls_back_to_html_archive_when_api_is_blocked(m
         ),
     )
     assert institut.current_closure_reason(today=date(2026, 12, 12)) is None
+
+
+ADVANCE_PROGRAMME_DETAIL_HTML = """
+<div class="detail-box">
+  <div class="event-box"><div class="inner">
+    <div class="wrap">
+      <div class="title-box"><p>日程</p></div>
+      <div class="text-box"><p class="text-main">2027年1月29日（金）〜2月14日（日）</p></div>
+    </div>
+    <div class="wrap">
+      <div class="title-box"><p>会場</p></div>
+      <div class="text-box"><p class="text-main">東京日仏学院エスパス・イマージュ</p></div>
+    </div>
+    <div class="wrap">
+      <div class="title-box"><p>料金</p></div>
+      <div class="text-box"><p class="text-main">
+        *2027年1/15（金）正午より<a href="https://ifjtokyo.peatix.com/events">Peatix</a>にてチケット発売予定
+      </p></div>
+    </div>
+  </div></div>
+  <div class="text-box">
+    <h2>【上映作品】</h2>
+    <p>・新学期　操行ゼロ（ジャン・ヴィゴ/1933年）</p>
+    <p>時代ごとの若者を描く特集。1時間程度のトークも予定。</p>
+  </div>
+</div>
+"""
+
+
+def test_current_closure_reason_recognises_advance_programme_without_showtimes(monkeypatch):
+    from datetime import date
+
+    upcoming_html = """
+    <main>
+      <p>東京日仏学院 / 映画</p>
+      <a class="article-item" href="https://culture.institutfrancais.jp/event/cinema202701290214">
+        <p class="title-main">特集上映《動き出す若者たち》</p>
+        <p>2028/01/29 - 02/14 東京日仏学院エスパス・イマージュ 映画</p>
+      </a>
+    </main>
+    """
+    past_html = """
+    <main>
+      <a class="article-item" href="https://culture.institutfrancais.jp/event/cinema20261117">
+        <p>2026/12/08 東京日仏学院エスパス・イマージュ 映画</p>
+      </a>
+    </main>
+    """
+    monkeypatch.setattr(institut, "fetch_event_records", lambda: [])
+
+    def fake_fetch(url):
+        if "status=status02" in url:
+            return BeautifulSoup(past_html, "html.parser")
+        if url.endswith("/event/cinema202701290214"):
+            return BeautifulSoup(ADVANCE_PROGRAMME_DETAIL_HTML, "html.parser")
+        return BeautifulSoup(upcoming_html, "html.parser")
+
+    monkeypatch.setattr(institut, "fetch_soup", fake_fetch)
+
+    reason = institut.current_closure_reason(today=date(2026, 12, 26))
+    assert reason is not None
+    assert "2027-01-29" in reason
+    assert "2026-12-08" in reason
+
+    # Self-expires once the programme's announced start date arrives.
+    assert institut.current_closure_reason(today=date(2027, 1, 29)) is None
+
+
+def test_current_closure_reason_fails_closed_when_upcoming_event_has_schedule_signals(monkeypatch):
+    from datetime import date
+
+    upcoming_html = """
+    <main>
+      <p>東京日仏学院 / 映画</p>
+      <a class="article-item" href="https://culture.institutfrancais.jp/event/cinema202701290214">
+        <p class="title-main">特集上映《動き出す若者たち》</p>
+      </a>
+    </main>
+    """
+    past_html = """
+    <main>
+      <a class="article-item" href="https://culture.institutfrancais.jp/event/cinema20261117">
+        <p>2026/12/08 東京日仏学院エスパス・イマージュ 映画</p>
+      </a>
+    </main>
+    """
+    monkeypatch.setattr(institut, "fetch_event_records", lambda: [])
+
+    def check_detail(detail_html):
+        def fake_fetch(url):
+            if "status=status02" in url:
+                return BeautifulSoup(past_html, "html.parser")
+            if url.endswith("/event/cinema202701290214"):
+                return None if detail_html is None else BeautifulSoup(detail_html, "html.parser")
+            return BeautifulSoup(upcoming_html, "html.parser")
+
+        monkeypatch.setattr(institut, "fetch_soup", fake_fetch)
+        return institut.current_closure_reason(today=date(2026, 12, 26))
+
+    # Any HH:MM time on the detail page must fail closed (never hide a parser miss).
+    assert check_detail(ADVANCE_PROGRAMME_DETAIL_HTML.replace("</h2>", "</h2><p>開映 14:00</p>")) is None
+    # Any Japanese clock hour (e.g. 18時) must also fail closed.
+    assert check_detail(ADVANCE_PROGRAMME_DETAIL_HTML.replace("</h2>", "</h2><p>18時より上映</p>")) is None
+    # Any individual Peatix event link must fail closed.
+    assert check_detail(
+        ADVANCE_PROGRAMME_DETAIL_HTML.replace(
+            "https://ifjtokyo.peatix.com/events",
+            "https://ifjtokyo.peatix.com/event/4999999",
+        )
+    ) is None
+    # Any PDF schedule link must fail closed.
+    assert check_detail(
+        ADVANCE_PROGRAMME_DETAIL_HTML.replace(
+            "</h2>",
+            '</h2><p><a href="https://culture.institutfrancais.jp/uploads/timetable.pdf">スケジュールPDF</a></p>',
+        )
+    ) is None
+    # Unreachable detail page must fail closed.
+    assert check_detail(None) is None
