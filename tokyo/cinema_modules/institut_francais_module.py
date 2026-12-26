@@ -36,6 +36,12 @@ DATE_TIME_RE = re.compile(
     r"[^\d]{0,20}"
     r"(?P<hour>\d{1,2})\s*[:：]\s*(?P<minute>\d{2}|[oO]0)"
 )
+TIME_SIGNAL_RE = re.compile(
+    r"(?:\d{1,2}\s*[:：]\s*(?:\d{2}|[oO]0))|(?<!\d)(?:[01]?\d|2[0-3])\s*時(?!間|代|期)"
+)
+EVENT_BOX_START_DATE_RE = re.compile(
+    r"(20\d{2})\s*(?:年|[./])\s*(\d{1,2})\s*(?:月|[./])\s*(\d{1,2})\s*(?:日)?"
+)
 
 
 def clean_text(text: str) -> str:
@@ -345,6 +351,69 @@ def _archive_card_dates(text: str) -> List[date]:
     return dates
 
 
+def _unscheduled_upcoming_start_date(card, today_date: date) -> Optional[date]:
+    """Return a future start date iff an upcoming card is an advance teaser with no showtimes.
+
+    Fails closed (returns None) whenever the detail page is unreachable, lacks the
+    expected .detail-box/.event-box structure, has already started, or contains any
+    showtime/clock-hour text, individual Peatix event link, or PDF schedule link.
+    """
+    event_url = card.get("href")
+    if not event_url:
+        link_tag = card.select_one("a[href]")
+        event_url = link_tag.get("href") if link_tag else None
+    if not event_url:
+        return None
+    event_url = urljoin(BASE_ORIGIN, event_url)
+    if urlparse(event_url).netloc != urlparse(BASE_ORIGIN).netloc:
+        return None
+    if not EVENT_URL_RE.search(urlparse(event_url).path):
+        return None
+
+    detail_soup = fetch_soup(event_url)
+    if detail_soup is None:
+        return None
+    detail_box = detail_soup.select_one(".detail-box")
+    if detail_box is None or not detail_soup.select(".event-box .wrap"):
+        return None
+    if not _page_mentions_tokyo(detail_soup):
+        return None
+
+    start_date: Optional[date] = None
+    for wrap in detail_soup.select(".event-box .wrap"):
+        label = wrap.select_one(".title-box")
+        if not label or clean_text(label.get_text()) not in {"日程", "日時", "会期", "開催日"}:
+            continue
+        text_box = wrap.select_one(".text-box")
+        schedule_text = clean_text(text_box.get_text(" ", strip=True)) if text_box else ""
+        match = EVENT_BOX_START_DATE_RE.search(schedule_text)
+        if match:
+            try:
+                start_date = date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+            except ValueError:
+                return None
+            break
+
+    if start_date is None or start_date <= today_date:
+        return None
+
+    detail_text = clean_text(detail_box.get_text(" ", strip=True))
+    if TIME_SIGNAL_RE.search(detail_text):
+        return None
+
+    for link in detail_box.select("a[href]"):
+        href = (link.get("href") or "").strip().lower()
+        if "peatix.com/event/" in href:
+            return None
+        if urlparse(href).path.endswith(".pdf"):
+            return None
+
+    if scrape_event_page(event_url, "", soup=detail_soup):
+        return None
+
+    return start_date
+
+
 def _html_archive_closure_reason(today_date: date) -> Optional[str]:
     """Fallback empty-programme check when XServer blocks /wp-json/ from CI."""
     upcoming_soup = fetch_soup(BASE_URL)
@@ -354,9 +423,16 @@ def _html_archive_closure_reason(today_date: date) -> Optional[str]:
     upcoming_text = clean_text(upcoming_soup.get_text(" ", strip=True))
     if "東京日仏学院" not in upcoming_text or "映画" not in upcoming_text:
         return None
-    if upcoming_soup.select(".article-item"):
-        return None
-    if not upcoming_soup.select_one(".no-result") and "見つかりませんでした" not in upcoming_text:
+
+    upcoming_cards = upcoming_soup.select(".article-item")
+    upcoming_starts: List[date] = []
+    if upcoming_cards:
+        for card in upcoming_cards:
+            start = _unscheduled_upcoming_start_date(card, today_date)
+            if start is None:
+                return None
+            upcoming_starts.append(start)
+    elif not upcoming_soup.select_one(".no-result") and "見つかりませんでした" not in upcoming_text:
         return None
 
     past_soup = fetch_soup(PAST_EVENTS_URL)
@@ -376,6 +452,14 @@ def _html_archive_closure_reason(today_date: date) -> Optional[str]:
     latest_date = max(parsed_dates)
     if latest_date >= today_date or (today_date - latest_date).days > 90:
         return None
+
+    if upcoming_starts:
+        next_start = min(upcoming_starts)
+        return (
+            "Official Tokyo cinema archive lists only advance programme(s) "
+            f"starting {next_start.isoformat()} with no screening times published yet "
+            f"(latest listed: {latest_date.isoformat()})."
+        )
 
     return (
         "Official Tokyo cinema archive lists no upcoming screenings "
