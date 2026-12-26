@@ -6560,6 +6560,35 @@
     "status": "accepted",
     "updated_at": "2026-09-17T00:35:20.196908+00:00"
   },
+  "dr.mabuse,derspieler::1922::272::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "187",
+      "score": 11,
+      "support": 1,
+      "title": "ドクトル・マブゼ",
+      "url": "https://filmarks.com/movies/30379",
+      "year": ""
+    },
+    "candidate_count": 26,
+    "filmarks_url": "",
+    "query": "Dr. Mabuse, der Spieler",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=Dr.%20Mabuse%2C%20der%20Spieler",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:32.974178+00:00"
+  },
   "dreamondreamoff::2025::64::daliborbaric": {
     "candidate": {
       "director": "イ・ビョンホン",
@@ -12939,6 +12968,35 @@
     "search_url": "https://filmarks.com/search/movies?q=LIGHT%20%26%20RIGHT%2C%20LIGHT%E3%80%8F%E3%80%8EInterlude",
     "status": "review",
     "updated_at": "2026-06-18T00:04:56.986880+00:00"
+  },
+  "liliom::1934::117::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_partial",
+        "runtime",
+        "director"
+      ],
+      "runtime": "117",
+      "score": 13,
+      "support": 2,
+      "title": "リリオム",
+      "url": "https://filmarks.com/movies/3320",
+      "year": ""
+    },
+    "candidate_count": 23,
+    "filmarks_url": "",
+    "query": "Liliom",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime",
+      "director"
+    ],
+    "score": 13,
+    "search_url": "https://filmarks.com/search/movies?q=Liliom",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:34.387978+00:00"
   },
   "liliom::1934::118::フリッツラング": {
     "candidate": {
@@ -24418,6 +24476,35 @@
     "search_url": "https://filmarks.com/search/movies?q=Spione",
     "status": "review",
     "updated_at": "2026-07-20T23:25:16.477490+00:00"
+  },
+  "spione::1928::150::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "127",
+      "score": 11,
+      "support": 1,
+      "title": "スピオーネ",
+      "url": "https://filmarks.com/movies/20486",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "Spione",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=Spione",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:37.123644+00:00"
   },
   "spione::1928::40::フリッツラング": {
     "candidate": {
@@ -38036,6 +38123,33 @@
     "status": "accepted",
     "updated_at": "2026-09-16T00:27:10.124255+00:00"
   },
+  "さまよえる絵::::67::": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime"
+      ],
+      "runtime": "67",
+      "score": 13,
+      "support": 1,
+      "title": "さまよえる絵",
+      "url": "https://filmarks.com/movies/65188",
+      "year": ""
+    },
+    "candidate_count": 22,
+    "filmarks_url": "https://filmarks.com/movies/65188",
+    "query": "さまよえる絵",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime"
+    ],
+    "score": 13,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%95%E3%81%BE%E3%82%88%E3%81%88%E3%82%8B%E7%B5%B5",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:27.271224+00:00"
+  },
   "さようなら十七歳再會十七歳::::::": {
     "candidate": {
       "director": "今関あきよし",
@@ -45935,6 +46049,33 @@
     "status": "review",
     "updated_at": "2026-12-05T03:50:08.198936+00:00"
   },
+  "アメリカンゲリラインフィリピン::::105::": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_partial",
+        "runtime_near"
+      ],
+      "runtime": "106",
+      "score": 6,
+      "support": 1,
+      "title": "アメリカン・ゲリラ・イン・フィリピン／アイ・シャル・リターン",
+      "url": "https://filmarks.com/movies/26931",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "",
+    "query": "アメリカン・ゲリラ・イン・フィリピン",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_near"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%BB%E3%82%B2%E3%83%AA%E3%83%A9%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%BB%E3%83%95%E3%82%A3%E3%83%AA%E3%83%94%E3%83%B3",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:28.684676+00:00"
+  },
   "アメリカンストーリーズ食事家族哲学::1988::90::シャンタルアケルマン": {
     "candidate": {
       "director": "シャンタル・アケルマン",
@@ -48214,6 +48355,31 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%A4%E3%83%B3%E3%83%87%E3%82%A3%E3%82%A2%E3%83%BB%E3%82%BD%E3%83%B3%E3%82%B0",
     "status": "accepted",
     "updated_at": "2026-06-08T23:36:12.827669+00:00"
+  },
+  "インドの霊廟::::240::": {
+    "candidate": {
+      "director": "ウーリー・ロメル",
+      "reasons": [
+        "title_partial"
+      ],
+      "runtime": "",
+      "score": 5,
+      "support": 0,
+      "title": "霊廟",
+      "url": "https://filmarks.com/movies/67433",
+      "year": ""
+    },
+    "candidate_count": 18,
+    "filmarks_url": "",
+    "query": "インドの霊廟",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%A4%E3%83%B3%E3%83%89%E3%81%AE%E9%9C%8A%E5%BB%9F",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:22.680320+00:00"
   },
   "インビジブルハーフ::2025::106::西山将貴": {
     "candidate": {
@@ -65443,6 +65609,37 @@
     "status": "accepted",
     "updated_at": "2026-06-29T23:25:54.727208+00:00"
   },
+  "タンポポ::1985::115::伊丹十三": {
+    "candidate": {
+      "director": "伊丹十三",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "115",
+      "score": 21,
+      "support": 3,
+      "title": "タンポポ",
+      "url": "https://filmarks.com/movies/35297",
+      "year": "1985"
+    },
+    "candidate_count": 4,
+    "filmarks_url": "https://filmarks.com/movies/35297",
+    "query": "タンポポ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%BF%E3%83%B3%E3%83%9D%E3%83%9D",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:16.577311+00:00"
+  },
   "ターナー、光に愛を求めて::2014::150::マイクリー": {
     "candidate": {
       "director": "マイク・リー",
@@ -71233,6 +71430,33 @@
     "status": "review",
     "updated_at": "2026-06-16T23:59:23.007894+00:00"
   },
+  "ニーベルンゲン::::276::": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch"
+      ],
+      "runtime": "115",
+      "score": 1,
+      "support": 0,
+      "title": "ニーベルンゲン／ジークフリート",
+      "url": "https://filmarks.com/movies/20733",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "",
+    "query": "ニーベルンゲン",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%8B%E3%83%BC%E3%83%99%E3%83%AB%E3%83%B3%E3%82%B2%E3%83%B3",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:47.131826+00:00"
+  },
   "ヌーヴェルヴァーグ::1990::106::リチャードリンクレイター": {
     "candidate": {
       "director": "リチャード・リンクレイター",
@@ -72555,6 +72779,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%8F%E3%83%A0%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%82%B4%E3%83%BC%E3%82%BA%E3%83%BB%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9",
     "status": "review",
     "updated_at": "2026-10-20T01:20:04.287236+00:00"
+  },
+  "ハラキリ::::86::": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch"
+      ],
+      "runtime": "80",
+      "score": 6,
+      "support": 0,
+      "title": "ハラキリ",
+      "url": "https://filmarks.com/movies/64950",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "",
+    "query": "ハラキリ",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%8F%E3%83%A9%E3%82%AD%E3%83%AA",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:23.878992+00:00"
   },
   "ハルバーシュタットの埋蔵金::2024::115::ナーチャブルンクホルスト": {
     "candidate": {
@@ -76260,6 +76511,33 @@
     "status": "review",
     "updated_at": "2026-12-19T00:41:57.215476+00:00"
   },
+  "フィレンツェのペスト::::102::": {
+    "candidate": {
+      "director": "サミュエル・A・テイラー",
+      "reasons": [
+        "title_miss",
+        "runtime"
+      ],
+      "runtime": "102",
+      "score": -7,
+      "support": 1,
+      "title": "テンペスト",
+      "url": "https://filmarks.com/movies/36787",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "フィレンツェのペスト",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime"
+    ],
+    "score": -7,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%95%E3%82%A3%E3%83%AC%E3%83%B3%E3%83%84%E3%82%A7%E3%81%AE%E3%83%9A%E3%82%B9%E3%83%88",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:20.143291+00:00"
+  },
   "フォートレイルズ限界を超えてゆけ::::106::ロビンリー": {
     "candidate": {
       "director": "ロビン・リー",
@@ -77131,6 +77409,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%96%E3%83%AB%E3%83%BC%E3%82%92%E7%AC%91%E3%81%88%E3%82%8B%E3%81%9D%E3%81%AE%E6%97%A5%E3%81%BE%E3%81%A7",
     "status": "accepted",
     "updated_at": "2026-07-28T23:31:18.345182+00:00"
+  },
+  "ブルーガーディニア::1953::89::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_partial",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "90",
+      "score": 11,
+      "support": 2,
+      "title": "青いガーディニア／ブルー・ガーディニア",
+      "url": "https://filmarks.com/movies/45138",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "ブルー・ガーディニア",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_near",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%BB%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%83%8B%E3%82%A2",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:38.411251+00:00"
   },
   "ブルークリスマス::1978::133::岡本喜八": {
     "candidate": {
@@ -82066,6 +82373,35 @@
     "status": "accepted",
     "updated_at": "2026-08-19T22:54:12.896599+00:00"
   },
+  "マンハント::2017::102::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "106",
+      "score": 11,
+      "support": 1,
+      "title": "マン・ハント",
+      "url": "https://filmarks.com/movies/29391",
+      "year": ""
+    },
+    "candidate_count": 34,
+    "filmarks_url": "",
+    "query": "マンハント",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%9E%E3%83%B3%E3%83%8F%E3%83%B3%E3%83%88",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:45.508430+00:00"
+  },
   "マンハント::2017::106::フリッツラング": {
     "candidate": {
       "director": "フリッツ・ラング",
@@ -84086,6 +84422,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%A0%E3%83%BC%E3%83%B3%E3%83%95%E3%83%AA%E3%83%BC%E3%83%88",
     "status": "accepted",
     "updated_at": "2026-09-11T00:17:15.173584+00:00"
+  },
+  "ムーンフリート::1955::87::fritzlang": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "86",
+      "score": 6,
+      "support": 1,
+      "title": "ムーンフリート",
+      "url": "https://filmarks.com/movies/32187",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "ムーンフリート",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A0%E3%83%BC%E3%83%B3%E3%83%95%E3%83%AA%E3%83%BC%E3%83%88",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:43.268329+00:00"
   },
   "メイクアップ::1985::105::中原俊": {
     "candidate": {
@@ -86306,6 +86671,31 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%83%A9%E3%82%A4%E3%83%95%E3%83%86%E3%83%BC%E3%83%97",
     "status": "review",
     "updated_at": "2026-06-20T23:35:47.523796+00:00"
+  },
+  "ライブビューイングミュージカル刀剣乱舞～真剣乱舞祭2026～::::::": {
+    "candidate": {
+      "director": "茅野イサム",
+      "reasons": [
+        "title_miss"
+      ],
+      "runtime": "172",
+      "score": -10,
+      "support": 0,
+      "title": "ミュージカル「刀剣乱舞」　真剣乱舞祭2022 4DX",
+      "url": "https://filmarks.com/movies/111778",
+      "year": "2023"
+    },
+    "candidate_count": 25,
+    "filmarks_url": "",
+    "query": "ライブビューイング ミュージカル『刀剣乱舞』 ～真剣乱舞祭2026～",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss"
+    ],
+    "score": -10,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A9%E3%82%A4%E3%83%96%E3%83%93%E3%83%A5%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB%E3%80%8E%E5%88%80%E5%89%A3%E4%B9%B1%E8%88%9E%E3%80%8F%20%EF%BD%9E%E7%9C%9F%E5%89%A3%E4%B9%B1%E8%88%9E%E7%A5%AD2026%EF%BD%9E",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:17.634161+00:00"
   },
   "ライヴアットマディソンスクエアガーデン2008::2009::90::マーティンアトキンス": {
     "candidate": {
@@ -95358,6 +95748,35 @@
     "status": "accepted",
     "updated_at": "2026-07-08T23:33:54.593509+00:00"
   },
+  "仕組まれた罠::1954::91::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "91",
+      "score": 18,
+      "support": 2,
+      "title": "仕組まれた罠",
+      "url": "https://filmarks.com/movies/45972",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "https://filmarks.com/movies/45972",
+    "query": "仕組まれた罠",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E4%BB%95%E7%B5%84%E3%81%BE%E3%82%8C%E3%81%9F%E7%BD%A0",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:21.496692+00:00"
+  },
   "他人の家::1949::101::ジョセフlマンキウィッツ": {
     "candidate": {
       "director": "ジョセフ・L・マンキウィッツ",
@@ -101735,6 +102154,35 @@
     "status": "accepted",
     "updated_at": "2026-06-29T23:25:33.371185+00:00"
   },
+  "口紅殺人事件::1956::100::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "100",
+      "score": 18,
+      "support": 2,
+      "title": "口紅殺人事件",
+      "url": "https://filmarks.com/movies/32627",
+      "year": ""
+    },
+    "candidate_count": 34,
+    "filmarks_url": "https://filmarks.com/movies/32627",
+    "query": "口紅殺人事件",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8F%A3%E7%B4%85%E6%AE%BA%E4%BA%BA%E4%BA%8B%E4%BB%B6",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:31.583589+00:00"
+  },
   "口蹄疫から生きのびた豚::2024::104::ホボムウク": {
     "candidate": {
       "director": "ホ・ボムウク",
@@ -105888,6 +106336,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%A4%96%E3%81%A8%E3%80%8F%EF%BC%8B%E3%80%8E%E9%A3%9F%E3%81%B9%E3%82%8B%E8%99%AB",
     "status": "review",
     "updated_at": "2026-06-30T23:38:22.094065+00:00"
+  },
+  "外套と短剣::::106::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "106",
+      "score": 18,
+      "support": 2,
+      "title": "外套と短剣",
+      "url": "https://filmarks.com/movies/79",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "https://filmarks.com/movies/79",
+    "query": "外套と短剣",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%A4%96%E5%A5%97%E3%81%A8%E7%9F%AD%E5%89%A3",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:41.202648+00:00"
   },
   "外套と短剣::::::フリッツラング": {
     "candidate": {
@@ -111102,6 +111579,37 @@
     "status": "accepted",
     "updated_at": "2026-06-07T05:14:11.710073+00:00"
   },
+  "小さな恋のメロディ::1971::107::warishussein": {
+    "candidate": {
+      "director": "ワリス・フセイン",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "106",
+      "score": 9,
+      "support": 2,
+      "title": "小さな恋のメロディ",
+      "url": "https://filmarks.com/movies/33581",
+      "year": "1971"
+    },
+    "candidate_count": 30,
+    "filmarks_url": "",
+    "query": "小さな恋のメロディ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": 9,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%B0%8F%E3%81%95%E3%81%AA%E6%81%8B%E3%81%AE%E3%83%A1%E3%83%AD%E3%83%87%E3%82%A3",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:48.229522+00:00"
+  },
   "小さな目撃者::1999::94::dickmaas": {
     "candidate": {
       "director": "ディック・マース",
@@ -114607,6 +115115,31 @@
     "status": "accepted",
     "updated_at": "2026-12-02T17:42:45.513119+00:00"
   },
+  "彼女をめぐる４人::::82::": {
+    "candidate": {
+      "director": "廣木隆一",
+      "reasons": [
+        "title_partial"
+      ],
+      "runtime": "",
+      "score": 5,
+      "support": 0,
+      "title": "彼女",
+      "url": "https://filmarks.com/movies/93748",
+      "year": ""
+    },
+    "candidate_count": 25,
+    "filmarks_url": "",
+    "query": "彼女をめぐる４人",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%BD%BC%E5%A5%B3%E3%82%92%E3%82%81%E3%81%90%E3%82%8B%EF%BC%94%E4%BA%BA",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:24.799617+00:00"
+  },
   "彼岸花::1958::118::小津安二郎": {
     "candidate": {
       "director": "小津安二郎",
@@ -114925,6 +115458,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%BE%A9%E8%AE%90%E3%81%AF%E4%BF%BA%E3%81%AB%E4%BB%BB%E3%81%9B%E3%82%8D",
     "status": "review",
     "updated_at": "2026-12-22T03:31:32.654004+00:00"
+  },
+  "復讐は俺に任せろ::1953::90::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_partial",
+        "runtime",
+        "director"
+      ],
+      "runtime": "90",
+      "score": 13,
+      "support": 2,
+      "title": "ビッグ・ヒート／復讐は俺に任せろ",
+      "url": "https://filmarks.com/movies/563",
+      "year": ""
+    },
+    "candidate_count": 14,
+    "filmarks_url": "",
+    "query": "復讐は俺に任せろ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime",
+      "director"
+    ],
+    "score": 13,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%BE%A9%E8%AE%90%E3%81%AF%E4%BF%BA%E3%81%AB%E4%BB%BB%E3%81%9B%E3%82%8D",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:44.590480+00:00"
   },
   "復讐鬼::::107::": {
     "candidate": {
@@ -126879,6 +127441,35 @@
     "status": "review",
     "updated_at": "2026-12-17T00:06:11.376198+00:00"
   },
+  "条理ある疑いの彼方に::1956::80::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "80",
+      "score": 18,
+      "support": 2,
+      "title": "条理ある疑いの彼方に",
+      "url": "https://filmarks.com/movies/13513",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "https://filmarks.com/movies/13513",
+    "query": "条理ある疑いの彼方に",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%9D%A1%E7%90%86%E3%81%82%E3%82%8B%E7%96%91%E3%81%84%E3%81%AE%E5%BD%BC%E6%96%B9%E3%81%AB",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:30.109726+00:00"
+  },
   "東から::1983::115::シャンタルアケルマン": {
     "candidate": {
       "director": "シャンタル・アケルマン",
@@ -137744,6 +138335,37 @@
     "status": "accepted",
     "updated_at": "2026-12-24T23:58:44.023357+00:00"
   },
+  "珈琲時光::2004::103::ホウシャオシェン": {
+    "candidate": {
+      "director": "ホウ・シャオシェン",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "103",
+      "score": 21,
+      "support": 3,
+      "title": "珈琲時光",
+      "url": "https://filmarks.com/movies/9939",
+      "year": "2004"
+    },
+    "candidate_count": 1,
+    "filmarks_url": "https://filmarks.com/movies/9939",
+    "query": "珈琲時光",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%8F%88%E7%90%B2%E6%99%82%E5%85%89",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:13.602018+00:00"
+  },
   "珍品堂主人::1960::120::豊田四郎": {
     "candidate": {
       "director": "豊田四郎",
@@ -144067,6 +144689,35 @@
     "status": "accepted",
     "updated_at": "2026-06-07T05:17:29.195878+00:00"
   },
+  "緋色の街スカーレットストリート::1945::101::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "102",
+      "score": 16,
+      "support": 2,
+      "title": "緋色の街／スカーレット・ストリート",
+      "url": "https://filmarks.com/movies/40112",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "https://filmarks.com/movies/40112",
+    "query": "緋色の街／スカーレット・ストリート",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%B7%8B%E8%89%B2%E3%81%AE%E8%A1%97%EF%BC%8F%E3%82%B9%E3%82%AB%E3%83%BC%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:35.919243+00:00"
+  },
   "緋色の街スカーレットストリート::1945::102::フリッツラング": {
     "candidate": {
       "director": "フリッツ・ラング",
@@ -148096,6 +148747,33 @@
     "status": "accepted",
     "updated_at": "2026-11-10T04:22:15.793838+00:00"
   },
+  "蜘蛛::::172::": {
+    "candidate": {
+      "director": "悪麗之助",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch"
+      ],
+      "runtime": "166",
+      "score": 6,
+      "support": 0,
+      "title": "蜘蛛",
+      "url": "https://filmarks.com/movies/6926",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "蜘蛛",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%9C%98%E8%9B%9B",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:39.830687+00:00"
+  },
   "蜘蛛巣城::1957::109::黒澤明": {
     "candidate": {
       "director": "黒澤明",
@@ -149398,6 +150076,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E8%A5%BF%E9%81%8A%E8%A8%98%EF%BD%9E%E3%81%AF%E3%81%98%E3%81%BE%E3%82%8A%E3%81%AE%E3%81%AF%E3%81%98%E3%81%BE%E3%82%8A%EF%BD%9E",
     "status": "review",
     "updated_at": "2026-08-10T23:08:54.571332+00:00"
+  },
+  "西部魂::1941::96::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "94",
+      "score": 16,
+      "support": 2,
+      "title": "西部魂",
+      "url": "https://filmarks.com/movies/7816",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "https://filmarks.com/movies/7816",
+    "query": "西部魂",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%A5%BF%E9%83%A8%E9%AD%82",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:41.984498+00:00"
   },
   "西陣の姉妹::1952::110::吉村公三郎": {
     "candidate": {
@@ -154652,6 +155359,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E9%8D%B5%20%E5%88%9D%E6%97%A5%E8%88%9E%E5%8F%B0%E6%8C%A8%E6%8B%B6",
     "status": "review",
     "updated_at": "2026-06-09T23:44:14.430661+00:00"
+  },
+  "鑑定士と顔のない依頼人::2013::131::ジュゼッペトルナトーレ": {
+    "candidate": {
+      "director": "ジュゼッペ・トルナトーレ",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "131",
+      "score": 21,
+      "support": 3,
+      "title": "鑑定士と顔のない依頼人",
+      "url": "https://filmarks.com/movies/55800",
+      "year": "2013"
+    },
+    "candidate_count": 31,
+    "filmarks_url": "https://filmarks.com/movies/55800",
+    "query": "鑑定士と顔のない依頼人",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E9%91%91%E5%AE%9A%E5%A3%AB%E3%81%A8%E9%A1%94%E3%81%AE%E3%81%AA%E3%81%84%E4%BE%9D%E9%A0%BC%E4%BA%BA",
+    "status": "accepted",
+    "updated_at": "2026-12-26T02:27:14.947371+00:00"
   },
   "長い見送り::1971::::キラムラートワ": {
     "candidate": {
@@ -160211,6 +160949,33 @@
     "status": "review",
     "updated_at": "2026-06-09T23:44:32.865049+00:00"
   },
+  "黒い吸血鬼::::90::": {
+    "candidate": {
+      "director": "カール・テオドア・ドライヤー",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch"
+      ],
+      "runtime": "82",
+      "score": 1,
+      "support": 0,
+      "title": "吸血鬼",
+      "url": "https://filmarks.com/movies/18310",
+      "year": "1932"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "黒い吸血鬼",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=%E9%BB%92%E3%81%84%E5%90%B8%E8%A1%80%E9%AC%BC",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:25.857947+00:00"
+  },
   "黒い家::1999::119::森田芳光": {
     "candidate": {
       "director": "森田芳光",
@@ -161956,6 +162721,31 @@
     "search_url": "https://filmarks.com/search/movies?q=%EF%BC%9C%E3%83%AD%E3%83%83%E3%82%AF%E3%81%AE%E6%99%82%E9%96%93%EF%BC%9E%20%E3%83%AD%E3%83%83%E3%82%AF%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%AB%E3%83%BB%E3%82%B5%E3%83%BC%E3%82%AB%E3%82%B9",
     "status": "review",
     "updated_at": "2026-08-10T23:08:58.802770+00:00"
+  },
+  "＜一日限定特別劇場上映＞sotsugyoshikiアーバンギャルドのディストピア2023特別上映＋トーク＆ライヴ::::::": {
+    "candidate": {
+      "director": "YOSHIKI",
+      "reasons": [
+        "title_miss"
+      ],
+      "runtime": "92",
+      "score": -10,
+      "support": 0,
+      "title": "YOSHIKI：UNDER THE SKY",
+      "url": "https://filmarks.com/movies/111402",
+      "year": "2023"
+    },
+    "candidate_count": 27,
+    "filmarks_url": "",
+    "query": "＜一日限定・特別劇場上映＞「SOTSUGYOSHIKI アーバンギャルドのディストピア2023 特別上映＋トーク＆ライヴ",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss"
+    ],
+    "score": -10,
+    "search_url": "https://filmarks.com/search/movies?q=%EF%BC%9C%E4%B8%80%E6%97%A5%E9%99%90%E5%AE%9A%E3%83%BB%E7%89%B9%E5%88%A5%E5%8A%87%E5%A0%B4%E4%B8%8A%E6%98%A0%EF%BC%9E%E3%80%8CSOTSUGYOSHIKI%20%E3%82%A2%E3%83%BC%E3%83%90%E3%83%B3%E3%82%AE%E3%83%A3%E3%83%AB%E3%83%89%E3%81%AE%E3%83%87%E3%82%A3%E3%82%B9%E3%83%88%E3%83%94%E3%82%A22023%20%E7%89%B9%E5%88%A5%E4%B8%8A%E6%98%A0%EF%BC%8B%E3%83%88%E3%83%BC%E3%82%AF%EF%BC%86%E3%83%A9%E3%82%A4%E3%83%B4",
+    "status": "review",
+    "updated_at": "2026-12-26T02:27:18.913129+00:00"
   },
   "＜台湾filmake‐映画に恋した3つの人生‐＞台湾ハリウッド超低予算ムービー大作戦めぐる面影、今、祖父に会う::::::台湾ハリウッドシャオリーショウ,北村豊晴超低予算ムービー大作戦リーヨウチアオめぐる面影、今、祖父に会うホアンウェンイン": {
     "candidate": {
