@@ -8368,6 +8368,35 @@
     "status": "review",
     "updated_at": "2026-11-12T03:10:30.991122+00:00"
   },
+  "gazelle::2026::100::ナディールサリバチャクサミーパイオニア": {
+    "candidate": {
+      "director": "ナーディル・サルバジャク",
+      "reasons": [
+        "title_partial",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "100",
+      "score": 3,
+      "support": 1,
+      "title": "Gazelle（原題）",
+      "url": "https://filmarks.com/movies/132019",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "Gazelle",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 3,
+    "search_url": "https://filmarks.com/search/movies?q=Gazelle",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:24.486737+00:00"
+  },
   "getcrazy::1983::92::allanarkush": {
     "candidate": {
       "director": "アラン・アーカッシュ",
@@ -11121,6 +11150,31 @@
     "status": "review",
     "updated_at": "2026-08-27T03:28:59.499868+00:00"
   },
+  "king::::::": {
+    "candidate": {
+      "director": "ペーター・カーン",
+      "reasons": [
+        "title_partial"
+      ],
+      "runtime": "72",
+      "score": 5,
+      "support": 0,
+      "title": "King Kongs Tränen（原題）",
+      "url": "https://filmarks.com/movies/92472",
+      "year": ""
+    },
+    "candidate_count": 35,
+    "filmarks_url": "",
+    "query": "KING",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial"
+    ],
+    "score": 5,
+    "search_url": "https://filmarks.com/search/movies?q=KING",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:25.836070+00:00"
+  },
   "kizuna::2026::106::川岸才門": {
     "candidate": {
       "director": "川岸才門",
@@ -13279,6 +13333,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%28LOVE%20SONG%29",
     "status": "review",
     "updated_at": "2026-12-21T00:02:53.067873+00:00"
+  },
+  "lovesong::2027::120::": {
+    "candidate": {
+      "director": "佐藤信介",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch"
+      ],
+      "runtime": "100",
+      "score": 6,
+      "support": 0,
+      "title": "LOVE SONG",
+      "url": "https://filmarks.com/movies/34804",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "(LOVE SONG)",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch"
+    ],
+    "score": 6,
+    "search_url": "https://filmarks.com/search/movies?q=%28LOVE%20SONG%29",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:35.428263+00:00"
   },
   "làbas::2006::79::シャンタルアケルマン": {
     "candidate": {
@@ -26022,6 +26103,33 @@
     "search_url": "https://filmarks.com/search/movies?q=THE%20COVER%20GIRL",
     "status": "accepted",
     "updated_at": "2026-12-01T11:01:08.898553+00:00"
+  },
+  "thecovergirl＋小林勇貴監督短編同時上映【主催神奈川独立映画館】::::::小林勇貴": {
+    "candidate": {
+      "director": "小林勇貴",
+      "reasons": [
+        "title_partial",
+        "director"
+      ],
+      "runtime": "28",
+      "score": 10,
+      "support": 1,
+      "title": "THE COVER GIRL",
+      "url": "https://filmarks.com/movies/132108",
+      "year": ""
+    },
+    "candidate_count": 26,
+    "filmarks_url": "",
+    "query": "THE COVER GIRL」＋小林勇貴監督短編同時上映【主催:神奈川独立映画館】",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "director"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=THE%20COVER%20GIRL%E3%80%8D%EF%BC%8B%E5%B0%8F%E6%9E%97%E5%8B%87%E8%B2%B4%E7%9B%A3%E7%9D%A3%E7%9F%AD%E7%B7%A8%E5%90%8C%E6%99%82%E4%B8%8A%E6%98%A0%E3%80%90%E4%B8%BB%E5%82%AC%3A%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%8B%AC%E7%AB%8B%E6%98%A0%E7%94%BB%E9%A4%A8%E3%80%91",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:29.699726+00:00"
   },
   "thedayicelandstoodstill::2025::71::pamelahogan": {
     "candidate": {
@@ -62460,6 +62568,35 @@
     "status": "review",
     "updated_at": "2026-10-21T00:50:08.909222+00:00"
   },
+  "ジュディシル贖罪のシンガーソングライター::2024::91::brianlindstrom": {
+    "candidate": {
+      "director": "アラン・ルドルフ",
+      "reasons": [
+        "title_partial",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "91",
+      "score": 3,
+      "support": 1,
+      "title": "ソングライター",
+      "url": "https://filmarks.com/movies/47546",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "ジュディ・シル 贖罪のシンガーソングライター",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 3,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B8%E3%83%A5%E3%83%87%E3%82%A3%E3%83%BB%E3%82%B7%E3%83%AB%20%E8%B4%96%E7%BD%AA%E3%81%AE%E3%82%B7%E3%83%B3%E3%82%AC%E3%83%BC%E3%82%BD%E3%83%B3%E3%82%B0%E3%83%A9%E3%82%A4%E3%82%BF%E3%83%BC",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:34.325467+00:00"
+  },
   "ジュマンジオープンワールド::2026::121::ジェイクカスダン": {
     "candidate": {
       "director": "ジェイク・カスダン",
@@ -84960,6 +85097,35 @@
     "status": "review",
     "updated_at": "2026-12-21T00:02:26.456467+00:00"
   },
+  "メトロポリス::1927::148::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "90",
+      "score": 11,
+      "support": 1,
+      "title": "メトロポリス",
+      "url": "https://filmarks.com/movies/18511",
+      "year": ""
+    },
+    "candidate_count": 27,
+    "filmarks_url": "",
+    "query": "メトロポリス",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%A1%E3%83%88%E3%83%AD%E3%83%9D%E3%83%AA%E3%82%B9",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:28.259498+00:00"
+  },
   "メモリィズ::2026::97::坂⻄未郁": {
     "candidate": {
       "director": "坂⻄未郁",
@@ -107383,6 +107549,37 @@
     "status": "accepted",
     "updated_at": "2026-06-14T23:36:12.868907+00:00"
   },
+  "大人の見る繪本生れてはみたけれど::1932::91::小津安二郎": {
+    "candidate": {
+      "director": "小津安二郎",
+      "reasons": [
+        "title_partial",
+        "year",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "90",
+      "score": 14,
+      "support": 3,
+      "title": "生れてはみたけれど",
+      "url": "https://filmarks.com/movies/100603",
+      "year": "1932"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "大人の見る繪本 生れてはみたけれど",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "year",
+      "runtime_near",
+      "director"
+    ],
+    "score": 14,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%A4%A7%E4%BA%BA%E3%81%AE%E8%A6%8B%E3%82%8B%E7%B9%AA%E6%9C%AC%20%E7%94%9F%E3%82%8C%E3%81%A6%E3%81%AF%E3%81%BF%E3%81%9F%E3%81%91%E3%82%8C%E3%81%A9",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:20.298899+00:00"
+  },
   "大人は判ってくれない::1959::100::フランソワトリュフォー": {
     "candidate": {
       "director": "フランソワ・トリュフォー",
@@ -107442,6 +107639,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%A4%A7%E5%A5%BD%E3%81%8D%20%E3%80%9C%E5%A5%88%E7%B7%92%E3%81%A1%E3%82%83%E3%82%93%E3%81%A8%E3%81%8A%E6%AF%8D%E3%81%95%E3%82%93%E3%81%AE50%E5%B9%B4%E3%80%9C",
     "status": "review",
     "updated_at": "2026-10-30T02:08:04.283323+00:00"
+  },
+  "大学の山賊たち::1960::94::岡本喜八": {
+    "candidate": {
+      "director": "岡本喜八",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "94",
+      "score": 18,
+      "support": 2,
+      "title": "大学の山賊たち",
+      "url": "https://filmarks.com/movies/26171",
+      "year": ""
+    },
+    "candidate_count": 26,
+    "filmarks_url": "https://filmarks.com/movies/26171",
+    "query": "大学の山賊たち",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%A4%A7%E5%AD%A6%E3%81%AE%E5%B1%B1%E8%B3%8A%E3%81%9F%E3%81%A1",
+    "status": "accepted",
+    "updated_at": "2026-12-27T01:35:30.914585+00:00"
   },
   "大富豪になるための正しい殺し方::2026::105::ジョンパットンフォード": {
     "candidate": {
@@ -109128,6 +109354,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%A5%B3",
     "status": "review",
     "updated_at": "2026-12-02T17:43:20.897328+00:00"
+  },
+  "女たちのミュニシパリズム::2027::90::ペヤンヌマキ": {
+    "candidate": {
+      "director": "ペヤンヌマキ",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "90",
+      "score": 21,
+      "support": 3,
+      "title": "女たちのミュニシパリズム",
+      "url": "https://filmarks.com/movies/131584",
+      "year": "2027"
+    },
+    "candidate_count": 31,
+    "filmarks_url": "https://filmarks.com/movies/131584",
+    "query": "女たちのミュニシパリズム",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%A5%B3%E3%81%9F%E3%81%A1%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%8B%E3%82%B7%E3%83%91%E3%83%AA%E3%82%BA%E3%83%A0",
+    "status": "accepted",
+    "updated_at": "2026-12-27T01:35:23.314543+00:00"
   },
   "女たちの証言－労働運動のなかの先駆的女性たち::1996::94::羽田澄子": {
     "candidate": {
@@ -117724,6 +117981,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%81%AF%E5%AD%90%E3%81%AE%E9%91%91",
     "status": "accepted",
     "updated_at": "2026-11-21T03:23:41.241792+00:00"
+  },
+  "悪の階段::1965::103::鈴木英夫": {
+    "candidate": {
+      "director": "鈴木英夫",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "104",
+      "score": 16,
+      "support": 2,
+      "title": "悪の階段",
+      "url": "https://filmarks.com/movies/37390",
+      "year": ""
+    },
+    "candidate_count": 30,
+    "filmarks_url": "https://filmarks.com/movies/37390",
+    "query": "悪の階段",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%82%AA%E3%81%AE%E9%9A%8E%E6%AE%B5",
+    "status": "accepted",
+    "updated_at": "2026-12-27T01:35:33.069024+00:00"
   },
   "悪は存在しない::2023::106::介": {
     "candidate": {
@@ -127936,6 +128222,35 @@
     "status": "accepted",
     "updated_at": "2026-11-14T02:32:31.517361+00:00"
   },
+  "東京夜話::1961::109::豊田四郎": {
+    "candidate": {
+      "director": "豊田四郎",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "108",
+      "score": 16,
+      "support": 2,
+      "title": "東京夜話",
+      "url": "https://filmarks.com/movies/3798",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "https://filmarks.com/movies/3798",
+    "query": "東京夜話",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%9D%B1%E4%BA%AC%E5%A4%9C%E8%A9%B1",
+    "status": "accepted",
+    "updated_at": "2026-12-27T01:35:31.884190+00:00"
+  },
   "東京湾::1962::82::野村芳太郎": {
     "candidate": {
       "director": "野村芳太郎",
@@ -130407,6 +130722,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%AD%BB%E5%88%91%E5%9F%B7%E8%A1%8C%E4%BA%BA%E3%82%82%E3%81%BE%E3%81%9F%E6%AD%BB%E3%81%99",
     "status": "accepted",
     "updated_at": "2026-12-21T00:02:23.772598+00:00"
+  },
+  "死刑執行人もまた死す::1943::134::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "120",
+      "score": 11,
+      "support": 1,
+      "title": "死刑執行人もまた死す",
+      "url": "https://filmarks.com/movies/11597",
+      "year": ""
+    },
+    "candidate_count": 18,
+    "filmarks_url": "",
+    "query": "死刑執行人もまた死す",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%AD%BB%E5%88%91%E5%9F%B7%E8%A1%8C%E4%BA%BA%E3%82%82%E3%81%BE%E3%81%9F%E6%AD%BB%E3%81%99",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:27.167870+00:00"
   },
   "死滅の谷::1921::40::フリッツラング": {
     "candidate": {
@@ -137976,6 +138320,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E7%8B%BC%E3%81%8C%E7%BE%8A%E3%81%AB%E6%81%8B%E3%82%92%E3%81%99%E3%82%8B%E3%81%A8%E3%81%8D",
     "status": "accepted",
     "updated_at": "2026-12-24T00:00:04.655241+00:00"
+  },
+  "猟奇的な彼女4k完全版::2027::137::": {
+    "candidate": {
+      "director": "クァク・ジェヨン",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime"
+      ],
+      "runtime": "137",
+      "score": 16,
+      "support": 2,
+      "title": "猟奇的な彼女 4K完全版",
+      "url": "https://filmarks.com/movies/131324",
+      "year": "2027"
+    },
+    "candidate_count": 35,
+    "filmarks_url": "https://filmarks.com/movies/131324",
+    "query": "猟奇的な彼女 4K完全版",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%8C%9F%E5%A5%87%E7%9A%84%E3%81%AA%E5%BD%BC%E5%A5%B3%204K%E5%AE%8C%E5%85%A8%E7%89%88",
+    "status": "accepted",
+    "updated_at": "2026-12-27T01:35:36.740233+00:00"
   },
   "猫たち0905ｲﾍﾞﾝﾄ::::::": {
     "candidate": {
@@ -151993,6 +152366,31 @@
     "search_url": "https://filmarks.com/search/movies?q=%E8%B2%B8%E9%96%93%E3%81%82%E3%82%8A",
     "status": "accepted",
     "updated_at": "2026-06-19T23:23:42.690539+00:00"
+  },
+  "賢き川::::::": {
+    "candidate": {
+      "director": "ロイス・ウェバー",
+      "reasons": [
+        "title_miss"
+      ],
+      "runtime": "85",
+      "score": -10,
+      "support": 0,
+      "title": "賢すぎる妻たち",
+      "url": "https://filmarks.com/movies/56619",
+      "year": ""
+    },
+    "candidate_count": 27,
+    "filmarks_url": "",
+    "query": "賢き川",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss"
+    ],
+    "score": -10,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%B3%A2%E3%81%8D%E5%B7%9D",
+    "status": "review",
+    "updated_at": "2026-12-27T01:35:21.763466+00:00"
   },
   "贅沢な骨::2001::105::行定勲": {
     "candidate": {

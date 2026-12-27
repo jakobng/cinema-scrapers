@@ -1,7 +1,20 @@
 {
-  "scraped_at": "2026-12-26T13:07:20+00:00",
-  "run_id": "51950295711",
-  "current_showings": 2981,
-  "current_cinemas": 51,
-  "source_issues": []
+  "scraped_at": "2026-12-27T01:35:45+00:00",
+  "run_id": "52037140325",
+  "current_showings": 2622,
+  "current_cinemas": 50,
+  "source_issues": [
+    {
+      "cinema": "Eiga.com Saitama",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Institut Francais Tokyo",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    }
+  ]
 }
