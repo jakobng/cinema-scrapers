@@ -1978,6 +1978,35 @@
     "status": "accepted",
     "updated_at": "2026-09-08T00:27:50.715867+00:00"
   },
+  "8時間の恐怖::1957::78::鈴木清太郎": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "78",
+      "score": 8,
+      "support": 1,
+      "title": "8時間の恐怖",
+      "url": "https://filmarks.com/movies/13431",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "8時間の恐怖",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=8%E6%99%82%E9%96%93%E3%81%AE%E6%81%90%E6%80%96",
+    "status": "review",
+    "updated_at": "2026-12-28T23:53:02.330851+00:00"
+  },
   "90メートル::2026::116::中川駿": {
     "candidate": {
       "director": "中川駿",
@@ -6559,6 +6588,35 @@
     "search_url": "https://filmarks.com/search/movies?q=Dorian%20Gray%20im%20Spiegel%20der%20Boulevardpresse",
     "status": "accepted",
     "updated_at": "2026-09-17T00:35:20.196908+00:00"
+  },
+  "dr.mabuse,derspieler::1922::271::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "187",
+      "score": 11,
+      "support": 1,
+      "title": "ドクトル・マブゼ",
+      "url": "https://filmarks.com/movies/30379",
+      "year": ""
+    },
+    "candidate_count": 26,
+    "filmarks_url": "",
+    "query": "Dr. Mabuse, der Spieler",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=Dr.%20Mabuse%2C%20der%20Spieler",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:35.720969+00:00"
   },
   "dr.mabuse,derspieler::1922::272::フリッツラング": {
     "candidate": {
@@ -11178,6 +11236,33 @@
     "search_url": "https://filmarks.com/search/movies?q=Killer%20of%20Sheep",
     "status": "review",
     "updated_at": "2026-08-27T03:28:59.499868+00:00"
+  },
+  "king::2026::197::シッダールトアーナンド": {
+    "candidate": {
+      "director": "シッダールト・アーナンド",
+      "reasons": [
+        "title_partial",
+        "director"
+      ],
+      "runtime": "",
+      "score": 10,
+      "support": 1,
+      "title": "King（原題）",
+      "url": "https://filmarks.com/movies/125690",
+      "year": ""
+    },
+    "candidate_count": 35,
+    "filmarks_url": "",
+    "query": "KING",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "director"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=KING",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:40.357522+00:00"
   },
   "king::::::": {
     "candidate": {
@@ -30269,6 +30354,35 @@
     "status": "review",
     "updated_at": "2026-09-10T00:23:57.760354+00:00"
   },
+  "телец::2001::94::アレクサンドルソクロフ": {
+    "candidate": {
+      "director": "アンドレイ・コンチャロフスキー",
+      "reasons": [
+        "title_miss",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "100",
+      "score": -19,
+      "support": 0,
+      "title": "最初の教師",
+      "url": "https://filmarks.com/movies/50538",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "",
+    "query": "Телец",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": -19,
+    "search_url": "https://filmarks.com/search/movies?q=%D0%A2%D0%B5%D0%BB%D0%B5%D1%86",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:43.167002+00:00"
+  },
   "яшагаюпомоскве::1964::73::ゲオルギダネリヤ": {
     "candidate": {
       "director": "アレクサンドル・ミッタ",
@@ -37695,6 +37809,35 @@
     "status": "review",
     "updated_at": "2026-07-02T23:33:46.753685+00:00"
   },
+  "くたばれ愚連隊::1960::80::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "80",
+      "score": 18,
+      "support": 2,
+      "title": "くたばれ愚連隊",
+      "url": "https://filmarks.com/movies/5023",
+      "year": ""
+    },
+    "candidate_count": 35,
+    "filmarks_url": "https://filmarks.com/movies/5023",
+    "query": "くたばれ愚連隊",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%8F%E3%81%9F%E3%81%B0%E3%82%8C%E6%84%9A%E9%80%A3%E9%9A%8A",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:57.220753+00:00"
+  },
   "くらげのうたさよならエール::::::": {
     "candidate": {
       "director": "宮田宗吉",
@@ -37780,6 +37923,35 @@
     "status": "accepted",
     "updated_at": "2026-11-21T03:24:11.960826+00:00"
   },
+  "けものの眠り::1960::85::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "85",
+      "score": 18,
+      "support": 2,
+      "title": "けものの眠り",
+      "url": "https://filmarks.com/movies/3754",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "https://filmarks.com/movies/3754",
+    "query": "けものの眠り",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%91%E3%82%82%E3%81%AE%E3%81%AE%E7%9C%A0%E3%82%8A",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:50.488442+00:00"
+  },
   "けものみち::1965::140::須川栄三": {
     "candidate": {
       "director": "須川栄三",
@@ -37808,6 +37980,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%81%91%E3%82%82%E3%81%AE%E3%81%BF%E3%81%A1",
     "status": "review",
     "updated_at": "2026-08-21T22:53:58.954948+00:00"
+  },
+  "けんかえれじい::1966::86::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "86",
+      "score": 18,
+      "support": 2,
+      "title": "けんかえれじい",
+      "url": "https://filmarks.com/movies/11356",
+      "year": ""
+    },
+    "candidate_count": 27,
+    "filmarks_url": "https://filmarks.com/movies/11356",
+    "query": "けんかえれじい",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%91%E3%82%93%E3%81%8B%E3%81%88%E3%82%8C%E3%81%98%E3%81%84",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:53:03.558314+00:00"
   },
   "こぐまとパルマ0828イベント::::::": {
     "candidate": {
@@ -45891,6 +46092,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%A2%E3%83%95%E3%82%BF%E3%83%BC%E3%83%BB%E3%82%A6%E3%82%A7%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0",
     "status": "review",
     "updated_at": "2026-11-18T03:56:09.437967+00:00"
+  },
+  "アフターオールディーズイヤーズ::2012::98::リムカーワイ": {
+    "candidate": {
+      "director": "リム・カーワイ",
+      "reasons": [
+        "title_partial",
+        "year_mismatch",
+        "runtime",
+        "director"
+      ],
+      "runtime": "98",
+      "score": 7,
+      "support": 2,
+      "title": "アフター・オール・ディーズ・イヤーズ デジタル・リマスター版",
+      "url": "https://filmarks.com/movies/125358",
+      "year": "2025"
+    },
+    "candidate_count": 29,
+    "filmarks_url": "",
+    "query": "アフター・オール・ディーズ・イヤーズ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "year_mismatch",
+      "runtime",
+      "director"
+    ],
+    "score": 7,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%A2%E3%83%95%E3%82%BF%E3%83%BC%E3%83%BB%E3%82%AA%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%87%E3%82%A3%E3%83%BC%E3%82%BA%E3%83%BB%E3%82%A4%E3%83%A4%E3%83%BC%E3%82%BA",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:46.286746+00:00"
   },
   "アフタートークセミ男僕らはみんな、平凡で天才::::::": {
     "candidate": {
@@ -56960,6 +57192,37 @@
     "status": "accepted",
     "updated_at": "2026-11-05T02:29:12.357037+00:00"
   },
+  "コロニー群体::2026::123::ヨンサンホ": {
+    "candidate": {
+      "director": "ヨン・サンホ",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director"
+      ],
+      "runtime": "123",
+      "score": 12,
+      "support": 2,
+      "title": "コロニー／群体",
+      "url": "https://filmarks.com/movies/127781",
+      "year": "2027"
+    },
+    "candidate_count": 27,
+    "filmarks_url": "https://filmarks.com/movies/127781",
+    "query": "コロニー／群体",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director"
+    ],
+    "score": 12,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B3%E3%83%AD%E3%83%8B%E3%83%BC%EF%BC%8F%E7%BE%A4%E4%BD%93",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:37.479792+00:00"
+  },
   "コント55号とミーコの絶体絶命::1971::88::野村芳太郎": {
     "candidate": {
       "director": "野村芳太郎",
@@ -61942,6 +62205,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3",
     "status": "accepted",
     "updated_at": "2026-09-05T00:12:09.113286+00:00"
+  },
+  "シークレットサンシャイン::2007::143::イチャンドン": {
+    "candidate": {
+      "director": "イ・チャンドン",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "142",
+      "score": 10,
+      "support": 2,
+      "title": "シークレット・サンシャイン",
+      "url": "https://filmarks.com/movies/30530",
+      "year": "2008"
+    },
+    "candidate_count": 35,
+    "filmarks_url": "",
+    "query": "シークレット・サンシャイン",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime_near",
+      "director"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:44.988573+00:00"
   },
   "シークレットベイビー大逆転::2026::::小栗はるひ": {
     "candidate": {
@@ -81992,6 +82286,35 @@
     "status": "accepted",
     "updated_at": "2026-06-16T00:13:17.920622+00:00"
   },
+  "マジック＆ロス::2010::80::リムカーワイ": {
+    "candidate": {
+      "director": "リム・カーワイ",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "81",
+      "score": -4,
+      "support": 2,
+      "title": "マジック&ロス",
+      "url": "https://filmarks.com/movies/16441",
+      "year": ""
+    },
+    "candidate_count": 31,
+    "filmarks_url": "",
+    "query": "マジック＆ロス",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director"
+    ],
+    "score": -4,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF%EF%BC%86%E3%83%AD%E3%82%B9",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:47.610195+00:00"
+  },
   "マジンガーz対暗黒大将軍::1974::43::西沢信孝": {
     "candidate": {
       "director": "",
@@ -101504,6 +101827,37 @@
     "status": "accepted",
     "updated_at": "2026-12-28T02:19:16.749428+00:00"
   },
+  "劇場版響け！ユーフォニアム～届けたいメロディ～::2017::105::石原立也": {
+    "candidate": {
+      "director": "小川太一",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "105",
+      "score": 11,
+      "support": 2,
+      "title": "劇場版 響け！ユーフォニアム 届けたいメロディ",
+      "url": "https://filmarks.com/movies/73239",
+      "year": "2017"
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "劇場版 響け！ユーフォニアム～届けたいメロディ～",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8A%87%E5%A0%B4%E7%89%88%20%E9%9F%BF%E3%81%91%EF%BC%81%E3%83%A6%E3%83%BC%E3%83%95%E3%82%A9%E3%83%8B%E3%82%A2%E3%83%A0%EF%BD%9E%E5%B1%8A%E3%81%91%E3%81%9F%E3%81%84%E3%83%A1%E3%83%AD%E3%83%87%E3%82%A3%EF%BD%9E",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:38.818089+00:00"
+  },
   "劇場版魔法少女まどか☆マギカ〈ワルプルギスの廻天〉::2026::120::新房昭之": {
     "candidate": {
       "director": "宮本幸裕",
@@ -114009,6 +114363,35 @@
     "status": "accepted",
     "updated_at": "2026-12-21T00:02:31.270636+00:00"
   },
+  "峠を渡る若い風::1961::85::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "85",
+      "score": 18,
+      "support": 2,
+      "title": "峠を渡る若い風",
+      "url": "https://filmarks.com/movies/11384",
+      "year": ""
+    },
+    "candidate_count": 17,
+    "filmarks_url": "https://filmarks.com/movies/11384",
+    "query": "峠を渡る若い風",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%B3%A0%E3%82%92%E6%B8%A1%E3%82%8B%E8%8B%A5%E3%81%84%E9%A2%A8",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:58.852154+00:00"
+  },
   "峠最後のサムライ::2022::114::小泉堯史": {
     "candidate": {
       "director": "小泉堯史",
@@ -116845,6 +117228,31 @@
     "status": "review",
     "updated_at": "2026-07-10T23:24:13.685842+00:00"
   },
+  "必殺仕置人第11126話::::::": {
+    "candidate": {
+      "director": "ダーレン・リン・バウズマン",
+      "reasons": [
+        "title_miss"
+      ],
+      "runtime": "97",
+      "score": -10,
+      "support": 0,
+      "title": "11:11:11",
+      "url": "https://filmarks.com/movies/53909",
+      "year": ""
+    },
+    "candidate_count": 30,
+    "filmarks_url": "",
+    "query": "必殺仕置人（第1・11・26話）",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss"
+    ],
+    "score": -10,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%BF%85%E6%AE%BA%E4%BB%95%E7%BD%AE%E4%BA%BA%EF%BC%88%E7%AC%AC1%E3%83%BB11%E3%83%BB26%E8%A9%B1%EF%BC%89",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:41.779575+00:00"
+  },
   "忍びの者::1962::104::山本薩夫": {
     "candidate": {
       "director": "山本薩夫",
@@ -118917,6 +119325,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%82%AA%E5%A4%A2%E3%81%AE%E7%B3%BB%E8%AD%9C",
     "status": "review",
     "updated_at": "2026-06-08T23:36:16.140984+00:00"
+  },
+  "悪太郎::1963::95::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "95",
+      "score": 18,
+      "support": 2,
+      "title": "悪太郎",
+      "url": "https://filmarks.com/movies/16612",
+      "year": ""
+    },
+    "candidate_count": 7,
+    "filmarks_url": "https://filmarks.com/movies/16612",
+    "query": "悪太郎",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%82%AA%E5%A4%AA%E9%83%8E",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:56.251985+00:00"
   },
   "悪徳警官::::::": {
     "candidate": {
@@ -129125,6 +129562,37 @@
     "status": "accepted",
     "updated_at": "2026-12-27T01:35:31.884190+00:00"
   },
+  "東京流れ者::1966::83::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "83",
+      "score": 21,
+      "support": 3,
+      "title": "東京流れ者",
+      "url": "https://filmarks.com/movies/19874",
+      "year": "1966"
+    },
+    "candidate_count": 23,
+    "filmarks_url": "https://filmarks.com/movies/19874",
+    "query": "東京流れ者",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%9D%B1%E4%BA%AC%E6%B5%81%E3%82%8C%E8%80%85",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:51.823550+00:00"
+  },
   "東京湾::1962::82::野村芳太郎": {
     "candidate": {
       "director": "野村芳太郎",
@@ -132090,6 +132558,35 @@
     "status": "accepted",
     "updated_at": "2026-06-19T00:14:26.760518+00:00"
   },
+  "殺しの烙印フィルム上映デジタル上映４kデジタル修復版の2k上映＝日替わり::1967::91::鈴木清順": {
+    "candidate": {
+      "director": "小津安二郎",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "92",
+      "score": -14,
+      "support": 1,
+      "title": "父ありき 4Kデジタル修復版",
+      "url": "https://filmarks.com/movies/111270",
+      "year": ""
+    },
+    "candidate_count": 33,
+    "filmarks_url": "",
+    "query": "殺しの烙印』 フィルム上映／デジタル上映（４Kデジタル修復版の2K上映）＝日替わり",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": -14,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%AE%BA%E3%81%97%E3%81%AE%E7%83%99%E5%8D%B0%E3%80%8F%20%E3%83%95%E3%82%A3%E3%83%AB%E3%83%A0%E4%B8%8A%E6%98%A0%EF%BC%8F%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%B8%8A%E6%98%A0%EF%BC%88%EF%BC%94K%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%BF%AE%E5%BE%A9%E7%89%88%E3%81%AE2K%E4%B8%8A%E6%98%A0%EF%BC%89%EF%BC%9D%E6%97%A5%E6%9B%BF%E3%82%8F%E3%82%8A",
+    "status": "review",
+    "updated_at": "2026-12-28T23:53:04.977500+00:00"
+  },
   "殺し屋1::2001::128::三池崇史": {
     "candidate": {
       "director": "三池崇史",
@@ -133733,6 +134230,35 @@
     "status": "accepted",
     "updated_at": "2026-12-15T16:19:57.396461+00:00"
   },
+  "河内カルメン::1966::89::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "89",
+      "score": 18,
+      "support": 2,
+      "title": "河内カルメン",
+      "url": "https://filmarks.com/movies/6715",
+      "year": ""
+    },
+    "candidate_count": 27,
+    "filmarks_url": "https://filmarks.com/movies/6715",
+    "query": "河内カルメン",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%B2%B3%E5%86%85%E3%82%AB%E3%83%AB%E3%83%A1%E3%83%B3",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:53:00.967683+00:00"
+  },
   "河内山宗俊::1936::82::山中貞雄": {
     "candidate": {
       "director": "山中貞雄",
@@ -134378,6 +134904,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%B5%AE%E8%8D%89",
     "status": "accepted",
     "updated_at": "2026-10-16T16:20:46.887997+00:00"
+  },
+  "浮草の宿::1957::74::鈴木清太郎": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "74",
+      "score": 8,
+      "support": 1,
+      "title": "浮草の宿",
+      "url": "https://filmarks.com/movies/26786",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "",
+    "query": "浮草の宿",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%B5%AE%E8%8D%89%E3%81%AE%E5%AE%BF",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:52.825329+00:00"
   },
   "浮草日記::1955::106::山本薩夫": {
     "candidate": {
@@ -135672,6 +136227,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E6%B8%A9%E6%B3%89%E3%82%B7%E3%83%A3%E3%83%BC%E3%82%AF2%E4%B9%9D%E5%B7%9E%E5%A4%A7%E6%B1%BA%E6%88%A6",
     "status": "review",
     "updated_at": "2026-09-01T01:29:26.990560+00:00"
+  },
+  "港の乾杯勝利をわが手に::1956::65::鈴木清太郎": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director_mismatch"
+      ],
+      "runtime": "65",
+      "score": 8,
+      "support": 1,
+      "title": "港の乾杯 勝利をわが手に",
+      "url": "https://filmarks.com/movies/9409",
+      "year": ""
+    },
+    "candidate_count": 3,
+    "filmarks_url": "",
+    "query": "港の乾杯 勝利をわが手に",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director_mismatch"
+    ],
+    "score": 8,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%B8%AF%E3%81%AE%E4%B9%BE%E6%9D%AF%20%E5%8B%9D%E5%88%A9%E3%82%92%E3%82%8F%E3%81%8C%E6%89%8B%E3%81%AB",
+    "status": "review",
+    "updated_at": "2026-12-28T23:52:48.905000+00:00"
   },
   "湖中の女::1946::103::robertmontgomery": {
     "candidate": {
@@ -138477,6 +139061,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%E7%89%AF%E5%B6%BA%E8%A1%97%E5%B0%91%E5%B9%B4%E6%AE%BA%E4%BA%BA%E4%BA%8B%E4%BB%B6%20%EF%BC%94%EF%BC%AB%E3%83%AC%E3%82%B9%E3%83%88%E3%82%A2%E3%83%BB%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%AA%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E7%89%88",
     "status": "review",
     "updated_at": "2026-12-23T00:06:01.597589+00:00"
+  },
+  "牯嶺街少年殺人事件４ｋレストアデジタルリマスター版::2027::236::": {
+    "candidate": {
+      "director": "エドワード・ヤン",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch"
+      ],
+      "runtime": "188",
+      "score": 1,
+      "support": 0,
+      "title": "牯嶺街少年殺人事件",
+      "url": "https://filmarks.com/movies/18876",
+      "year": ""
+    },
+    "candidate_count": 34,
+    "filmarks_url": "",
+    "query": "牯嶺街少年殺人事件 ４Ｋレストア・デジタルリマスター版",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch"
+    ],
+    "score": 1,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%89%AF%E5%B6%BA%E8%A1%97%E5%B0%91%E5%B9%B4%E6%AE%BA%E4%BA%BA%E4%BA%8B%E4%BB%B6%20%EF%BC%94%EF%BC%AB%E3%83%AC%E3%82%B9%E3%83%88%E3%82%A2%E3%83%BB%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%AA%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E7%89%88",
+    "status": "review",
+    "updated_at": "2026-12-28T23:53:06.245453+00:00"
   },
   "特急にっぽん::1961::85::川島雄三": {
     "candidate": {
@@ -141512,6 +142123,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E7%99%BE%E4%B8%87%E5%86%86%E8%B2%B0%E3%81%A3%E3%81%9F%E3%82%89",
     "status": "review",
     "updated_at": "2026-11-05T02:28:56.892755+00:00"
+  },
+  "百万弗を叩き出せ::1961::90::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "90",
+      "score": 18,
+      "support": 2,
+      "title": "百万弗を叩き出せ",
+      "url": "https://filmarks.com/movies/33911",
+      "year": ""
+    },
+    "candidate_count": 5,
+    "filmarks_url": "https://filmarks.com/movies/33911",
+    "query": "百万弗を叩き出せ",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%99%BE%E4%B8%87%E5%BC%97%E3%82%92%E5%8F%A9%E3%81%8D%E5%87%BA%E3%81%9B",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:53:00.008658+00:00"
   },
   "百合子、ダスヴィダーニヤ::2011::102::浜野佐知": {
     "candidate": {
@@ -145715,6 +146355,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E7%B4%94%E6%83%85%E3%81%AE%E9%83%BD",
     "status": "accepted",
     "updated_at": "2026-11-02T01:42:03.221927+00:00"
+  },
+  "素ッ裸の年令::1959::54::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "55",
+      "score": 16,
+      "support": 2,
+      "title": "素ッ裸の年令",
+      "url": "https://filmarks.com/movies/10845",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "https://filmarks.com/movies/10845",
+    "query": "素ッ裸の年令",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%B4%A0%E3%83%83%E8%A3%B8%E3%81%AE%E5%B9%B4%E4%BB%A4",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:53.779867+00:00"
   },
   "素敵すぎて素敵すぎて素敵すぎる::2025::67::大河原恵": {
     "candidate": {
@@ -150485,6 +151154,37 @@
     "status": "review",
     "updated_at": "2026-12-26T02:27:39.830687+00:00"
   },
+  "蜘蛛女のキス::2025::128::ビルコンドン": {
+    "candidate": {
+      "director": "ビル・コンドン",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director"
+      ],
+      "runtime": "128",
+      "score": 12,
+      "support": 2,
+      "title": "蜘蛛女のキス",
+      "url": "https://filmarks.com/movies/124638",
+      "year": "2027"
+    },
+    "candidate_count": 30,
+    "filmarks_url": "https://filmarks.com/movies/124638",
+    "query": "蜘蛛女のキス",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director"
+    ],
+    "score": 12,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%9C%98%E8%9B%9B%E5%A5%B3%E3%81%AE%E3%82%AD%E3%82%B9",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:43.975248+00:00"
+  },
   "蜘蛛巣城::1957::109::黒澤明": {
     "candidate": {
       "director": "黒澤明",
@@ -154552,6 +155252,35 @@
     "status": "review",
     "updated_at": "2026-10-30T02:07:52.636977+00:00"
   },
+  "踏みはずした春::1958::99::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "99",
+      "score": 18,
+      "support": 2,
+      "title": "踏みはずした春",
+      "url": "https://filmarks.com/movies/21898",
+      "year": ""
+    },
+    "candidate_count": 1,
+    "filmarks_url": "https://filmarks.com/movies/21898",
+    "query": "踏みはずした春",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E8%B8%8F%E3%81%BF%E3%81%AF%E3%81%9A%E3%81%97%E3%81%9F%E6%98%A5",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:49.702807+00:00"
+  },
   "躍る海賊::::102::": {
     "candidate": {
       "director": "セシル・B・デミル",
@@ -156439,6 +157168,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E9%87%8E%E7%81%AB",
     "status": "review",
     "updated_at": "2026-08-12T23:13:56.367799+00:00"
+  },
+  "野獣の青春::1963::92::鈴木清順": {
+    "candidate": {
+      "director": "鈴木清順",
+      "reasons": [
+        "title_exact",
+        "runtime",
+        "director"
+      ],
+      "runtime": "92",
+      "score": 18,
+      "support": 2,
+      "title": "野獣の青春",
+      "url": "https://filmarks.com/movies/8906",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "https://filmarks.com/movies/8906",
+    "query": "野獣の青春",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime",
+      "director"
+    ],
+    "score": 18,
+    "search_url": "https://filmarks.com/search/movies?q=%E9%87%8E%E7%8D%A3%E3%81%AE%E9%9D%92%E6%98%A5",
+    "status": "accepted",
+    "updated_at": "2026-12-28T23:52:54.672688+00:00"
   },
   "野獣死すべし1980村川透監督::1980::119::村川透": {
     "candidate": {
