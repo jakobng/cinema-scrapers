@@ -19,6 +19,11 @@ from typing import Dict, List, Optional
 
 import requests
 
+try:
+    from cinema_modules.year_rollover import nearest_date
+except ImportError:
+    from year_rollover import nearest_date
+
 # Selenium imports (optional - graceful fallback if not available)
 try:
     from selenium import webdriver
@@ -64,6 +69,12 @@ def _init_selenium_driver() -> "webdriver.Chrome":
     driver = webdriver.Chrome(options=chrome_options)
     driver.set_page_load_timeout(60)
     return driver
+
+
+def _resolve_schedule_date(month: int, day: int) -> Optional[str]:
+    """ISO date for a month/day header, which the site prints without a year."""
+    resolved = nearest_date(month, day, TODAY)
+    return resolved.isoformat() if resolved else None
 
 
 def _scrape_with_selenium() -> List[Dict]:
@@ -144,14 +155,9 @@ def _scrape_with_selenium() -> List[Dict]:
                     month = int(month_text)
                     day = int(day_text)
 
-                    # Determine year
-                    year = TODAY.year
-                    if month < TODAY.month and (TODAY.month - month) > 6:
-                         year += 1
-                    if TODAY.month == 12 and month == 1:
-                        year += 1
-                    
-                    date_str = f"{year}-{month:02d}-{day:02d}"
+                    date_str = _resolve_schedule_date(month, day)
+                    if not date_str:
+                        continue
 
                     # Extract Movies from Content
                     content = block.find_element(By.XPATH, ".//div[contains(@class, 'bg-white')]")

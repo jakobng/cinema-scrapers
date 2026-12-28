@@ -75,8 +75,8 @@ def _parse_detail_page(detail_url: str, detail_cache: dict) -> dict:
         paragraphs = main_content.find_all('p')
         for p in paragraphs:
             text = _clean_text(p)
-            # Look for year and director in format: "1966-67（監）スタン・ブラッケージ"
-            year_dir_match = re.search(r'(\d{4})(?:-\d{2,4})?\s*(?:（監）|監督：)([^）\n]+)', text)
+            # "1966-67（監）スタン・ブラッケージ" or "1928（米: MGM）（監・脚・原）キング・ヴィダー（脚）…"
+            year_dir_match = re.search(r'(\d{4})(?:-\d{2,4})?\s*(?:（[^）監]*）\s*)?(?:（監[^）]*）|監督：)([^（）\n]+)', text)
             if year_dir_match:
                 details['year'] = year_dir_match.group(1)
                 details['director'] = year_dir_match.group(2).strip()
@@ -98,144 +98,113 @@ def _parse_detail_page(detail_url: str, detail_cache: dict) -> dict:
 
 # --- Main Scraping Logic ---
 
-def scrape_nfaj_calendar() -> List[Dict]:
+def _calendar_month(soup: BeautifulSoup) -> Optional[tuple[int, int]]:
+    """(year, month) from the page heading, e.g. "2026年 12月"."""
+    for heading in soup.find_all('h2'):
+        if match := re.search(r'(20\d{2})年\s*(\d{1,2})月', _clean_text(heading)):
+            return int(match.group(1)), int(match.group(2))
+    return None
+
+
+def _iter_grid_rows(table):
+    """Yield (row, [(column, td)]) with columns corrected for colspan and rowspan.
+
+    Column 0 is the first day; venue labels are <th> and are not counted. A 休館日
+    cell spans every row, so later rows contain fewer <td> than there are days.
     """
-    Scrapes the NFAJ calendar page for all film screenings at 長瀬記念ホール OZU.
-    """
-    print(f"INFO: [{CINEMA_NAME}] Fetching calendar: {CALENDAR_URL}")
-    soup = _fetch_soup(CALENDAR_URL)
-    if not soup: return []
+    occupied: Dict[int, int] = {}
+    for row in table.find_all('tr'):
+        cells = []
+        still_occupied = {col: left - 1 for col, left in occupied.items() if left > 1}
+        column = 0
+        for td in row.find_all('td', recursive=False):
+            while column in occupied:
+                column += 1
+            cells.append((column, td))
+            for _ in range(int(td.get('colspan', 1))):
+                if int(td.get('rowspan', 1)) > 1:
+                    still_occupied[column] = int(td['rowspan']) - 1
+                column += 1
+        occupied = still_occupied
+        yield row, cells
 
-    all_showings = []
-    detail_cache = {}
-    today = datetime.now().date()
 
-    # Find all calendar tables
-    calendar_tables = soup.find_all('table')
-    print(f"INFO: Found {len(calendar_tables)} calendar tables")
+def _parse_calendar(soup: BeautifulSoup) -> List[tuple]:
+    """(date, showtime, title, detail URL) for each OZU screening on one month's page."""
+    calendar_month = _calendar_month(soup)
+    if not calendar_month:
+        print(f"ERROR: [{CINEMA_NAME}] Calendar page has no year/month heading", file=sys.stderr)
+        return []
+    year, month = calendar_month
 
-    for table_idx, table in enumerate(calendar_tables):
-        # Find the header row to extract dates
+    screenings = []
+    for table in soup.find_all('table'):
         header_row = table.find('tr', class_='num')
         if not header_row:
             continue
+        days = []
+        for cell in header_row.find_all('th')[1:]:  # first th is the venue column
+            match = re.search(r'(\d+)日\([月火水木金土日]', _clean_text(cell))
+            days.append(int(match.group(1)) if match else None)
 
-        # Extract dates from header cells (skip first column which is venue label)
-        date_cells = header_row.find_all('th')[1:]  # Skip first th (venue column)
-        dates = []
-
-        for cell in date_cells:
-            cell_text = _clean_text(cell)
-            # Parse date format like "8日(木)" or "10日(土)11:00開館"
-            date_match = re.search(r'(\d+)日\([月火水木金土日]\)', cell_text)
-            if date_match:
-                day = int(date_match.group(1))
-                # Determine year and month from current context
-                # For simplicity, use current month/year (adjust for month boundaries)
-                month = today.month
-                year = today.year
-                try:
-                    date_obj = datetime(year, month, day).date()
-                    # If the date is in the past, it's probably next month
-                    if date_obj < today:
-                        if month == 12:
-                            month, year = 1, year + 1
-                        else:
-                            month += 1
-                        date_obj = datetime(year, month, day).date()
-                    dates.append(date_obj)
-                except ValueError:
-                    dates.append(None)
-            else:
-                dates.append(None)
-
-        print(f"INFO: Table {table_idx} has {len(dates)} date columns")
-
-        # Find rows with OZU venue and process them + following rows
-        all_rows = table.find_all('tr')
-        for row_idx, row in enumerate(all_rows):
-            # Check if this row is for OZU venue
-            venue_header = row.find('th', scope='row')
-            if not venue_header:
+        ozu_rows_left = 0
+        for row, cells in _iter_grid_rows(table):
+            if venue := row.find('th', scope='row'):
+                ozu_rows_left = int(venue.get('rowspan', 1)) if 'OZU' in _clean_text(venue) else 0
+            if ozu_rows_left <= 0:
                 continue
+            ozu_rows_left -= 1
 
-            venue_text = _clean_text(venue_header)
-            if 'OZU' not in venue_text:
+            for column, cell in cells:
+                if column >= len(days) or not days[column]:
+                    continue
+                for time_tag in cell.find_all('time'):
+                    link = time_tag.find_next_sibling('a', href=re.compile(r'/program/'))
+                    if not link or re.search(r'トーク|talk|講演|ギャラリー', _clean_text(link), re.I):
+                        continue
+                    screenings.append((
+                        datetime(year, month, days[column]).date(),
+                        time_tag.get('datetime', time_tag.get_text(strip=True)),
+                        _clean_text(link),
+                        urljoin(BASE_URL, link['href']),
+                    ))
+    return screenings
+
+
+def scrape_nfaj_calendar() -> List[Dict]:
+    """
+    Scrapes this month's and next month's NFAJ calendars for 長瀬記念ホール OZU.
+    """
+    today = datetime.now().date()
+    next_month = (today.replace(day=1) + timedelta(days=32)).strftime('%Y-%m')
+    all_showings = []
+    detail_cache = {}
+
+    for url in (CALENDAR_URL, f"{CALENDAR_URL}{next_month}"):
+        print(f"INFO: [{CINEMA_NAME}] Fetching calendar: {url}")
+        soup = _fetch_soup(url)
+        if not soup:
+            continue
+        for date_obj, showtime, title, detail_page_url in _parse_calendar(soup):
+            if date_obj < today:
                 continue
-
-            print(f"INFO: Found OZU header in table {table_idx}, row {row_idx}")
-
-            # Get rowspan to know how many rows this venue covers
-            rowspan = int(venue_header.get('rowspan', 1))
-            print(f"INFO: OZU rowspan = {rowspan}")
-
-            # Process this row and the next (rowspan-1) rows
-            rows_to_process = [row] + all_rows[row_idx+1:row_idx+rowspan]
-
-            for sub_row in rows_to_process:
-                # Get all td cells in this row
-                data_cells = sub_row.find_all('td')
-
-                # Calculate column offset based on cells with colspan in this row
-                col_offset = 0
-
-                for cell_idx, cell in enumerate(data_cells):
-                    # Skip cells that are marked as closed
-                    if cell.get('class') and 'close' in cell.get('class'):
-                        colspan = int(cell.get('colspan', 1))
-                        rowspan_val = int(cell.get('rowspan', 1))
-                        col_offset += colspan
-                        continue
-
-                    # Skip cells with colspan > 1 (these are headers/series info)
-                    colspan = int(cell.get('colspan', 1))
-                    if colspan > 1:
-                        col_offset += colspan
-                        continue
-
-                    # Find screenings in this cell
-                    times = cell.find_all('time')
-                    links = cell.find_all('a', href=re.compile(r'/program/'))
-
-                    if times and links:
-                        # Match times with links
-                        for time_tag, link_tag in zip(times, links):
-                            showtime = time_tag.get('datetime', time_tag.get_text(strip=True))
-
-                            # Skip talks/events
-                            link_text = _clean_text(link_tag)
-                            if re.search(r'トーク|talk|講演|ギャラリー', link_text, re.I):
-                                continue
-
-                            # Get detail page URL
-                            detail_page_url = urljoin(BASE_URL, link_tag['href'])
-
-                            # Determine date for this cell
-                            # The date index = col_offset + cell_idx
-                            date_idx = col_offset + cell_idx
-                            if date_idx < len(dates) and dates[date_idx]:
-                                date_obj = dates[date_idx]
-
-                                # Fetch metadata from detail page
-                                details = _parse_detail_page(detail_page_url, detail_cache)
-
-                                # Only add if we got a title
-                                if details.get("movie_title"):
-                                    all_showings.append({
-                                        "cinema_name": CINEMA_NAME,
-                                        "movie_title": details.get("movie_title"),
-                                        "date_text": date_obj.isoformat(),
-                                        "showtime": showtime,
-                                        "director": details.get("director"),
-                                        "year": details.get("year"),
-                                        "country": details.get("country"),
-                                        "runtime_min": details.get("runtime_min"),
-                                        "synopsis": details.get("synopsis"),
-                                        "detail_page_url": detail_page_url,
-                                        "screen_name": "長瀬記念ホール OZU"
-                                    })
-
-                    col_offset += 1
+            details = _parse_detail_page(detail_page_url, detail_cache)
+            title = title or details.get("movie_title")
+            if not title:
+                continue
+            all_showings.append({
+                "cinema_name": CINEMA_NAME,
+                "movie_title": title,
+                "date_text": date_obj.isoformat(),
+                "showtime": showtime,
+                "director": details.get("director"),
+                "year": details.get("year"),
+                "country": details.get("country"),
+                "runtime_min": details.get("runtime_min"),
+                "synopsis": details.get("synopsis"),
+                "detail_page_url": detail_page_url,
+                "screen_name": "長瀬記念ホール OZU",
+            })
 
     # Deduplicate and sort
     unique_showings = list({(s["date_text"], s["movie_title"], s["showtime"]): s for s in all_showings}.values())

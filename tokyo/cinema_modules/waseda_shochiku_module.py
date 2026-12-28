@@ -41,6 +41,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import urljoin
@@ -52,6 +53,11 @@ try:
     from cinema_modules.eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
 except ImportError:
     from eiga_fallback import is_retryable_request_error, scrape_eiga_theater_fallback
+
+try:
+    from cinema_modules.year_rollover import nearest_date
+except ImportError:
+    from year_rollover import nearest_date
 
 # ───────────────────── constants ───────────────────────────────
 CINEMA_NAME = "早稲田松竹"
@@ -70,6 +76,67 @@ FETCH_RETRY_DELAY = 1.5
 _YEAR_RE = re.compile(r"(\d{4})年")
 _TIME_RE = re.compile(r"\b\d{1,2}:\d{2}\b")
 _RUNTIME_RE = re.compile(r"(\d+)分")
+
+# One header date: "12/26(土)", or "28(月)" continuing the previous month.
+_HEADER_DATE_RE = re.compile(r"(?:(\d{1,2})/)?(\d{1,2})\s*[(（][月火水木金土日]")
+_LABEL_RE = re.compile(r"【[^】]*】")
+_FORMAT_SUFFIX_RE = re.compile(r"\s+(?:\d+K|デジタル|リマスター|レストア|修復|復元)\S*$")
+_CLOSED_NOTE_RE = re.compile(r"[※＊*]([^※＊*]*?)(?:休映|休館)")
+_CLOSED_DAY_RE = re.compile(r"(?:(\d{1,2})/)?(\d{1,2})\s*(?:日|[(（])")
+_PLACEHOLDER_RE = re.compile(r"近日発表|未定")
+
+
+def _parse_header_dates(header: str, today: _dt.date) -> List[_dt.date]:
+    """Dates in a timetable header: "12/26(土)～28(月)" or "1/9(土)･11(月)･13(水)"."""
+    dates: List[_dt.date] = []
+    month = None
+    previous_end = 0
+    for match in _HEADER_DATE_RE.finditer(header):
+        month = int(match.group(1)) if match.group(1) else month
+        resolved = nearest_date(month, int(match.group(2)), today) if month else None
+        if resolved is None:
+            return []
+        is_range_end = bool(dates) and re.search(r"[～〜~]", header[previous_end:match.start()])
+        if is_range_end:
+            day = dates[-1] + _dt.timedelta(days=1)
+            while day < resolved:
+                dates.append(day)
+                day += _dt.timedelta(days=1)
+        dates.append(resolved)
+        previous_end = match.end()
+    return dates
+
+
+def _strip_labels(title: str) -> str:
+    """Drop slot labels such as 【ﾓｰﾆﾝｸﾞｼｮｰ】 or 【レイトショー】."""
+    return _LABEL_RE.sub("", title).strip()
+
+
+def _title_key(title: str) -> str:
+    """Compare timetable titles with detail titles, which add labels and formats."""
+    key = unicodedata.normalize("NFKC", _strip_labels(title)).strip()
+    return re.sub(r"\s+", "", _FORMAT_SUFFIX_RE.sub("", key)).lower()
+
+
+def _closed_dates(cell_text: str, dates: List[_dt.date]) -> set:
+    """Dates a "※12/31(木)は休映" note removes from one timetable cell."""
+    closed = set()
+    for note in _CLOSED_NOTE_RE.findall(cell_text):
+        for month, day in _CLOSED_DAY_RE.findall(note):
+            closed.update(
+                d for d in dates if d.day == int(day) and (not month or d.month == int(month))
+            )
+    return closed
+
+
+def _films_for_row(title: str, details_by_key: Dict[str, Dict]) -> List[Dict]:
+    """Film records for a timetable row; a matched "A + B" double bill gives both."""
+    parts = re.split(r"\s*[+＋]\s*", title)
+    whole = details_by_key.get(_title_key(title))
+    if whole is None and len(parts) > 1 and all(_title_key(p) in details_by_key for p in parts):
+        return [{**details_by_key[_title_key(p)], "title_ja": _strip_labels(p)} for p in parts]
+    return [{**(whole or {}), "title_ja": _strip_labels(title)}]
+
 
 # ─────────────────── film‑detail extraction ────────────────────
 
@@ -183,6 +250,7 @@ def scrape_waseda_shochiku(max_days: int = 21) -> List[Dict[str, str]]:
         except requests.RequestException as e:
             print(f"WARNING: Failed to scrape details from {url}: {e}", file=sys.stderr)
 
+    details_by_key = {_title_key(title): info for title, info in details_cache.items()}
     today = _dt.date.today()
     window_end = today + _dt.timedelta(days=max_days)
     showings: List[Dict] = []
@@ -195,54 +263,33 @@ def scrape_waseda_shochiku(max_days: int = 21) -> List[Dict[str, str]]:
         if thead is None:
             continue
         header_txt = thead.get_text(" ", strip=True)
-        # Extract date range from the table header.
-        dates: List[_dt.date] = []
-        md_pairs = re.findall(r"(\d{1,2})/(\d{1,2})", header_txt)
-        if len(md_pairs) == 2:
-            m1, d1 = map(int, md_pairs[0])
-            m2, d2 = map(int, md_pairs[1])
-            # Validate month/day are in reasonable ranges
-            if not (1 <= m1 <= 12 and 1 <= d1 <= 31 and 1 <= m2 <= 12 and 1 <= d2 <= 31):
-                continue
-            year_start = today.year
-            # Handle year boundary: if start month is before current month,
-            # the schedule is likely for next year (e.g., in Dec showing Jan dates)
-            if m1 < today.month and today.month >= 10:
-                year_start += 1
-            try:
-                start_date = _dt.date(year_start, m1, d1)
-                end_date = _dt.date(year_start if m2 >= m1 else year_start + 1, m2, d2)
-            except ValueError:
-                continue
-            current_date = start_date
-            while current_date <= end_date:
-                dates.append(current_date)
-                current_date += _dt.timedelta(days=1)
+        dates = _parse_header_dates(header_txt, today)
 
         # Process each film row within this table's date range.
         for row in tbl.select("tr.schedule-item"):
             title_header = row.find("th")
             if not title_header:
                 continue
-            title_tab = title_header.get_text(strip=True).replace("【ﾚｲﾄｼｮｰ】", "").strip()
-            # Look up the film's details from the cache using its title.
-            details = details_cache.get(title_tab)
-            if not details: 
-                print(f"WARNING: Title '{title_tab}' found in schedule table but not in detail blocks. Skipping.", file=sys.stderr)
+            title_tab = title_header.get_text(strip=True)
+            if not _strip_labels(title_tab) or _PLACEHOLDER_RE.search(title_tab):
                 continue
-            
+            films = _films_for_row(title_tab, details_by_key)
+
             for td in row.select("td"):
                 # --- [FINAL TWEAK] PROBLEM: End times (e.g., "～22:05") were parsed as start times.
                 # --- SOLUTION: Split the cell text on '～' and only parse the first part.
                 cell_text = td.get_text()
                 start_time_text = cell_text.split("～")[0]
                 
+                closed = _closed_dates(cell_text, dates)
                 for showtime in _TIME_RE.findall(start_time_text):
                     for date_obj in dates:
-                        if today <= date_obj <= window_end:
+                        if date_obj in closed or not today <= date_obj <= window_end:
+                            continue
+                        for details in films:
                             showings.append({
                                 "cinema_name": CINEMA_NAME,
-                                "movie_title": details.get("title_ja", title_tab),
+                                "movie_title": details["title_ja"],
                                 "movie_title_en": details.get("title_en", ""),
                                 "date_text": date_obj.isoformat(),
                                 "showtime": showtime,
@@ -251,7 +298,7 @@ def scrape_waseda_shochiku(max_days: int = 21) -> List[Dict[str, str]]:
                                 "country": details.get("country", ""),
                                 "runtime_min": details.get("runtime_min", ""),
                                 "synopsis": details.get("synopsis", ""),
-                                "detail_page_url": details.get("detail_page_url", ""),
+                                "detail_page_url": details.get("detail_page_url") or BASE_URL,
                             })
 
     # Deduplicate records.
