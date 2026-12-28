@@ -1056,7 +1056,7 @@ def _normalize_title_for_match(title: str) -> str:
         return ""
     cleaned = clean_title_for_tmdb(title)
     cleaned = unicodedata.normalize("NFKC", cleaned).strip().lower()
-    cleaned = re.sub(r"[\(\[\{<【〈＜《].*?[\)\]\}>】〉＞》]", "", cleaned)
+    cleaned = re.sub(r"[\(\[\{<【〈＜《].*?[\)\]\}>】〉＞》]", " ", cleaned)
     cleaned = re.sub(r"[\"'`“”‘’「」『』]", "", cleaned)
     cleaned = re.sub(r"[\s:?/|\\_,!！？・･\-―—‐‑–〜～~。、.]+", " ", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()

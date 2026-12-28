@@ -392,6 +392,34 @@ def test_normalize_and_merge_dedupes_unbracketed_event_screening_variants():
     assert len(by_slot[("テスト映画館", "2026-12-27", "19:00")]) == 2
 
 
+def test_mid_title_series_bracket_does_not_block_cross_source_dedupe():
+    # Removing 【第1部】 must leave a word boundary, not glue the series label to the title.
+    assert m._normalize_title_for_match(
+        "劇場シリーズ【第1部】メイドインアビス 目覚める神秘"
+    ) == "劇場シリーズ メイドインアビス 目覚める神秘"
+
+    neko = "Cinema Neko (シネマネコ)"
+    slot = {"cinema_name": neko, "date_text": "2027-01-03", "showtime": "14:35"}
+    official = {
+        **slot,
+        "movie_title": "劇場シリーズ【第1部】メイドインアビス 目覚める神秘",
+        "cinema_site_url": "https://cinema-neko.com/",
+        "detail_page_url": "https://cinema-neko.com/movie_detail.php?id=1",
+    }
+    eiga = [{**slot, "movie_title": "メイドインアビス\u3000目覚める神秘", "detail_page_url": "https://eiga.com/movie/104435/"}]
+    merged = m._merge_eiga_with_legacy(eiga, [official])
+    assert len(merged) == 1
+    assert merged[0]["movie_title"] == "メイドインアビス\u3000目覚める神秘"
+    assert merged[0]["cinema_site_url"] == "https://cinema-neko.com/"
+
+    # A different film, or the same film at another time, stays separate.
+    other = [
+        {**official, "movie_title": "劇場シリーズ【第1部】別の映画"},
+        {**official, "showtime": "17:00"},
+    ]
+    assert len(m._merge_eiga_with_legacy(eiga, other)) == 3
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     failed = 0
