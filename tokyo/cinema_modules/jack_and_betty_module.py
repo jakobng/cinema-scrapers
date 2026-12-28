@@ -9,6 +9,11 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+try:
+    from cinema_modules.year_rollover import nearest_date
+except ImportError:
+    from year_rollover import nearest_date
+
 BASE_URL = "https://www.jackandbetty.net/"
 # Date search URL template: https://www.jackandbetty.net/cinema/search/term/YYYY-MM-DD/
 SEARCH_URL_TEMPLATE = "https://www.jackandbetty.net/cinema/search/term/{date_str}/"
@@ -39,18 +44,12 @@ def parse_date_range(range_text: str) -> Optional[tuple[datetime, datetime]]:
     if len(match) != 2:
         return None
     
-    current_year = datetime.now().year
-    
-    def to_dt(m, d):
-        # Heuristic for year wrap
-        if int(m) < datetime.now().month and datetime.now().month > 10:
-            y = current_year + 1
-        else:
-            y = current_year
-        return datetime(y, int(m), int(d))
-
-    start_dt = to_dt(match[0][0], match[0][1])
-    end_dt = to_dt(match[1][0], match[1][1])
+    today = datetime.now().date()
+    start, end = (nearest_date(int(m), int(d), today) for m, d in match)
+    if not start or not end:
+        return None
+    start_dt = datetime(start.year, start.month, start.day)
+    end_dt = datetime(end.year, end.month, end.day)
     return start_dt, end_dt
 
 
