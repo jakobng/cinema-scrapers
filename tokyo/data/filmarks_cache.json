@@ -13502,6 +13502,35 @@
     "status": "review",
     "updated_at": "2026-10-16T16:21:43.534880+00:00"
   },
+  "m::1931::110::フリッツラング": {
+    "candidate": {
+      "director": "ネイト・ボイヤー",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director_mismatch"
+      ],
+      "runtime": "112",
+      "score": -14,
+      "support": 1,
+      "title": "MVP（原題）",
+      "url": "https://filmarks.com/movies/105312",
+      "year": ""
+    },
+    "candidate_count": 27,
+    "filmarks_url": "",
+    "query": "M",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director_mismatch"
+    ],
+    "score": -14,
+    "search_url": "https://filmarks.com/search/movies?q=M",
+    "status": "review",
+    "updated_at": "2026-12-29T04:25:15.122629+00:00"
+  },
   "m::1931::117::フリッツラング": {
     "candidate": {
       "director": "ステファン・イェーガー",
@@ -158599,6 +158628,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E9%99%B8%E8%BB%8D",
     "status": "review",
     "updated_at": "2026-12-01T11:01:36.229701+00:00"
+  },
+  "陽だまりの歌が聴こえる::2025::134::ギャビンリン": {
+    "candidate": {
+      "director": "ギャビン・リン",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director"
+      ],
+      "runtime": "134",
+      "score": 12,
+      "support": 2,
+      "title": "陽だまりの歌が聴こえる",
+      "url": "https://filmarks.com/movies/130602",
+      "year": "2027"
+    },
+    "candidate_count": 30,
+    "filmarks_url": "https://filmarks.com/movies/130602",
+    "query": "陽だまりの歌が聴こえる",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director"
+    ],
+    "score": 12,
+    "search_url": "https://filmarks.com/search/movies?q=%E9%99%BD%E3%81%A0%E3%81%BE%E3%82%8A%E3%81%AE%E6%AD%8C%E3%81%8C%E8%81%B4%E3%81%93%E3%81%88%E3%82%8B",
+    "status": "accepted",
+    "updated_at": "2026-12-29T04:25:13.170153+00:00"
   },
   "隙間intheworld::2026::70::森田和樹": {
     "candidate": {
