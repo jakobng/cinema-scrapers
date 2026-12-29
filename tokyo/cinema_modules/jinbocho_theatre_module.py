@@ -67,8 +67,19 @@ def _normalize_number_token(token: str) -> Optional[int]:
     return None
 
 
+# "『けものの眠り』 ＊デジタル上映" or "『殺しの烙印』 フィルム上映／デジタル上映（…）＝日替わり上映":
+# everything after the quoted title is a projection note, not part of the title.
+_PROJECTION_NOTE_RE = re.compile(
+    r"(?<=』)\s*[＊*※]?\s*(?:フィルム|デジタル|DCP|35mm|16mm)上映[^『』]*$"
+)
+
+
+def _strip_projection_note(title: str) -> str:
+    return _PROJECTION_NOTE_RE.sub("", title)
+
+
 def _extract_film_number_and_title(raw_title: str) -> tuple[Optional[int], str]:
-    title = clean_text(raw_title)
+    title = _strip_projection_note(clean_text(raw_title))
     if not title:
         return None, ""
 
@@ -416,7 +427,7 @@ def _parse_schedule_page(soup: BeautifulSoup, site_root: str) -> List[Dict]:
             showtime = clean_text(time_tag.get_text(" ", strip=True))
             if not re.match(r"^\d{1,2}:\d{2}$", showtime):
                 continue
-            movie_title = clean_text(title_tag.get_text(" ", strip=True))
+            movie_title = _strip_projection_note(clean_text(title_tag.get_text(" ", strip=True)))
             href = (title_tag.get("href") or "").strip()
             detail_url = urljoin(site_root, href) if href else site_root
 
