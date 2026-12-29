@@ -160,7 +160,7 @@ def _parse_film_details(detail_soup: BeautifulSoup, schedule_page_url: str) -> D
 
         # Extract the English title if it exists.
         title_en_tag = title_tag.select_one("span")
-        title_en = title_en_tag.get_text(strip=True) if title_en_tag else ""
+        title_en = _strip_labels(title_en_tag.get_text(strip=True)) if title_en_tag else ""
 
         details = {
             "director": "", "year": "", "country": "", "runtime_min": "", "synopsis": "",
