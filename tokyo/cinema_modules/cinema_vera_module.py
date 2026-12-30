@@ -63,6 +63,18 @@ def fetch_soup(
     return None
 
 
+# The site mixes bracket widths, e.g. "ジョルスン物語（129分）", "死滅の谷（98分)", "(62 分)".
+_RUNTIME_RE = re.compile(r"[（(](\d+)\s*分[）)]")
+
+
+def _split_title_runtime(raw: str) -> tuple[str, str | None]:
+    """Split a schedule label into its film title and running time."""
+    match = _RUNTIME_RE.search(raw)
+    if not match:
+        return raw, None
+    return raw[:match.start()].strip(), match.group(1)
+
+
 def scrape_cinema_vera() -> List[Dict]:
     """
     Scrape Cinema Vera schedule.
@@ -149,19 +161,7 @@ def scrape_cinema_vera() -> List[Dict]:
             if not showtime or not movie_title_raw or movie_title_raw == "終日休館":
                 continue
 
-            # Remove runtime from title, e.g. "ジョルスン物語（129分）"
-            movie_title = re.sub(r"（\d+\s*分）.*$", "", movie_title_raw).strip()
-            # Also handle variations like (62 分)
-            movie_title = re.sub(r"\(\d+\s*分\).*$", "", movie_title).strip()
-            
-            # Extract runtime if present
-            runtime = None
-            runtime_match = re.search(r"（(\d+)\s*分）", movie_title_raw)
-            if not runtime_match:
-                runtime_match = re.search(r"\((\d+)\s*分\)", movie_title_raw)
-            
-            if runtime_match:
-                runtime = runtime_match.group(1)
+            movie_title, runtime = _split_title_runtime(movie_title_raw)
 
             results.append({
                 "cinema_name": CINEMA_NAME,

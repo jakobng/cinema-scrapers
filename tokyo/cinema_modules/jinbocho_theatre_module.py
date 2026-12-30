@@ -48,6 +48,16 @@ def clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _title_text(tag) -> str:
+    """Return a title's text, joining furigana base text without stray spaces."""
+    for ruby in tag.find_all("ruby"):
+        for reading in ruby.find_all(["rt", "rp"]):
+            reading.decompose()
+        ruby.replace_with("".join(ruby.stripped_strings))
+    tag.smooth()  # merge adjacent strings so the separator only falls between tags
+    return clean_text(tag.get_text(" ", strip=True))
+
+
 def _normalize_schedule_line(line: str) -> str:
     if not line:
         return ""
@@ -427,7 +437,7 @@ def _parse_schedule_page(soup: BeautifulSoup, site_root: str) -> List[Dict]:
             showtime = clean_text(time_tag.get_text(" ", strip=True))
             if not re.match(r"^\d{1,2}:\d{2}$", showtime):
                 continue
-            movie_title = _strip_projection_note(clean_text(title_tag.get_text(" ", strip=True)))
+            movie_title = _strip_projection_note(_title_text(title_tag))
             href = (title_tag.get("href") or "").strip()
             detail_url = urljoin(site_root, href) if href else site_root
 
@@ -772,7 +782,7 @@ def _parse_feature_page(feature_url: str) -> List[Dict]:
         title_tag = film.select_one(".filmBlock__title, h3, h4")
         if not title_tag:
             continue
-        _, movie_title = _extract_film_number_and_title(title_tag.get_text(" ", strip=True))
+        _, movie_title = _extract_film_number_and_title(_title_text(title_tag))
         if not movie_title:
             continue
 
