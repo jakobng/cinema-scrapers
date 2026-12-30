@@ -8182,6 +8182,35 @@
     "status": "accepted",
     "updated_at": "2026-12-24T00:00:02.291847+00:00"
   },
+  "frauimmond::1929::169::フリッツラング": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime_mismatch",
+        "director"
+      ],
+      "runtime": "156",
+      "score": 11,
+      "support": 1,
+      "title": "月世界の女",
+      "url": "https://filmarks.com/movies/36633",
+      "year": ""
+    },
+    "candidate_count": 24,
+    "filmarks_url": "",
+    "query": "Frau im Mond",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_mismatch",
+      "director"
+    ],
+    "score": 11,
+    "search_url": "https://filmarks.com/search/movies?q=Frau%20im%20Mond",
+    "status": "review",
+    "updated_at": "2026-12-30T23:52:12.371367+00:00"
+  },
   "freakorlando::1981::126::ulrikeottinger": {
     "candidate": {
       "director": "ウルリケ・オッティンガー",
@@ -25436,6 +25465,35 @@
     "status": "review",
     "updated_at": "2026-06-21T23:40:59.890645+00:00"
   },
+  "taurus::2022::94::アレクサンドルソクーロフ": {
+    "candidate": {
+      "director": "ティム・サットン",
+      "reasons": [
+        "title_partial",
+        "runtime_mismatch",
+        "director_mismatch"
+      ],
+      "runtime": "98",
+      "score": -4,
+      "support": 0,
+      "title": "Taurus（原題）",
+      "url": "https://filmarks.com/movies/106704",
+      "year": ""
+    },
+    "candidate_count": 27,
+    "filmarks_url": "",
+    "query": "Taurus",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_partial",
+      "runtime_mismatch",
+      "director_mismatch"
+    ],
+    "score": -4,
+    "search_url": "https://filmarks.com/search/movies?q=Taurus",
+    "status": "review",
+    "updated_at": "2026-12-30T23:52:05.016172+00:00"
+  },
   "tavernadegaga―人生はまだまだ面白い―::2025::106::": {
     "candidate": {
       "director": "浜野安宏",
@@ -26393,6 +26451,33 @@
     "search_url": "https://filmarks.com/search/movies?q=THE%20COVER%20GIRL%E3%80%8D%EF%BC%8B%E5%B0%8F%E6%9E%97%E5%8B%87%E8%B2%B4%E7%9B%A3%E7%9D%A3%E7%9F%AD%E7%B7%A8%E5%90%8C%E6%99%82%E4%B8%8A%E6%98%A0%E3%80%90%E4%B8%BB%E5%82%AC%3A%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%8B%AC%E7%AB%8B%E6%98%A0%E7%94%BB%E9%A4%A8%E3%80%91",
     "status": "review",
     "updated_at": "2026-12-27T01:35:29.699726+00:00"
+  },
+  "thecovergirl＋小林勇貴監督関連短編同時上映【主催神奈川独立映画館】::::::小林勇貴": {
+    "candidate": {
+      "director": "小林勇貴",
+      "reasons": [
+        "title_partial",
+        "director"
+      ],
+      "runtime": "28",
+      "score": 10,
+      "support": 1,
+      "title": "THE COVER GIRL",
+      "url": "https://filmarks.com/movies/132108",
+      "year": ""
+    },
+    "candidate_count": 26,
+    "filmarks_url": "",
+    "query": "THE COVER GIRL」＋小林勇貴監督関連短編同時上映【主催:神奈川独立映画館】",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_partial",
+      "director"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=THE%20COVER%20GIRL%E3%80%8D%EF%BC%8B%E5%B0%8F%E6%9E%97%E5%8B%87%E8%B2%B4%E7%9B%A3%E7%9D%A3%E9%96%A2%E9%80%A3%E7%9F%AD%E7%B7%A8%E5%90%8C%E6%99%82%E4%B8%8A%E6%98%A0%E3%80%90%E4%B8%BB%E5%82%AC%3A%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%8B%AC%E7%AB%8B%E6%98%A0%E7%94%BB%E9%A4%A8%E3%80%91",
+    "status": "review",
+    "updated_at": "2026-12-30T23:52:13.555645+00:00"
   },
   "thedayicelandstoodstill::2025::71::pamelahogan": {
     "candidate": {
@@ -39105,6 +39190,31 @@
     "status": "review",
     "updated_at": "2026-06-16T23:59:25.520256+00:00"
   },
+  "さよなら再見::::::": {
+    "candidate": {
+      "director": "イエ・チンション",
+      "reasons": [
+        "title_exact"
+      ],
+      "runtime": "101",
+      "score": 10,
+      "support": 0,
+      "title": "さよなら・再見",
+      "url": "https://filmarks.com/movies/131608",
+      "year": "2026"
+    },
+    "candidate_count": 28,
+    "filmarks_url": "",
+    "query": "さよなら・再見",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%81%95%E3%82%88%E3%81%AA%E3%82%89%E3%83%BB%E5%86%8D%E8%A6%8B",
+    "status": "review",
+    "updated_at": "2026-12-30T23:52:07.274262+00:00"
+  },
   "さよなら銀河鉄道999アンドロメダ終着駅::1981::130::りんたろう": {
     "candidate": {
       "director": "りんたろう",
@@ -51737,6 +51847,37 @@
     "status": "accepted",
     "updated_at": "2026-09-05T00:12:06.616840+00:00"
   },
+  "オアシス::2002::134::イチャンドン": {
+    "candidate": {
+      "director": "イ・チャンドン",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "133",
+      "score": 10,
+      "support": 2,
+      "title": "オアシス",
+      "url": "https://filmarks.com/movies/30331",
+      "year": "2004"
+    },
+    "candidate_count": 23,
+    "filmarks_url": "",
+    "query": "オアシス",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime_near",
+      "director"
+    ],
+    "score": 10,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B9",
+    "status": "review",
+    "updated_at": "2026-12-30T23:52:10.192985+00:00"
+  },
   "オアシスドントルックバックインアンガー::2026::123::ディランサザーン": {
     "candidate": {
       "director": "是枝裕和",
@@ -54070,6 +54211,37 @@
     "search_url": "https://filmarks.com/search/movies?q=%E3%82%AB%E3%83%BC%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%A9%20%E7%82%8E%E3%81%AE%E6%B1%BA%E6%88%A6",
     "status": "review",
     "updated_at": "2026-12-29T23:56:55.470618+00:00"
+  },
+  "カーンターラ炎の決戦::2025::167::リシャブシェッティ": {
+    "candidate": {
+      "director": "リシャブ・シェッティ",
+      "reasons": [
+        "title_exact",
+        "year_mismatch",
+        "runtime",
+        "director"
+      ],
+      "runtime": "167",
+      "score": 12,
+      "support": 2,
+      "title": "カーンターラ 炎の決戦",
+      "url": "https://filmarks.com/movies/124397",
+      "year": "2026"
+    },
+    "candidate_count": 30,
+    "filmarks_url": "https://filmarks.com/movies/124397",
+    "query": "カーンターラ 炎の決戦",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year_mismatch",
+      "runtime",
+      "director"
+    ],
+    "score": 12,
+    "search_url": "https://filmarks.com/search/movies?q=%E3%82%AB%E3%83%BC%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%A9%20%E7%82%8E%E3%81%AE%E6%B1%BA%E6%88%A6",
+    "status": "accepted",
+    "updated_at": "2026-12-30T23:52:06.133124+00:00"
   },
   "カーンターラ神の降臨::2022::148::リシャブシェッティ": {
     "candidate": {
@@ -102450,6 +102622,37 @@
     "status": "review",
     "updated_at": "2026-12-28T23:52:38.818089+00:00"
   },
+  "劇場版響け！ユーフォニアム～誓いのフィナーレ～::2019::100::石原立也": {
+    "candidate": {
+      "director": "石原立也",
+      "reasons": [
+        "title_exact",
+        "year",
+        "runtime",
+        "director"
+      ],
+      "runtime": "100",
+      "score": 21,
+      "support": 3,
+      "title": "劇場版 響け！ユーフォニアム～誓いのフィナーレ～",
+      "url": "https://filmarks.com/movies/79719",
+      "year": "2019"
+    },
+    "candidate_count": 30,
+    "filmarks_url": "https://filmarks.com/movies/79719",
+    "query": "劇場版 響け！ユーフォニアム～誓いのフィナーレ～",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "year",
+      "runtime",
+      "director"
+    ],
+    "score": 21,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%8A%87%E5%A0%B4%E7%89%88%20%E9%9F%BF%E3%81%91%EF%BC%81%E3%83%A6%E3%83%BC%E3%83%95%E3%82%A9%E3%83%8B%E3%82%A2%E3%83%A0%EF%BD%9E%E8%AA%93%E3%81%84%E3%81%AE%E3%83%95%E3%82%A3%E3%83%8A%E3%83%BC%E3%83%AC%EF%BD%9E",
+    "status": "accepted",
+    "updated_at": "2026-12-30T23:52:01.832086+00:00"
+  },
   "劇場版魔法少女まどか☆マギカ〈ワルプルギスの廻天〉::2026::120::新房昭之": {
     "candidate": {
       "director": "宮本幸裕",
@@ -112011,6 +112214,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E5%A8%98%E3%81%AE%E8%A8%AD%E8%A8%88%E5%9B%B3",
     "status": "review",
     "updated_at": "2026-12-19T00:41:58.582105+00:00"
+  },
+  "娘妻母::1960::122::成瀬巳喜男": {
+    "candidate": {
+      "director": "成瀬巳喜男",
+      "reasons": [
+        "title_exact",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "123",
+      "score": 16,
+      "support": 2,
+      "title": "娘・妻・母",
+      "url": "https://filmarks.com/movies/34459",
+      "year": ""
+    },
+    "candidate_count": 26,
+    "filmarks_url": "https://filmarks.com/movies/34459",
+    "query": "娘・妻・母",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime_near",
+      "director"
+    ],
+    "score": 16,
+    "search_url": "https://filmarks.com/search/movies?q=%E5%A8%98%E3%83%BB%E5%A6%BB%E3%83%BB%E6%AF%8D",
+    "status": "accepted",
+    "updated_at": "2026-12-30T23:52:03.907020+00:00"
   },
   "婚期::1961::98::吉村公三郎": {
     "candidate": {
@@ -137789,6 +138021,33 @@
     "status": "accepted",
     "updated_at": "2026-12-22T03:32:00.550710+00:00"
   },
+  "濡れ髪牡丹::2027::90::": {
+    "candidate": {
+      "director": "田中徳三",
+      "reasons": [
+        "title_exact",
+        "runtime"
+      ],
+      "runtime": "90",
+      "score": 13,
+      "support": 1,
+      "title": "濡れ髪牡丹",
+      "url": "https://filmarks.com/movies/8671",
+      "year": ""
+    },
+    "candidate_count": 29,
+    "filmarks_url": "https://filmarks.com/movies/8671",
+    "query": "濡れ髪牡丹",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime"
+    ],
+    "score": 13,
+    "search_url": "https://filmarks.com/search/movies?q=%E6%BF%A1%E3%82%8C%E9%AB%AA%E7%89%A1%E4%B8%B9",
+    "status": "accepted",
+    "updated_at": "2026-12-30T23:52:14.854465+00:00"
+  },
   "濱口竜介オールナイト::::::": {
     "candidate": {
       "director": "ジャウム・コレット＝セラ",
@@ -143339,6 +143598,33 @@
     "search_url": "https://filmarks.com/search/movies?q=%E7%9C%9F%E3%82%93%E4%B8%AD%E3%81%AE%E7%94%B7",
     "status": "review",
     "updated_at": "2026-12-01T11:01:56.650939+00:00"
+  },
+  "真人間::1938::94::": {
+    "candidate": {
+      "director": "フリッツ・ラング",
+      "reasons": [
+        "title_exact",
+        "runtime"
+      ],
+      "runtime": "94",
+      "score": 13,
+      "support": 1,
+      "title": "真人間",
+      "url": "https://filmarks.com/movies/35742",
+      "year": ""
+    },
+    "candidate_count": 2,
+    "filmarks_url": "https://filmarks.com/movies/35742",
+    "query": "真人間",
+    "query_field": "movie_title_jp",
+    "reasons": [
+      "title_exact",
+      "runtime"
+    ],
+    "score": 13,
+    "search_url": "https://filmarks.com/search/movies?q=%E7%9C%9F%E4%BA%BA%E9%96%93",
+    "status": "accepted",
+    "updated_at": "2026-12-30T23:52:11.503363+00:00"
   },
   "真人間::1938::::": {
     "candidate": {
@@ -162335,6 +162621,35 @@
     "search_url": "https://filmarks.com/search/movies?q=%E9%A2%A8%E3%81%AE%E4%B8%AD%E3%81%AE%E7%89%9D%E9%B6%8F",
     "status": "review",
     "updated_at": "2026-10-16T16:19:30.020729+00:00"
+  },
+  "風の中の牝鶏::1948::83::小津安二郎": {
+    "candidate": {
+      "director": "小津安二郎",
+      "reasons": [
+        "title_miss",
+        "runtime_near",
+        "director"
+      ],
+      "runtime": "84",
+      "score": -4,
+      "support": 2,
+      "title": "風の中の牝鷄",
+      "url": "https://filmarks.com/movies/4473",
+      "year": ""
+    },
+    "candidate_count": 32,
+    "filmarks_url": "",
+    "query": "風の中の牝鶏",
+    "query_field": "clean_title_jp",
+    "reasons": [
+      "title_miss",
+      "runtime_near",
+      "director"
+    ],
+    "score": -4,
+    "search_url": "https://filmarks.com/search/movies?q=%E9%A2%A8%E3%81%AE%E4%B8%AD%E3%81%AE%E7%89%9D%E9%B6%8F",
+    "status": "review",
+    "updated_at": "2026-12-30T23:52:08.826944+00:00"
   },
   "風の武士::1964::95::加藤泰": {
     "candidate": {
