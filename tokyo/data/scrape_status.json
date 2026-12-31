@@ -1,11 +1,17 @@
 {
-  "scraped_at": "2026-12-30T23:52:27+00:00",
-  "run_id": "52863303075",
-  "current_showings": 3201,
+  "scraped_at": "2026-12-31T02:42:36+00:00",
+  "run_id": "52885844214",
+  "current_showings": 3208,
   "current_cinemas": 51,
   "source_issues": [
     {
       "cinema": "Laputa Asagaya",
+      "status": "WARNING",
+      "count": 0,
+      "error": null
+    },
+    {
+      "cinema": "Institut Francais Tokyo",
       "status": "WARNING",
       "count": 0,
       "error": null
