@@ -49,7 +49,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -98,7 +98,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -1359,12 +1359,14 @@
   },
   "Feel/Unfeel フィール／アンフィール　感覚過敏と感じない社会": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
-    "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
-    "notes": "local_ai_no_result",
-    "release_year": null
+    "confidence": 0.8,
+    "country": "日本",
+    "director": "北宗羽介",
+    "english_title": "Feel/Unfeel",
+    "last_ai_attempt_at": "2027-01-02T02:48:46+00:00",
+    "notes": "",
+    "original_title": "Feel/Unfeel フィール／アンフィール　感覚過敏と感じない社会",
+    "release_year": 2026
   },
   "Film Projection Notes": {
     "ai_provider": "deepseek",
@@ -1635,11 +1637,14 @@
   },
   "KING": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 50,
+    "country": null,
+    "director": null,
+    "english_title": "King",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
-    "notes": "local_ai_no_result",
+    "last_ai_attempt_at": "2027-01-02T02:49:05+00:00",
+    "notes": "",
+    "original_title": "KING",
     "release_year": null
   },
   "KING OF PRISM -Your Endless Call- ［route1：われらが青春Over The Rainbow］": {
@@ -2099,11 +2104,11 @@
   "MOGWAI 星に音があったなら": {
     "ai_provider": "deepseek",
     "confidence": 1.0,
-    "country": "スコットランド",
+    "country": "Scotland",
     "director": "アントニー・クルック",
     "english_title": "Mogwai: If the Stars Had a Sound",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:26+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:41+00:00",
     "notes": "",
     "original_title": "Mogwai: If the Stars Had a Sound",
     "release_year": 2024
@@ -2447,7 +2452,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -4471,12 +4476,12 @@
   },
   "「THE COVER GIRL」＋小林勇貴監督関連短編同時上映【主催:神奈川独立映画館】": {
     "ai_provider": "deepseek",
-    "confidence": 0.7,
+    "confidence": 90,
     "country": "Japan",
     "director": "小林勇貴",
     "english_title": "The Cover Girl",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:49+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:14+00:00",
     "notes": "",
     "original_title": "THE COVER GIRL",
     "release_year": null
@@ -6388,6 +6393,15 @@
     "notes": "",
     "original_title": "顔役 （噛みつかれた顔役）",
     "release_year": 1958
+  },
+  "『風暴全史』連続上映オールナイト": {
+    "ai_provider": "deepseek",
+    "confidence": 0.0,
+    "english_title": null,
+    "failed": true,
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
   },
   "『風船』 ＊デジタル上映": {
     "confidence": 0.0,
@@ -8665,7 +8679,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8740,7 +8754,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8945,7 +8959,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -8979,9 +8993,9 @@
     "director": "ジャンナ・アガラコワ",
     "english_title": "A Little Gray Wolf Will Come",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:20+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:35+00:00",
     "notes": "",
-    "original_title": "A Little Gray Wolf Will Come",
+    "original_title": null,
     "release_year": 2025
   },
   "さよならはスローボールで": {
@@ -9005,7 +9019,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -10015,15 +10029,15 @@
   },
   "わたしたち": {
     "ai_provider": "deepseek",
-    "confidence": 90,
-    "country": "USA",
-    "director": "Jordan Peele",
-    "english_title": "Us",
+    "confidence": 70,
+    "country": "Soviet Union",
+    "director": "Artavazd Peleshian",
+    "english_title": "We",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:46+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:05+00:00",
     "notes": "",
-    "original_title": "Us",
-    "release_year": 2019
+    "original_title": "Nous",
+    "release_year": 1969
   },
   "わたしの 聖なるインド": {
     "ai_provider": "deepseek",
@@ -10382,12 +10396,11 @@
   },
   "アベンジャーズ　ドゥームズデイ": {
     "ai_provider": "deepseek",
-    "confidence": 0.6,
-    "country": "アメリカ",
+    "confidence": 0.5,
+    "country": "United States",
     "director": "アンソニー・ルッソ",
     "english_title": "Avengers: Doomsday",
-    "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:26+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:41+00:00",
     "notes": "",
     "original_title": "Avengers: Doomsday",
     "release_year": 2019
@@ -10443,12 +10456,12 @@
   },
   "アメリカン・ゲリラ・イン・フィリピン": {
     "ai_provider": "deepseek",
-    "confidence": 0.95,
-    "country": "USA",
+    "confidence": 90,
+    "country": "United States",
     "director": "Fritz Lang",
     "english_title": "American Guerrilla in the Philippines",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:49+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:10+00:00",
     "notes": "",
     "original_title": "American Guerrilla in the Philippines",
     "release_year": 1950
@@ -10799,15 +10812,12 @@
   },
   "インドの霊廟": {
     "ai_provider": "deepseek",
-    "confidence": 85,
-    "country": "West Germany",
-    "director": "Fritz Lang",
-    "english_title": "The Indian Tomb",
+    "confidence": 0.0,
+    "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:46+00:00",
-    "notes": "",
-    "original_title": "Das indische Grabmal",
-    "release_year": 1959
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
   },
   "インド映画同好会支援募金�А屮薀好肇侫 璽沺次廛泪汽蘊絮�": {
     "confidence": 0.95,
@@ -11631,7 +11641,7 @@
     "director": "Marguerite Duras",
     "english_title": "Aurélia Steiner (Melbourne)",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:41+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:05+00:00",
     "notes": "",
     "original_title": "Aurélia Steiner (Melbourne)",
     "release_year": 1979
@@ -12144,12 +12154,12 @@
   },
   "キートンの西部成金 ほか": {
     "ai_provider": "deepseek",
-    "confidence": 0.8,
+    "confidence": 0.85,
     "country": "USA",
     "director": "バスター・キートン",
     "english_title": "Go West",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:25+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:00+00:00",
     "notes": "",
     "original_title": "Go West",
     "release_year": 1925
@@ -13084,7 +13094,7 @@
     "director": "チャールズ・ブライアント",
     "english_title": "Salomé",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:25+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:00+00:00",
     "notes": "",
     "original_title": "Salomé",
     "release_year": 1922
@@ -13831,12 +13841,12 @@
   },
   "ジュディ・シル　贖罪のシンガーソングライター": {
     "ai_provider": "deepseek",
-    "confidence": 100,
-    "country": "アメリカ",
+    "confidence": 1.0,
+    "country": "United States",
     "director": "ブライアン・リンドストローム",
     "english_title": "Lost Angel: The Genius of Judee Sill",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:36+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:41+00:00",
     "notes": "",
     "original_title": "Lost Angel: The Genius of Judee Sill",
     "release_year": 2022
@@ -14063,12 +14073,12 @@
     "ai_provider": "deepseek",
     "confidence": 1.0,
     "country": "Germany",
-    "director": "Ramon Zürcher",
+    "director": "ラモン・チュルヒャー",
     "english_title": "The Strange Little Cat",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:31+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:41+00:00",
     "notes": "",
-    "original_title": "Das Merkwürdige Kätzchen",
+    "original_title": "Das merkwürdige Kätzchen",
     "release_year": 2013
   },
   "ストレート・トゥ・ヘル:リターンズ": {
@@ -14645,11 +14655,11 @@
   "ダグラスの海賊": {
     "ai_provider": "deepseek",
     "confidence": 0.9,
-    "country": "USA",
+    "country": "アメリカ合衆国",
     "director": "Albert Parker",
     "english_title": "The Black Pirate",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:17+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:50+00:00",
     "notes": "",
     "original_title": "The Black Pirate",
     "release_year": 1926
@@ -14817,7 +14827,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:35+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -15634,7 +15644,7 @@
     "director": "Marguerite Duras",
     "english_title": "Nathalie Granger",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:41+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:05+00:00",
     "notes": "",
     "original_title": "Nathalie Granger",
     "release_year": 1972
@@ -15784,12 +15794,12 @@
   },
   "ニーベルンゲン": {
     "ai_provider": "deepseek",
-    "confidence": 0.9,
+    "confidence": 90,
     "country": "Germany",
     "director": "Fritz Lang",
     "english_title": "Die Nibelungen",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:49+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:10+00:00",
     "notes": "",
     "original_title": "Die Nibelungen",
     "release_year": 1924
@@ -16011,7 +16021,7 @@
     "director": "Masaki Kobayashi",
     "english_title": "Harakiri",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:46+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:10+00:00",
     "notes": "",
     "original_title": "切腹",
     "release_year": 1962
@@ -16576,7 +16586,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -16804,7 +16814,7 @@
     "director": "タル・ベーラ",
     "english_title": "Family Nest",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:20+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:35+00:00",
     "notes": "",
     "original_title": "Családi tűzfészek",
     "release_year": 1977
@@ -16884,15 +16894,12 @@
   },
   "フィレンツェのペスト": {
     "ai_provider": "deepseek",
-    "confidence": 85,
-    "country": "Germany",
-    "director": "Otto Rippert",
-    "english_title": "The Plague in Florence",
+    "confidence": 0.0,
+    "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:46+00:00",
-    "notes": "",
-    "original_title": "Die Pest in Florenz",
-    "release_year": 1919
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
   },
   "フェザーズ　その家に巣食うもの": {
     "confidence": 1.0,
@@ -16940,7 +16947,7 @@
     "director": "リチャード・ノーマン",
     "english_title": "The Flying Ace",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:25+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:00+00:00",
     "notes": "",
     "original_title": "The Flying Ace",
     "release_year": 1926
@@ -18237,12 +18244,12 @@
   },
   "マン・ハント": {
     "ai_provider": "deepseek",
-    "confidence": 95,
-    "country": "USA",
+    "confidence": 90,
+    "country": "United States",
     "director": "Fritz Lang",
     "english_title": "Man Hunt",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:46+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:10+00:00",
     "notes": "",
     "original_title": "Man Hunt",
     "release_year": 1941
@@ -18275,7 +18282,7 @@
     "director": "ピエール・クレトン",
     "english_title": "Seven Walks with Mark Brown",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:20+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:35+00:00",
     "notes": "",
     "original_title": null,
     "release_year": null
@@ -18750,7 +18757,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -20045,7 +20052,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:35+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -20093,7 +20100,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -20977,7 +20984,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:35+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -21088,12 +21095,15 @@
   },
   "会計係クレムケ": {
     "ai_provider": "deepseek",
-    "confidence": 0.0,
-    "english_title": null,
+    "confidence": 0.6,
+    "country": "Germany",
+    "director": "Marie Harder",
+    "english_title": "Kassenmädchen Kremke",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:35+00:00",
-    "notes": "local_ai_no_result",
-    "release_year": null
+    "last_ai_attempt_at": "2027-01-02T02:48:55+00:00",
+    "notes": "",
+    "original_title": "Kassenmädchen Kremke",
+    "release_year": 1930
   },
   "佐藤創我": {
     "confidence": 0.0,
@@ -22389,24 +22399,24 @@
   },
   "善良なる悪人／火の森": {
     "ai_provider": "deepseek",
-    "confidence": 0.8,
+    "confidence": 0.7,
     "country": "USA",
     "director": "Allan Dwan",
     "english_title": "The Good Bad Man",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:21+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:55+00:00",
     "notes": "",
     "original_title": "The Good Bad Man",
     "release_year": 1916
   },
   "喜劇 冠婚葬祭入門": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
-    "country": "Japan",
-    "director": "Yoichi Maeda",
+    "confidence": 0.9,
+    "country": "日本",
+    "director": "前田陽一",
     "english_title": "I'll Do Anything But Work",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:31+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:46+00:00",
     "notes": "",
     "original_title": "喜劇 冠婚葬祭入門",
     "release_year": 1970
@@ -22864,7 +22874,7 @@
     "director": "フリッツ・ラング",
     "english_title": "Cloak and Dagger",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:20+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:35+00:00",
     "notes": "",
     "original_title": null,
     "release_year": null
@@ -22874,7 +22884,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -23176,7 +23186,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -23244,7 +23254,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -23670,7 +23680,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -24266,7 +24276,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -24536,15 +24546,12 @@
   },
   "彼女をめぐる４人": {
     "ai_provider": "deepseek",
-    "confidence": 80,
-    "country": "Germany",
-    "director": "Fritz Lang",
-    "english_title": "Four Around the Woman",
+    "confidence": 0.0,
+    "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:46+00:00",
-    "notes": "",
-    "original_title": "Vier um die Frau",
-    "release_year": 1921
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
   },
   "彼方": {
     "ai_provider": "deepseek",
@@ -24648,7 +24655,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -24908,7 +24915,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -25128,12 +25135,12 @@
   },
   "愚なる妻 ほか": {
     "ai_provider": "deepseek",
-    "confidence": 0.85,
+    "confidence": 0.75,
     "country": "USA",
-    "director": "Jack Conway, Louis Lewyn",
+    "director": "Erich von Stroheim",
     "english_title": "Foolish Wives",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:21+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:55+00:00",
     "notes": "",
     "original_title": "Foolish Wives",
     "release_year": 1922
@@ -25878,7 +25885,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -26049,7 +26056,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:35+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -26124,7 +26131,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -27901,7 +27908,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -28095,7 +28102,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -28201,14 +28208,14 @@
   },
   "済州島　声たち": {
     "ai_provider": "deepseek",
-    "confidence": 1.0,
-    "country": "South Korea",
-    "director": "Ji Hye-won",
+    "confidence": 0.9,
+    "country": "韓国",
+    "director": "チ・ヘウォン",
     "english_title": "Voices",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:31+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:46+00:00",
     "notes": "",
-    "original_title": "Voices",
+    "original_title": "済州島　声たち",
     "release_year": 2024
   },
   "渚のシンドバッド【ゆっきゅんセレクト】": {
@@ -28300,7 +28307,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -28447,7 +28454,7 @@
     "director": "ワン・トン",
     "english_title": "Hill of No Return",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:26+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:35+00:00",
     "notes": "",
     "original_title": "無言的山丘",
     "release_year": 1992
@@ -28543,13 +28550,13 @@
   "熱帯魚": {
     "ai_provider": "deepseek",
     "confidence": 1.0,
-    "country": "台湾",
+    "country": "Taiwan",
     "director": "チェン・ユーシュン",
     "english_title": "Tropical Fish",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:26+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:41+00:00",
     "notes": "",
-    "original_title": "熱帶魚",
+    "original_title": "熱蔕魚",
     "release_year": 1995
   },
   "熱烈": {
@@ -28685,15 +28692,15 @@
   },
   "牯嶺街少年殺人事件 ４Ｋレストア・デジタルリマスター版": {
     "ai_provider": "deepseek",
-    "confidence": 1,
+    "confidence": 0.95,
     "country": "Taiwan",
     "director": "Edward Yang",
     "english_title": "A Brighter Summer Day",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:53+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "",
     "original_title": "牯嶺街少年殺人事件",
-    "release_year": 2027
+    "release_year": 1991
   },
   "特急二十世紀": {
     "confidence": 1.0,
@@ -29012,6 +29019,15 @@
     "original_title": "胡越的故事",
     "release_year": 1981
   },
+  "王と生きる男": {
+    "ai_provider": "deepseek",
+    "confidence": 0.0,
+    "english_title": null,
+    "failed": true,
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
+    "notes": "local_ai_no_result",
+    "release_year": null
+  },
   "王侯とエキストラ": {
     "ai_provider": "deepseek",
     "confidence": 0.0,
@@ -29123,7 +29139,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -29166,7 +29182,7 @@
     "director": "Richard Wallace",
     "english_title": "What's the World Coming To?",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:21+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:55+00:00",
     "notes": "",
     "original_title": "What's the World Coming To?",
     "release_year": 1926
@@ -29377,7 +29393,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -29444,7 +29460,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -29453,7 +29469,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -29487,7 +29503,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -29593,9 +29609,9 @@
     "confidence": 0.9,
     "country": null,
     "director": "マルグリット・デュラス",
-    "english_title": "Détruire, dit-elle",
+    "english_title": "Destroy, She Said",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:20+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:35+00:00",
     "notes": "",
     "original_title": "Détruire, dit-elle",
     "release_year": null
@@ -29767,7 +29783,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -30075,7 +30091,7 @@
     "director": "Harry Piel",
     "english_title": "The Big Bluff",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:21+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:55+00:00",
     "notes": "",
     "original_title": "Der größte Bluff",
     "release_year": 1927
@@ -31293,7 +31309,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:35+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -31303,6 +31319,7 @@
     "country": null,
     "director": null,
     "english_title": "The Spider",
+    "failed": true,
     "last_ai_attempt_at": "2027-01-01T02:50:49+00:00",
     "notes": "",
     "original_title": "蜘蛛",
@@ -31437,7 +31454,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:35+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -31885,7 +31902,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -31896,7 +31913,7 @@
     "director": "ワン・トン",
     "english_title": "Red Persimmon",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:20+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:35+00:00",
     "notes": "",
     "original_title": "紅柿子",
     "release_year": 1995
@@ -31996,7 +32013,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:55+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
@@ -33404,11 +33421,11 @@
   "風が踊る": {
     "ai_provider": "deepseek",
     "confidence": 1.0,
-    "country": "台湾",
+    "country": "Taiwan",
     "director": "ホウ・シャオシェン",
     "english_title": "Cheerful Wind",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:26+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:41+00:00",
     "notes": "",
     "original_title": "風兒踢踏踩",
     "release_year": 1981
@@ -33866,7 +33883,7 @@
     "director": "Clarence Brown",
     "english_title": "The Trail of '98",
     "failed": true,
-    "last_ai_attempt_at": "2026-12-30T23:51:21+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:48:55+00:00",
     "notes": "",
     "original_title": "The Trail of '98",
     "release_year": 1928
@@ -33885,14 +33902,14 @@
   },
   "黒い吸血鬼": {
     "ai_provider": "deepseek",
-    "confidence": 85,
-    "country": "Argentina",
-    "director": "Román Viñoly Barreto",
+    "confidence": 80,
+    "country": "Japan",
+    "director": "Nobuo Nakagawa",
     "english_title": "The Black Vampire",
     "failed": true,
-    "last_ai_attempt_at": "2027-01-01T02:50:46+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:10+00:00",
     "notes": "",
-    "original_title": "El vampiro negro",
+    "original_title": "黒い吸血鬼",
     "release_year": 1953
   },
   "黒い花粉": {
@@ -34281,7 +34298,7 @@
     "confidence": 0.0,
     "english_title": null,
     "failed": true,
-    "last_ai_attempt_at": "2026-12-28T23:52:04+00:00",
+    "last_ai_attempt_at": "2027-01-02T02:49:18+00:00",
     "notes": "local_ai_no_result",
     "release_year": null
   },
